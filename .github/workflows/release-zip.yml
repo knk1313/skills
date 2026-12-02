@@ -16,6 +16,8 @@ permissions: {}
 
 jobs:
   zip:
+    # まとめのRelease（bundle.ymlが作る）には添付しない
+    if: github.event.release.tag_name != 'all-skills' && inputs.tag != 'all-skills'
     runs-on: ubuntu-latest
     permissions:
       # Releaseへの添付に使う

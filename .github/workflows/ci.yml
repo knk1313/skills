@@ -38,3 +38,5 @@ jobs:
             [ -d "$t" ] || continue
             python3 -m unittest discover -s "$t" -v
           done
+      # まとめzipのスクリプトが Python として読めること
+      - run: python3 -m py_compile .github/scripts/build_bundle.py
