@@ -12,7 +12,7 @@
     python3 .github/scripts/build_bundle.py [--force] [--dry-run]
 
 環境変数:
-    READ_TOKEN  別のリポジトリの Release を読むトークン。非公開のリポジトリを読むときに要る。なければ GH_TOKEN を使う
+    READ_TOKEN  別のリポジトリの Release を読むトークン。非公開のリポジトリを載せたときだけ要る。なければ GH_TOKEN を使う
     GH_TOKEN    このリポジトリの Release を作り、zipを添付するトークン
 
 Python の標準ライブラリと gh だけを使う。

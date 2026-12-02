@@ -2,7 +2,7 @@ name: Bundle
 
 # カタログに載った全スキルの最新のzipを、Release「all-skills」にまとめて添付する。
 # 別のリポジトリのスキルは、こちらから1時間ごとに最新のReleaseを見に行く。
-# 各リポジトリから知らせる方式と違い、トークンはこのリポジトリに1つで済み、各リポジトリを直さなくてよい
+# 各リポジトリから知らせる方式と違い、各リポジトリを直さなくてよく、公開のリポジトリならトークンも要らない
 on:
   schedule:
     - cron: "23 * * * *"
@@ -38,7 +38,7 @@ jobs:
       - name: 全スキルのzipを集めて添付する
         env:
           GH_TOKEN: ${{ github.token }}
-          # 非公開のリポジトリ（presentation-slidesなど）のReleaseを読むトークン。なければ公開のものだけを集める
+          # 非公開のリポジトリを載せたときだけ要る、Releaseを読むトークン。なければ公開のものだけを集める
           READ_TOKEN: ${{ secrets.SKILLS_READ_TOKEN }}
           FORCE: ${{ inputs.force && '--force' || '' }}
         run: python3 .github/scripts/build_bundle.py $FORCE
