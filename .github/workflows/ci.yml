@@ -32,3 +32,9 @@ jobs:
             jq empty "$src/.claude-plugin/plugin.json" || { echo "$src の plugin.json がない"; exit 1; }
             test -f "$src/skills/$name/SKILL.md" || { echo "$src に SKILL.md がない"; exit 1; }
           done
+      # plugins/ のスキルにテストがあれば実行する（標準ライブラリだけで動くもの）
+      - run: |
+          for t in plugins/*/tests; do
+            [ -d "$t" ] || continue
+            python3 -m unittest discover -s "$t" -v
+          done
