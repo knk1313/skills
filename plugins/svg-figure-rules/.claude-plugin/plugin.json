@@ -1,0 +1,9 @@
+{
+  "name": "svg-figure-rules",
+  "description": "SVGのコードで図を作る・直すときに、白黒・幅1200・文字3段階などの決まりで見た目をそろえるスキル",
+  "author": {
+    "name": "Yuta Kondo"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}

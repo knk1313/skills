@@ -9,7 +9,7 @@
 
 ## プロジェクト概要
 
-`README.md`を参照。このリポジトリはスキルのカタログで、スキルのコードは置かない。スキルを載せるときは、`.claude-plugin/marketplace.json`の`plugins`と、READMEの区分（調査系・日常系・開発系）の表の両方に足す。
+`README.md`を参照。このリポジトリはスキルのカタログである。スクリプトやテストを持つスキルは別のリポジトリに置き、SKILL.mdだけのスキルは`plugins/<スキル名>/`に本体を置く。スキルを載せるときは、`.claude-plugin/marketplace.json`の`plugins`と、READMEの区分（調査系・日常系・開発系）の表の両方に足す。置き場所の決め方はREADMEの「スキルを足すとき」を参照。
 
 ## コマンド
 
@@ -19,6 +19,7 @@
 | --- | --- |
 | カタログの JSON が読めるかの確認 | `jq empty .claude-plugin/marketplace.json` |
 | カタログの書式の検証 | `claude plugin validate .` |
+| `plugins/`のプラグインの検証 | `claude plugin validate plugins/<スキル名>` |
 
 ## git操作
 
