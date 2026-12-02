@@ -20,6 +20,7 @@
 ```text
 /plugin install paper-analysis@knk1313-skills
 /plugin install quick-research@knk1313-skills
+/plugin install research-report@knk1313-skills
 /plugin install docs-rules@knk1313-skills
 /plugin install repo-kit@knk1313-skills
 /plugin install presentation-slides@knk1313-skills
@@ -32,9 +33,13 @@
 /plugin marketplace update knk1313-skills
 ```
 
+Claude Codeで入るのは、各スキルのリポジトリの`main`の最新です。どのスキルを更新しても、このカタログを更新すれば取り込めます。手で更新しないときは、`/plugin`の画面でこのマーケットプレイスの自動更新を有効にします。
+
+presentation-slidesのリポジトリは非公開です。入れるには、そのリポジトリを読めるGitHubの認証（`gh auth login`など）が要ります。
+
 各スキルのリポジトリにも、そのスキルだけを入れるためのマーケットプレイスがあります。同じスキルを両方から入れると二重になるため、どちらか一方から入れます。
 
-Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを設定のスキルの画面からアップロードします。zipは、別のリポジトリのスキルはそのリポジトリのReleasesに、`plugins/`のスキルはこのリポジトリのReleasesにあります。
+Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを設定のスキルの画面からアップロードします。全スキルの最新のzipは、このリポジトリのReleaseの[「全スキルの最新のzip」](https://github.com/knk1313/skills/releases/tag/all-skills)にまとめてあります。別のリポジトリのスキルも含め、どれかの版が上がると1時間以内に入れ替わります。
 
 ## スキルの一覧
 
@@ -84,5 +89,6 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 
 ## 版の管理
 
-- 別のリポジトリのスキルは、そのリポジトリの`plugin.json`の`version`とタグで管理します
+- 別のリポジトリのスキルは、そのリポジトリのタグとReleaseで管理します
 - `plugins/`のスキルは、それぞれの`plugin.json`の`version`で管理します。版を上げたら、このリポジトリで`v<年月日>`の形のタグを付けてReleaseを公開します。`release-zip.yml`が、`plugins/`のスキルのzipをReleaseに添付します
+- `bundle.yml`が1時間ごとに各スキルの最新のReleaseを確かめ、版が変わっていればRelease「all-skills」のzipを入れ替えます。非公開のリポジトリを読むため、リポジトリのシークレット`SKILLS_READ_TOKEN`に読み取り用のトークンを入れます

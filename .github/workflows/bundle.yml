@@ -1,0 +1,44 @@
+name: Bundle
+
+# カタログに載った全スキルの最新のzipを、Release「all-skills」にまとめて添付する。
+# 別のリポジトリのスキルは、こちらから1時間ごとに最新のReleaseを見に行く。
+# 各リポジトリから知らせる方式と違い、トークンはこのリポジトリに1つで済み、各リポジトリを直さなくてよい
+on:
+  schedule:
+    - cron: "23 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".claude-plugin/marketplace.json"
+      - "plugins/**"
+      - ".github/scripts/build_bundle.py"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "版が前回と同じでも作り直す"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: bundle
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    permissions:
+      # Releaseを作り、zipを添付するため
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 全スキルのzipを集めて添付する
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # 非公開のリポジトリ（presentation-slidesなど）のReleaseを読むトークン。なければ公開のものだけを集める
+          READ_TOKEN: ${{ secrets.SKILLS_READ_TOKEN }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: python3 .github/scripts/build_bundle.py $FORCE
