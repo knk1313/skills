@@ -21,7 +21,7 @@ SVGのコードで図を作るときのルール。複数の図の見た目を�
 ## 1. キャンバス
 
 - `viewBox`の幅は**1200**で固定する。高さは内容に合わせて決める。
-- `width`と`height`には`viewBox`と同じ値を書く。
+- `width`と`height`には`viewBox`と同じ値を書き、ルートに`style="max-width: 100%; height: auto"`を付ける。載せ先が1200pxより狭いと、図はその幅まで縦横の比を保って縮む。座標はいつも幅1200で考える。
 - 縮めたあとの文字の大きさは次の表で見る。
 
   | 掲載幅 | 26px（本文） | 32px（見出し） |
@@ -125,6 +125,7 @@ SVGのコードで図を作るときのルール。複数の図の見た目を�
 <svg xmlns="http://www.w3.org/2000/svg"
      viewBox="0 0 1200 600"
      width="1200" height="600"
+     style="max-width: 100%; height: auto"
      role="img" aria-labelledby="figure-title figure-description">
   <title id="figure-title">図の名前</title>
   <desc id="figure-description">

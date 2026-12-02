@@ -45,7 +45,7 @@ PRESENTATION_ATTRS = {
     "color",
     "opacity",
 }
-# ルートの style 属性に書いてよい、表示の大きさだけを決める指定
+# ルートの style 属性に書いてよい、表示の大きさだけを決める指定（画面の幅に合わせて縮めるため）
 ROOT_STYLE_PROPS = {"max-width", "width", "height"}
 SHAPES = {"rect", "circle", "ellipse", "line", "polyline", "polygon", "path", "text", "image", "use"}
 
