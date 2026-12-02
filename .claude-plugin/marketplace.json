@@ -1,7 +1,7 @@
 {
   "name": "knk1313-skills",
   "owner": {
-    "name": "Yuta Kondo"
+    "name": "knk1313"
   },
   "description": "自作の Claude Code のスキルを、まとめて探して入れるためのカタログ",
   "plugins": [
