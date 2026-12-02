@@ -26,6 +26,16 @@
       "homepage": "https://github.com/knk1313/quick-research"
     },
     {
+      "name": "research-report",
+      "source": {
+        "source": "github",
+        "repo": "knk1313/research-report"
+      },
+      "description": "テーマや問いについて調べ、出典つきの日本語のレポート（HTML）にまとめるスキル",
+      "category": "research",
+      "homepage": "https://github.com/knk1313/research-report"
+    },
+    {
       "name": "docs-rules",
       "source": {
         "source": "github",
