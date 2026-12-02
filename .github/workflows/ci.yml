@@ -25,3 +25,10 @@ jobs:
           for name in $(jq -r '.plugins[].name' .claude-plugin/marketplace.json); do
             grep -q "\[$name\](" README.md || { echo "README.md に $name がない"; exit 1; }
           done
+      # plugins/ を指す項目は、plugin.json と SKILL.md がそろっていること
+      - run: |
+          for src in $(jq -r '.plugins[].source | strings | select(startswith("./plugins/"))' .claude-plugin/marketplace.json); do
+            name=$(basename "$src")
+            jq empty "$src/.claude-plugin/plugin.json" || { echo "$src の plugin.json がない"; exit 1; }
+            test -f "$src/skills/$name/SKILL.md" || { echo "$src に SKILL.md がない"; exit 1; }
+          done
