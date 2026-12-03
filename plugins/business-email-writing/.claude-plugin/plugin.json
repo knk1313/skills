@@ -1,0 +1,9 @@
+{
+  "name": "business-email-writing",
+  "description": "仕事で送る日本語のメール（社外の取引先あて、社内あて）の下書きを、本人の構成と言い回しに沿って作るスキル",
+  "author": {
+    "name": "knk1313"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}
