@@ -27,6 +27,7 @@
 /plugin install presentation-slides@knk1313-skills
 /plugin install svg-figure-rules@knk1313-skills
 /plugin install task-breakdown@knk1313-skills
+/plugin install business-email-writing@knk1313-skills
 ```
 
 カタログに載ったスキルの更新を取り込むときは、次を実行します。
@@ -60,6 +61,7 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 | [presentation-slides](https://github.com/knk1313/presentation-slides) | 発表スライドを、聴衆とコアメッセージから設計し、1枚1メッセージのアウトラインを確かめてから作る。学会、卒論・修論、ゼミ、LT、提案資料に使う |
 | [svg-figure-rules](plugins/svg-figure-rules) | SVGのコードで図を作る・直すときに、白黒、幅1200、文字3段階、余白・線の太さ・クラス名を固定し、複数の図の見た目をそろえる |
 | [task-breakdown](plugins/task-breakdown) | 「タスク入れて」のようなざっくりした依頼を、ゴールの仮説と完了の形から逆算して、すぐ着手できる具体的なタスクに分解する |
+| [business-email-writing](plugins/business-email-writing) | 仕事で送る日本語のメール（社外の取引先あて、社内あて）の下書きを、本人の構成と言い回しで作る。宛名、書き出し、依頼、日程調整、お詫び、結びなどの型を場面ごとに選んで組み立てる |
 
 ### 開発系
 

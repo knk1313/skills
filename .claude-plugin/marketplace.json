@@ -85,6 +85,13 @@
       "description": "ざっくりした依頼を、ゴールの仮説と完了の形から逆算して、すぐ着手できる具体的なタスクに分解するスキル",
       "category": "productivity",
       "homepage": "https://github.com/knk1313/skills/tree/main/plugins/task-breakdown"
+    },
+    {
+      "name": "business-email-writing",
+      "source": "./plugins/business-email-writing",
+      "description": "仕事で送る日本語のメール（社外の取引先あて、社内あて）の下書きを、本人の構成と言い回しに沿って作るスキル",
+      "category": "productivity",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/business-email-writing"
     }
   ]
 }
