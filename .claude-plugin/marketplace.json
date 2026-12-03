@@ -36,6 +36,13 @@
       "homepage": "https://github.com/knk1313/research-report"
     },
     {
+      "name": "info-gathering",
+      "source": "./plugins/info-gathering",
+      "description": "業界や分野の知識を日々の習慣として集め続けるために、目的（浴びる・磨く・口説く）を決め、読む先を3軸で組み、読んだ情報を次の問いに変えるスキル",
+      "category": "research",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/info-gathering"
+    },
+    {
       "name": "docs-rules",
       "source": {
         "source": "github",
@@ -71,6 +78,13 @@
       "description": "SVGのコードで図を作る・直すときに、白黒・幅1200・文字3段階などの決まりで見た目をそろえるスキル",
       "category": "productivity",
       "homepage": "https://github.com/knk1313/skills/tree/main/plugins/svg-figure-rules"
+    },
+    {
+      "name": "task-breakdown",
+      "source": "./plugins/task-breakdown",
+      "description": "ざっくりした依頼を、ゴールの仮説と完了の形から逆算して、すぐ着手できる具体的なタスクに分解するスキル",
+      "category": "productivity",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/task-breakdown"
     }
   ]
 }

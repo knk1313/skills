@@ -1,0 +1,9 @@
+{
+  "name": "task-breakdown",
+  "description": "ざっくりした依頼を、ゴールの仮説と完了の形から逆算して、すぐ着手できる具体的なタスクに分解するスキル",
+  "author": {
+    "name": "knk1313"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}

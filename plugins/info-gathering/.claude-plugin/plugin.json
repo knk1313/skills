@@ -1,0 +1,9 @@
+{
+  "name": "info-gathering",
+  "description": "業界や分野の知識を日々の習慣として集め続けるために、目的（浴びる・磨く・口説く）を決め、読む先を3軸で組み、読んだ情報を次の問いに変えるスキル",
+  "author": {
+    "name": "knk1313"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}

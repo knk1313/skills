@@ -21,10 +21,12 @@
 /plugin install paper-analysis@knk1313-skills
 /plugin install quick-research@knk1313-skills
 /plugin install research-report@knk1313-skills
+/plugin install info-gathering@knk1313-skills
 /plugin install docs-rules@knk1313-skills
 /plugin install repo-kit@knk1313-skills
 /plugin install presentation-slides@knk1313-skills
 /plugin install svg-figure-rules@knk1313-skills
+/plugin install task-breakdown@knk1313-skills
 ```
 
 カタログに載ったスキルの更新を取り込むときは、次を実行します。
@@ -48,6 +50,7 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 | [paper-analysis](https://github.com/knk1313/paper-analysis) | 論文1本を、本文に書かれた事実だけを根拠に読み解き、日本語のレポート（HTML）にまとめる。PDF、arXivのURLやID、DOIを渡して使う |
 | [quick-research](https://github.com/knk1313/quick-research) | 「〇〇ってなんだっけ」のような軽い知識の質問に、事実で書いた一言、要点、例、出典の形で答える。数字・年・固有名詞は出典の本文と照合してから返す |
 | [research-report](https://github.com/knk1313/research-report) | テーマや問いについて調べ、出典つきの日本語のレポート（HTML）にまとめる |
+| [info-gathering](plugins/info-gathering) | 業界や分野の知識を日々の習慣として集め続ける。調べる目的を「浴びる・磨く・口説く」で決め、読む先をキーワード・メディア・キュレーターの3軸で組み、読んだ情報を次の問いに変える |
 
 ### 日常系
 
@@ -56,6 +59,7 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 | [docs-rules](https://github.com/knk1313/docs-rules) | 日本語の文書を、共通の表記・文体ルールと文書種別ごとの構成に沿って書く。セッションログ、提案書、論文、手順書、画面の文言などに使う |
 | [presentation-slides](https://github.com/knk1313/presentation-slides) | 発表スライドを、聴衆とコアメッセージから設計し、1枚1メッセージのアウトラインを確かめてから作る。学会、卒論・修論、ゼミ、LT、提案資料に使う |
 | [svg-figure-rules](plugins/svg-figure-rules) | SVGのコードで図を作る・直すときに、白黒、幅1200、文字3段階、余白・線の太さ・クラス名を固定し、複数の図の見た目をそろえる |
+| [task-breakdown](plugins/task-breakdown) | 「タスク入れて」のようなざっくりした依頼を、ゴールの仮説と完了の形から逆算して、すぐ着手できる具体的なタスクに分解する |
 
 ### 開発系
 
