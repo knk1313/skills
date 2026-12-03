@@ -94,5 +94,6 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 ## 版の管理
 
 - 別のリポジトリのスキルは、そのリポジトリのタグとReleaseで管理します
-- `plugins/`のスキルは、それぞれの`plugin.json`の`version`で管理します。版を上げたら、このリポジトリで`v<年月日>`の形のタグを付けてReleaseを公開します。`release-zip.yml`が、`plugins/`のスキルのzipをReleaseに添付します
+- `plugins/`のスキルは、それぞれの`plugin.json`の`version`で管理します。版を上げたら、このリポジトリで`vX.Y.Z`の形のタグを付けてReleaseを公開します。`release-zip.yml`が、`plugins/`のスキルのzipをReleaseに添付します
+- このリポジトリのタグも、ほかのスキルのリポジトリと同じく[Semantic Versioning 2.0.0](https://semver.org/lang/ja/)に従います。スキルを足したときや、`plugins/`のスキルの版のマイナーかメジャーを上げたときはマイナー、`plugins/`のスキルの直しだけのときはパッチ、スキルを外したり名前を変えたりしたときはメジャーを上げます。最初の版は`v0.1.0`です。日付の形のタグ（`v20261202`など）は使いません。`release-zip.yml`は、`vX.Y.Z`の形でないタグでは止まります
 - `bundle.yml`が1時間ごとに各スキルの最新のReleaseを確かめ、版が変わっていればRelease「all-skills」のzipを入れ替えます。スキルのリポジトリはすべて公開なので、トークンは要りません。非公開のリポジトリを載せるときだけ、リポジトリのシークレット`SKILLS_READ_TOKEN`に読み取り用のトークンを入れます
