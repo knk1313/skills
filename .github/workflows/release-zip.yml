@@ -25,6 +25,10 @@ jobs:
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
+      # タグは Semantic Versioning の vX.Y.Z の形だけにする（日付の形などは使わない）
+      - name: タグの形を確かめる
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "タグは vX.Y.Z の形にする（今は $TAG）"; exit 1; }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.TAG }}
