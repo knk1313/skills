@@ -23,7 +23,6 @@
 /plugin install research-report@knk1313-skills
 /plugin install info-gathering@knk1313-skills
 /plugin install docs-rules@knk1313-skills
-/plugin install repo-kit@knk1313-skills
 /plugin install presentation-slides@knk1313-skills
 /plugin install svg-figure-rules@knk1313-skills
 /plugin install task-breakdown@knk1313-skills
@@ -62,12 +61,6 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 | [svg-figure-rules](plugins/svg-figure-rules) | SVGのコードで図を作る・直すときに、白黒、幅1200、文字3段階、余白・線の太さ・クラス名を固定し、複数の図の見た目をそろえる |
 | [task-breakdown](plugins/task-breakdown) | 「タスク入れて」のようなざっくりした依頼を、ゴールの仮説と完了の形から逆算して、すぐ着手できる具体的なタスクに分解する |
 | [business-email-writing](plugins/business-email-writing) | 仕事で送る日本語のメール（社外の取引先あて、社内あて）の下書きを、本人の構成と言い回しで作る。宛名、書き出し、依頼、日程調整、お詫び、結びなどの型を場面ごとに選んで組み立てる |
-
-### 開発系
-
-| スキル | 内容 |
-| --- | --- |
-| [repo-kit](https://github.com/knk1313/repo-kit) | リポジトリの土台を足す`setup`、公開前に整える`publish`、開発中の品質と安全性を読み取りだけで診断する`health-check`と観点ごとのレビュー（セキュリティ、バグ、設計、テスト、性能、UX、依存、ドキュメント、負債、アクセシビリティ、運用）、不足しているテストを書き足す`test-add` |
 
 ## スキルを足すとき
 
