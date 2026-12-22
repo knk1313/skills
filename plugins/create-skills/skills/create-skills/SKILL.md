@@ -22,7 +22,7 @@ Each time, read the current rules in the `knk1313/skills` README (「スキル�
 
 ## 1. Decide before writing
 
-Fill in what the conversation already answers. Ask only about what remains open.
+Ask only about what the conversation leaves open.
 
 - Goal: who, in what situation, gets what benefit. Derive it from the need, not the literal wording
 - Triggers: at least three phrasings the user would really type
@@ -38,7 +38,7 @@ Recommend not making a skill when one of these applies:
 
 ## 2. Choose where it lives
 
-Go down the table and take the first match. Tell the user the place and the reason in one sentence, then continue.
+Go down the table and take the first match. Tell the user the place and the reason, then continue.
 
 | # | Condition | Place |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Go down the table and take the first match. Tell the user the place and the reas
 
 ## 3. Write the content
 
-Delegate drafting, trial runs, and trigger tuning to `skill-creator`, and pass it the rules in this section. If it is unavailable, write SKILL.md yourself and run two or three realistic requests through it.
+Delegate drafting, trial runs, and trigger tuning to `skill-creator`, and pass it the rules in this section. If it is unavailable, write it yourself and run two or three realistic requests through it.
 
 ### Language: instructions in English, Japanese where it does work
 
