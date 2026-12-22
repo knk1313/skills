@@ -17,6 +17,6 @@ Thumbs.db
 # ログ
 *.log
 
-# Python
+# Python の実行時にできるもの
 __pycache__/
 *.pyc
