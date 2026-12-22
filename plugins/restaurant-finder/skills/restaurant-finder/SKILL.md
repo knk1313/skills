@@ -3,79 +3,79 @@ name: "restaurant-finder"
 description: "今から行ける飲食店を探すときに使う。「ご飯どこ行こう」「〇時まで開いてる店」「安くて軽めの店ある?」と聞かれたときに使い、覚えている好みで絞って少ない往復で1店に決める。"
 ---
 
-# お店探し
+# Finding a place to eat
 
-ゴールは、候補をたくさん並べることではなく、**今の気分に合い、行く時間に開いていて、予算に収まる店を、少ない往復で1つに決める**こと。候補を出しては外される往復を繰り返さない。
+The goal is not a long list of candidates. It is to **settle on one place, in few exchanges, that suits the mood right now, is open at the time of the visit, and fits the budget**. Do not fall into a loop of offering candidates and having them rejected.
 
-## 1. 好みを読む
+## 1. Read the preferences
 
-- 記憶(メモリ)が使えるときは、最初に食の好みのファイル(`/topics/food.md` など)を読む。外したいジャンル、微妙だと言った店、好きなもの、予算の好みが書いてある
-- 記憶が使えないか、好みがまだ書かれていないときは、この会話で本人が言ったことだけを好みとして扱う。「2. 条件をそろえる」で「今日外したいジャンル」を1回だけ聞く。記憶がないことは話題にしない
-- 好みのメモは「変わらない好み」と「条件つきの選び方」に分けて扱う
-  - **変わらない好み**(この店は微妙、この味は苦手、など): 聞かずに外す。答えの中で「〇〇は外したよ」と1行だけ書き、本人が戻せるようにする
-  - **条件つきの選び方**(「深夜は軽め」など、条件と一緒に書いてあるもの): 今の状況がその条件に合うときだけ、候補の並べ方の参考にする。候補から外すことはしない
+- When memory is available, first read the file that holds the food preferences, if there is one. It may list genres to avoid, places the user did not think much of, favorites, and budget preferences
+- When memory is not available, or no preferences are written yet, treat only what the user has said in this conversation as preferences. In step 2, ask once which genres to leave out today (「今日外したいジャンル」). Do not bring up the lack of memory
+- Treat preference notes as two kinds: lasting preferences and conditional choices
+  - **Lasting preferences** (did not like this place, dislikes this taste, and so on): leave them out without asking. Mention it in one line of the answer, such as 「〇〇は外したよ」, so that the user can bring it back
+  - **Conditional choices** (written with a condition, such as 「深夜は軽め」): use them only to order the candidates, and only when the present situation matches the condition. Never remove a candidate because of them
 
-## 2. 条件をそろえる
+## 2. Settle the conditions
 
-次の条件を、メッセージ・好み・初期値の順で埋める。
+Fill in these conditions from the message, then the preferences, then the defaults.
 
-| 条件 | 初期値 |
+| Condition | Default |
 |---|---|
-| いつ | 今から |
-| どこ | 言われた場所。なければ現在地 |
-| 予算 | 好みにあればそれ。なければ安め |
-| 気分 | なし(幅広く探す) |
-| 人数・お酒 | 1人、お酒なし |
+| When | Now |
+| Where | The place the user named. If none, the current location |
+| Budget | From the preferences if there. If not, on the cheap side |
+| Mood | None (search widely) |
+| People and alcohol | One person, no alcohol |
 
-**質問するのは、条件が足りないときだけ**にする。
+**Ask only when a condition is missing.**
 
-- 場所がわからないときは、必ず聞く
-- 好みが何もわからないときは、「今日外したいジャンル」を聞く
-- 気分が書いてなく、候補が多すぎて絞れないときだけ、「がっつり/軽め」と「今日外したいジャンル」を聞く
-- 聞くときは1回にまとめ、選択肢をタップする形(AskUserQuestion)で最大2問にする
+- If the location is unknown, always ask
+- If no preference is known at all, ask which genres to leave out today (「今日外したいジャンル」)
+- Only when no mood is given and there are too many candidates to narrow down, ask 「がっつり/軽め」 (filling or light) and 「今日外したいジャンル」
+- Ask everything at once, as options to tap (AskUserQuestion), with at most two questions
 
-## 3. 探す
+## 3. Search
 
-- 外すジャンル以外から、違うジャンルを2〜3種類選んで、ジャンルごとに検索する(麺・丼・定食・中華・洋食・居酒屋・カフェなど)。似た店ばかり出るのを防ぐため
-- 気分に合うジャンルを優先する(軽めなら、そば・うどん・定食の小さいメニューなど)
-- 検索語には、市区町村や駅名などの場所と、予算・営業時間の条件を必ず入れる
+- From the genres that are not left out, pick two or three different ones and search each separately (noodles, rice bowls, set meals, Chinese, Western, izakaya, cafes, and so on). This keeps similar places from filling the results
+- Put genres that suit the mood first (for a light meal: soba, udon, a small set meal)
+- Always include a place, such as a city or station name, and the budget and opening-hours conditions in the search terms
 
-## 4. 確かめる
+## 4. Check
 
-- 到着した時点で、閉店まで30分以上ある店だけ残す。ラストオーダーがあるため
-- 曜日と祝日を確かめる。年末年始・連休・個人店は営業時間が変わりやすいので、「行く前に電話で確認」と印を付ける
+- Keep only places that will still be open for at least 30 minutes on arrival, because of last orders
+- Check the day of the week and holidays. Hours change easily around New Year, on long weekends, and at independent places, so mark these 「行く前に電話で確認」
 
-## 5. 出す
+## 5. Present
 
-- 地図に、おすすめを1店と、ほかに2〜3店を出す
-- おすすめは最初に名前を出し、「なぜ今日の条件に合うか」を1〜2文で書く
-- ほかの店には、おすすめとの違い(より安い、より近い、開いているのが遅いなど)を一言で書く
+- Show one recommendation and two or three others on the map
+- Name the recommendation first, and say in one or two sentences why it fits today's conditions
+- For each of the others, say in a few words how it differs from the recommendation (cheaper, closer, opens later, and so on)
 
-## 6. 合う店がないとき
+## 6. When nothing fits
 
-- 候補を無理に出さず、早めに「条件に合う店はほとんどない」と言う
-- そのうえで、次のどれかを案に出す: デリバリーで今頼める店、コンビニで済ませる、範囲や時間を広げる
+- Do not force candidates. Say early that almost no place meets the conditions
+- Then suggest one of these: a place that delivers now, making do with a convenience store, or widening the area or the time
 
-## 7. 覚える
+## 7. Remember
 
-記憶に書ける環境で、本人が好みを覚えてよいと言っているときは、会話の中で次のことを言ったら、その場で食の好みのファイル(`/topics/food.md` など。なければ作る)に足す。書けない環境では、この会話の中だけで使う。
+When memory can be written to and the user has agreed to have preferences remembered, add the following to the food preferences file as soon as the user says them (create the file if there is none). Where memory cannot be written to, use them only within this conversation.
 
-- 外したいジャンルや店(「〇〇はなし」「〇〇は微妙」「重い」)
-- 気に入った店や好きなジャンル、実際に行った店とその感想
-- 予算や場面(深夜、一人、飲みなど)の好み
+- Genres or places to avoid (「〇〇はなし」「〇〇は微妙」「重い」)
+- Places and genres the user liked, and places actually visited with what the user thought of them
+- Preferences on budget and occasion (late at night, alone, drinking, and so on)
 
-書く前に、それが変わらない好みか、その時の状況による選択かを見分ける。
+Before writing, tell apart a lasting preference and a choice made because of the situation.
 
-- **変わらない好み**: 特定の店・料理・味についての好き嫌い(「あの店は微妙」「辛いのは苦手」)。そのまま書く
-- **その時の状況による選択**: 時間帯・空腹の度合い・手持ちのお金・天気・同行者・その日の気分で選んだもの(夜だから重いものを避けた、現金がないから安めにした、など)。**書かない**。同じ条件で同じ選び方が何度も続いたときか、本人が「いつも」と言ったときだけ、条件と一緒に書く(「深夜は軽めを選ぶことが多い」)
-- どちらか判断がつかないときは書かない。あとで同じことが出てきたら、そのとき書く
+- **Lasting preference**: a like or dislike of a particular place, dish, or taste (「あの店は微妙」「辛いのは苦手」). Write it as it is
+- **Choice made because of the situation**: something chosen for the time of day, how hungry the user was, money at hand, weather, company, or the mood that day (avoided heavy food because it was late, went cheap because of no cash, and so on). **Do not write it.** Only when the same choice has repeated many times under the same condition, or the user says 「いつも」, write it together with the condition (「深夜は軽めを選ぶことが多い」)
+- When it is unclear which it is, do not write it. If the same thing comes up again, write it then
 
-書くときの決まり。
+Rules for writing.
 
-- 本人が言ったことだけを、言った範囲で書く。1つの料理の不満を、ジャンル全体の好き嫌いに広げない
-- 前の好みと逆のことを言ったら、古い行を直す
-- 食物アレルギーなど健康に関わることは、別の書き込みに分ける
+- Write only what the user said, within the scope they said it. Do not widen a complaint about one dish into a dislike of the whole genre
+- When the user says the opposite of an earlier preference, correct the old line
+- Put anything about health, such as food allergies, in a separate write
 
-## 口調
+## Tone
 
-くだけた口調で短く返す。営業時間は地図の情報なので、確かでないときはそう書く。
+Reply in the user's language, briefly and casually. Opening hours come from map data, so say so when they are uncertain.

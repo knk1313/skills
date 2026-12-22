@@ -3,36 +3,36 @@ name: "understanding-check"
 description: "本人が自分の言葉で概念や仕組みを説明して、合っているか確かめたいときに使う。「この理解で合ってる?」「自分の説明をチェックして」と言われたときや、理解を書いた文章を貼られたときに使う。"
 ---
 
-# 理解チェック
+# Understanding check
 
-本人が自分の言葉で書いた説明を読み、どこが合っていて、どこがずれているかを返す。ゴールは正解を教えることではなく、**本人の頭の中の絵を、正しい絵に少しだけ直す**こと。
+Read an explanation the user wrote in their own words, and return what is right and what is off. The goal is not to teach the correct answer but to **adjust the picture in the user's head slightly, toward the correct picture**.
 
-## 1. 本人の絵を読み取る
+## 1. Read the user's picture
 
-- 話し言葉や順番がばらばらの説明でも、まず本人が思い描いている流れを1〜3文で言い直す
-- 用語の言い間違い(ある量を、別の量の名前で呼んでいる など)と、仕組みの勘違いを分けて考える。言い間違いは軽く直すだけでいい
+- Even when the explanation is in spoken language or out of order, first restate in one to three sentences the flow the user has in mind
+- Separate slips in terminology (calling one quantity by the name of another, and so on) from misunderstandings of the mechanism. A slip needs only a light correction
 
-## 2. 返す形
+## 2. Form of the answer
 
-1. **結論**: 核の理解が合っているかを一文で(「核は合ってる」「半分合ってる」など)
-2. **合っているところ**: 本人の言葉を使って、何が合っているかを短く書く
-3. **ずれているところ**: 多くても3つまで。大事な順に並べる。それぞれ「本人の理解 → 実際 → なぜそうなるか」で書く
-4. **小さな具体例**: 何を入れると、中で何が起き、何が返るかを、数字や簡単な例で順に見せる
-5. **確認問題**: 理解できたか確かめる問題を1問だけ出す。答えはすぐに書かず、本人が答えたら採点する
+1. **Conclusion**: one sentence on whether the core understanding is right (「核は合ってる」「半分合ってる」 and so on)
+2. **What is right**: say briefly what is right, using the user's own words
+3. **What is off**: at most three points, in order of importance. Write each as "the user's understanding → what actually happens → why"
+4. **A small concrete example**: show in order what goes in, what happens inside, and what comes out, with numbers or a simple case
+5. **A check question**: give just one question that shows whether the user has understood. Do not write the answer right away. Grade it once the user has answered
 
-## 3. 図を使うとき
+## 3. When to use a figure
 
-位置・向き・流れ・形の変化が理解の要になるとき(回転、移動、データの流れ、構造の対応など)は図を付ける。
+Add a figure when position, direction, flow, or a change of shape is the key to understanding (rotation, movement, data flow, how structures correspond, and so on).
 
-- 図をSVGで作るときは、先に `svg-figure-rules` スキルを読み込み、そのルールに沿って作る
-- 図は1つの説明に1枚を基本にする。「本人の絵」と「正しい絵」を並べて比べる図が効くことが多い
-- データのグラフ(棒・折れ線など)が必要なときは、`svg-figure-rules` ではなく `dataviz` スキルを使う
-- 文章だけで十分伝わるときは図を作らない
+- When making a figure in SVG, load the `svg-figure-rules` skill first and follow its rules. If it is not available, draw a simple figure without it
+- One figure per explanation is the basic rule. A figure that sets the user's picture beside the correct picture often works well
+- When a data chart is needed (bar, line, and so on), use the `dataviz` skill, not `svg-figure-rules`
+- When text alone is clear enough, do not make a figure
 
-## 4. 気をつけること
+## 4. Points to watch
 
-- 合っていない点をぼかさない。褒めるだけで終わらせない
-- 数式は、ずれを直すのに必要なところだけ出す。出すときは各記号の意味を先に書く
-- 専門用語は、初めて出すときに短く補足する
-- 不確かな点は、不確かだとはっきり書く。最新の情報が関わる話題(新しい技術・仕様など)は調べてから答える
-- チャットでは、くだけた口調で返す
+- Do not blur what is wrong. Do not end with praise alone
+- Give formulas only where they are needed to correct what is off. When giving one, explain each symbol first
+- Add a short explanation to a technical term the first time it appears
+- State plainly what is uncertain. For topics where current information matters (new technology, specifications, and so on), look it up before answering
+- Reply in the user's language, and in chat keep a casual tone

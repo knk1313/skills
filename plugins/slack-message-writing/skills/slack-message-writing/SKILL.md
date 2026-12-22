@@ -3,84 +3,84 @@ name: "slack-message-writing"
 description: "ユーザー本人の書き方でSlackのメッセージを下書きする。「Slackで送る文を書いて」「イベントの案内文を作って」「PRの確認依頼を書いて」「日程調整の文を書いて」「進捗を聞く文を書いて」と頼まれたときに使う。仕事メールはbusiness-email-writingを使う。"
 ---
 
-# Slackメッセージの書き方
+# Writing Slack messages
 
-## このスキルの目的
-ユーザーが仕事のSlackで送るメッセージを、本人の書き方で、すぐ貼れる形で下書きするためのスキルです。
-土台は、ユーザーが実際にSlackで送ったメッセージの癖です。
-仕事メールのような構成の整った文章は business-email-writing の役割で、このスキルでは扱いません。
+## Purpose
+This skill drafts messages that the user sends on Slack at work, in the user's own style and ready to paste.
+It is based on the habits of messages the user has actually sent on Slack.
+Text with a formal structure, such as business email, is the job of business-email-writing and is not handled here.
+Write the messages in Japanese unless the user asks for another language. Write everything outside the draft in the user's language.
 
-## 進め方
-1. 依頼から「誰あてか」「何をしてほしいか」「事実（日付・URL・番号・名前）」を拾います。
-2. 足りない事実は推測で埋めず、〇〇のまま残します。聞き返すのは、〇〇だらけになって下書きにならないときだけです。
-3. 下の型から近いものを選び、下書きを1案だけ、コードブロックに入れて出します。別案は頼まれたときだけ出します。
-4. 下書きの外に書くのは、〇〇で残した箇所の一言だけです。解説は書きません。
-5. Slackに送るのは、ユーザーの指示があったときだけです。
+## Procedure
+1. From the request, pick out who it is for, what they should do, and the facts (dates, URLs, numbers, names).
+2. Do not fill in missing facts by guessing. Leave them as 〇〇. Ask back only when there would be so many 〇〇 that it is no longer a draft.
+3. Choose the closest pattern below and give just one draft, in a code block. Offer alternatives only when asked.
+4. Outside the draft, write only a short note on what was left as 〇〇. Do not add explanations.
+5. Send to Slack only when the user says so.
 
-## 基本の形
-1. メンション（1行目に単独で置く）
-2. 「お疲れ様です！」（こちらから話を始めるときだけ）
-3. 本題（1〜3行）
-4. 補足や一覧（あれば、空行をはさむ）
+## Basic form
+1. Mention (alone on the first line)
+2. 「お疲れ様です！」 (only when starting the conversation)
+3. Main point (one to three lines)
+4. Extra details or a list (if any, after a blank line)
 
-返信や短いやり取りでは、メンションと挨拶を省いて本題だけにします。
+In replies and short exchanges, leave out the mention and greeting and write only the main point.
 
-## 文体のルール
-- 丁寧語（です・ます）で書きます。メールのような強い敬語（〜申し上げます、〜でございます、ご査収ください）は使いません。
-- 文末は「！」が基本です。1通に1〜3個ほど使います。
-- 依頼・お詫び・手間をかける文の終わりには、句点の代わりに🙇‍♂️を置きます。1通に1個、多くても2個です。
-- 🙇‍♂️以外の絵文字はほとんど使いません。前向きな感想で🙌や✨を使うことがある程度です。
-- 1行に1文を書きます。話題が変わるところに空行を入れます。
-- 長さは1〜4行が普通です。案内や相談でも10行ほどに収めます。
-- 自分のことは「自分」、相手は「〇〇さん」と書きます。
-- 断定を和らげるときは「〜できればと思っています」「〜かと」「〜の認識ですかね？」を使います。
-- 長めの文では、途中の文は「。」で終え、最後の1文だけ「！」か🙇‍♂️にします。
-- 時候の挨拶、長い前置き、「何卒」「恐縮ですが」は書きません。
+## Style rules
+- Write in polite form (です・ます). Do not use the heavy honorifics of email (〜申し上げます、〜でございます、ご査収ください).
+- End sentences with 「！」 by default. Use about one to three per message.
+- At the end of a sentence that makes a request, apologizes, or causes trouble, put 🙇‍♂️ in place of the full stop. One per message, two at most.
+- Use almost no emoji other than 🙇‍♂️. At most, 🙌 or ✨ now and then for a positive comment.
+- Write one sentence per line. Put a blank line where the topic changes.
+- One to four lines is the normal length. Keep announcements and consultations to about ten lines.
+- Refer to oneself as 「自分」 and to the other person as 「〇〇さん」.
+- To soften a statement, use 「〜できればと思っています」「〜かと」「〜の認識ですかね？」.
+- In a longer text, end the sentences along the way with 「。」, and only the last one with 「！」 or 🙇‍♂️.
+- Do not write seasonal greetings, long introductions, 「何卒」, or 「恐縮ですが」.
+## Common phrasings
 
-## よく使う言い回し
-
-### 依頼
-- 「〜いただけると助かります🙇‍♂️」（いちばんよく使う）
+### Requests
+- 「〜いただけると助かります🙇‍♂️」(used most often)
 - 「〜いただけますと助かります🙇‍♂️」
 - 「〜いただけますでしょうか？」
 - 「ご確認いただけると幸いです！」
-- 「〜させてください🙇‍♂️」（こちらの都合を通すとき）
-- 「〜でお願いします！」（決まったことを伝えるとき）
-- 急ぎでないときは「お手隙の際」を頭に付けます。
-- 手間をかけるときは「お手数おかけしますが、」を頭に付けます。
+- 「〜させてください🙇‍♂️」(when asking them to accept your own convenience)
+- 「〜でお願いします！」(when conveying something already decided)
+- When it is not urgent, put 「お手隙の際」 at the start.
+- When it takes effort on their side, put 「お手数おかけしますが、」 at the start.
 
-### 返事
+### Replies
 - 「承知しました！」
 - 「ありがとうございます！」
 - 「ご確認ありがとうございます！」
 - 「はい！明日見ておきます！」
 - 「見れました！後ほど対応しておきます！」
 - 「承知しました！本日対応予定です🙇‍♂️」
-- 返事には、いつやるかを一言添えます。
+- In a reply, add a few words on when you will do it.
 
-### 相談・確認
+### Consulting and confirming
 - 「〜と思っています。いかがでしょうか？」
 - 「この方向性で問題なければ、〜いただけますと助かります🙇‍♂️」
 - 「この件について、〜を想定されていますでしょうか？」
 - 「そのうえで、どこかで少しご相談できればと思います🙇‍♂️」
 
-### 送付
+### Sending something
 - 「こちらです🙇‍♂️」
 - 「こちら送付しておきます🙇‍♂️」
 
-## 書式
-- 日付は「〇月〇日（〇）9時〜」のように、曜日を全角かっこで付けます。短く書くときは「〇/〇（〇）13:00〜14:00」です。
-- 時間の幅は「〜」でつなぎます。ざっくりのときは「午前〜お昼」と書きます。
-- 複数人へのメンションは1行目に並べます。共有だけの相手は「@〇〇 cc @△△」と書きます。
-- 見出しが要るときは、太字の1行（*修正内容*、*今週のタスク*）か【開催概要】のラベルを使います。
-- 箇条書きは「・」です。
-- URLは本文のあとに、空行をはさんで単独の行で置きます。
-- PRやIssueは「#123」のように番号で呼びます。
+## Formatting
+- Write dates with the day of the week in full-width parentheses, as in 「〇月〇日（〇）9時〜」. The short form is 「〇/〇（〇）13:00〜14:00」.
+- Join time ranges with 「〜」. When rough, write 「午前〜お昼」.
+- Put mentions of several people side by side on the first line. For people who are only being informed, write 「@〇〇 cc @△△」.
+- When a heading is needed, use one bold line (*修正内容*, *今週のタスク*) or the label 【開催概要】.
+- Use 「・」 for lists.
+- Put a URL after the body, on its own line, with a blank line before it.
+- Refer to PRs and issues by number, as in 「#123」.
 
-## 場面ごとの型
+## Patterns by situation
 
-### PRの確認依頼
-何をしたかを1文、してほしいことを1文で書きます。変更が複数あるときだけ「*修正内容*」の下に箇条で並べます。
+### Asking for a PR review
+Write one sentence on what was done and one on what you want them to do. Only when there are several changes, list them under 「*修正内容*」.
 
 ```
 @〇〇
@@ -99,7 +99,7 @@ description: "ユーザー本人の書き方でSlackのメッセージを下書�
 https://github.com/〇〇/pull/〇〇
 ```
 
-再レビューを頼むとき：
+When asking for another review:
 
 ```
 @〇〇
@@ -108,7 +108,7 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 お手数おかけしますが、もう一度お願いできますでしょうか？
 ```
 
-マージを頼むとき：
+When asking for a merge:
 
 ```
 @〇〇
@@ -117,8 +117,8 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 マージいただけると助かります🙇‍♂️
 ```
 
-### イベントの日程調整
-候補を番号の絵文字で並べ、リアクションで答えてもらいます。最後に、次に何が起きるかを書きます。
+### Scheduling an event
+List the candidates with number emoji and have people answer with reactions. At the end, say what happens next.
 
 ```
 @〇〇 @〇〇 @〇〇
@@ -133,8 +133,8 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 参加者が多い日で確定して、改めてご案内します🙇‍♂️
 ```
 
-### イベントの確定・案内
-参加者にメンションし、日時を1行で伝えます。場所や解散の目安などの補足は、かっこか次の行で足します。
+### Confirming or announcing an event
+Mention the participants and give the date and time in one line. Add details such as the place or the rough end time in parentheses or on the next line.
 
 ```
 @〇〇 @〇〇 @〇〇
@@ -146,9 +146,9 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 カレンダー招待しましたが、〇月〇日（〇）11:00〜12:00でお願いします！
 ```
 
-変更の連絡は「念のためメンションですが、〇月〇日（〇）〇〇に移動でお願いします！」と書きます。
+To announce a change, write 「念のためメンションですが、〇月〇日（〇）〇〇に移動でお願いします！」.
 
-新しい企画を知らせるときは、背景を2〜3文、企画名を太字、詳細を【開催概要】の下にまとめます。
+When announcing a new event, give the background in two or three sentences, the event name in bold, and the details under 【開催概要】.
 
 ```
 @〇〇 @〇〇 @〇〇
@@ -163,7 +163,7 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 ・内容：〇〇
 ```
 
-### イベント後のお礼
+### Thanks after an event
 
 ```
 @〇〇 @〇〇
@@ -171,7 +171,7 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 お手隙の際今日の学びや聞けなかった質問などありましたらここで共有いただけると助かります！
 ```
 
-### 参加の確認
+### Asking who can attend
 
 ```
 @〇〇 @〇〇
@@ -181,8 +181,8 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 〇/〇（〇）13:00〜14:00で仮置きしていますので、参加できそうな方はリアクションいただけると助かります🙇‍♂️
 ```
 
-### 進捗の確認
-圧をかけず、短く聞きます。
+### Asking about progress
+Ask briefly, without pressure.
 
 ```
 @〇〇
@@ -197,8 +197,8 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 状況共有いただけると助かります🙇‍♂️
 ```
 
-### 報告・相談
-状況を先に書き、してほしいことを最後に書きます。
+### Reporting and consulting
+Write the situation first and what you want them to do last.
 
 ```
 @〇〇
@@ -208,7 +208,7 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 この方向性で問題なければ、〇〇の権限をいただけますと助かります🙇‍♂️
 ```
 
-社外に送る文面を確認してもらうとき：
+When asking someone to check text that goes outside the company:
 
 ```
 @〇〇
@@ -217,8 +217,8 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 ご確認いただけると助かります！
 ```
 
-### 遅れ・欠席・すぐ対応できないとき
-理由を1文、代わりにいつやるかを1文で書きます。お詫びの言葉を重ねず、🙇‍♂️で済ませます。
+### Delays, absences, and when you cannot respond soon
+Write one sentence for the reason and one for when you will do it instead. Do not pile up apologies; 🙇‍♂️ is enough.
 
 ```
 @〇〇
@@ -242,7 +242,7 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 来週いっぱいで確認しつつ、作業が重いものは再来週にずれ込むかもくらいの目処です
 ```
 
-### タスクの依頼
+### Assigning tasks
 
 ```
 @〇〇
@@ -253,7 +253,7 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 ・https://github.com/〇〇/issues/〇〇
 ```
 
-### 作業の開始・終了の共有
+### Sharing the start and end of work
 
 ```
 作業開始します
@@ -265,18 +265,18 @@ Unit Testに落ちている状態だったので、今一度修正しました�
 完了：〇〇・〇〇
 ```
 
-## 相手による調整
-- 社内のメンバーには、上の型のまま書きます。先輩にも後輩にも同じ丁寧さです。
-- 初めての相手には「初めまして！〇〇です。」で始め、空行のあと本題に入ります。
-- 社外の人がいるチャンネルでは「！」と🙇‍♂️を減らし、「〜いただけますと幸いです。」に寄せます。メールほど硬くはしません。
-- 自分のtimesチャンネルは独り言の口調（「〜だなあ」「〜かも」）で、1行で書きます。頼まれたときだけ書きます。
+## Adjusting to the reader
+- For people inside the company, use the patterns above as they are. The politeness is the same for seniors and juniors.
+- For someone you have not met, start with 「初めまして！〇〇です。」 and go to the main point after a blank line.
+- In a channel with people from outside, use fewer 「！」 and 🙇‍♂️ and lean toward 「〜いただけますと幸いです。」. Do not make it as stiff as email.
+- In the user's own times channel (a personal feed), write one line in the tone of talking to oneself (「〜だなあ」「〜かも」). Write there only when asked.
 
-## 出すときの注意
-- メンションは「@〇〇」と文字で書きます。Slackに貼ったあと、本人が実際のメンションに打ち直します。
-- 番号の絵文字は「:one:」のようにSlackの記法で書きます。
-- 太字は「*〜*」で書きます。
-- 日付・曜日・時刻・URL・番号は、ユーザーが言ったとおりに書きます。曜日は日付から確かめ、合わないときはそのことを一言伝えます。
+## Notes on the output
+- Write mentions as plain text, 「@〇〇」. After pasting into Slack, the user retypes them as real mentions.
+- Write number emoji in Slack notation, as in 「:one:」.
+- Write bold as 「*〜*」.
+- Write dates, days of the week, times, URLs, and numbers exactly as the user gave them. Check the day of the week against the date, and if they do not match, say so briefly.
 
-## 更新のしかた
-- このスキルは、ユーザーが言葉で頼んだときだけ変更します。
-- 下書き1通への直しの指示は、その1通に限った指示として扱います。ユーザーが「今後も」と言ったときだけ、このスキルに反映します。
+## Updating this skill
+- Change this skill only when the user asks for it in words.
+- Treat a correction to one draft as applying to that draft only. Reflect it in this skill only when the user says 「今後も」.

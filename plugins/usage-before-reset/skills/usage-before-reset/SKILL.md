@@ -3,46 +3,46 @@ name: "usage-before-reset"
 description: "Claudeの週間上限のリセット前に、残った使用量で開いているIssueや溜まった案を片付けるときに使う。「使用量が余ってる」「リセット前に何か回して」と言われたときに使う。"
 ---
 
-# リセット前の使用量消化
+# Using up the allowance before the reset
 
-週間上限のリセット前に、余った使用量を「あとで必ず役に立つ作業」に変えるための手順。ゴールは使い切ることではなく、**リセットまでに終わって、レビューできる成果を残す**こと。
+Steps for turning the usage left over before the weekly limit resets into work that is sure to be useful later. The goal is not to use everything up but to **leave results that are finished before the reset and can be reviewed**.
 
-## 1. 残りの量と時間をつかむ
+## 1. Find out how much usage and time are left
 
-- 残りの使用量はClaudeからは見えない。本人に、claude.aiの使用量の画面かClaude Codeの `/usage` の数字を聞く。わからなければ「残り半分」とみなして進め、そう書く
-- リセットの日時は本人に聞くか、記憶にあればそれを使う。リセットまでの残り時間を計算し、リセット30分前には新しい作業を始めない
+- Claude cannot see the remaining usage. Ask the user for the number on the usage screen of claude.ai or from `/usage` in Claude Code. If it is unknown, assume half is left, go on, and say so
+- Ask the user when the reset is, or use memory if it is there. Work out the time left until the reset, and start no new work within 30 minutes of it
 
-## 2. 候補を集める
+## 2. Collect candidates
 
-次の順に集める。
+Collect in this order.
 
-1. 本人のリポジトリの開いているIssue。`gh api user --jq .login` で本人のアカウントを確かめ、`gh search issues --owner <アカウント> --state open --limit 100` で一覧にする。ラベル・最終更新日・本文の長さも取る
-2. 開いたままのPRのうち、レビュー待ちや修正待ちのもの
-3. 本人が会話で「あとでやりたい」と言っていた案(記憶にあるもの)
+1. Open issues in the user's repositories. Confirm the account with `gh api user --jq .login`, and list them with `gh search issues --owner <account> --state open --limit 100`. Also take the labels, the last update, and the length of the body
+2. Open PRs that are waiting for review or for fixes
+3. Ideas the user said in conversation they wanted to do later (those in memory)
 
-## 3. 選ぶ
+## 3. Choose
 
-各候補を次の3つで見て、上から選ぶ。
+Look at each candidate in these three ways, and choose from the top.
 
-- **終わる大きさか**: 1タスクが1〜2時間以内に終わるか。終わらないものは、今回は「設計だけ」「調査だけ」に切り出す
-- **確かめられるか**: テストやビルドで動作を確かめられるもの、またはレビューで判断できるものを優先する
-- **あとで効くか**: 普段使っているツールの不具合や改善を、新しい実験より先にする
+- **Is it a size that can be finished**: does one task end within one to two hours. If not, cut out only the design or only the investigation for this time
+- **Can it be checked**: prefer what can be confirmed by tests or a build, or judged in review
+- **Will it pay off later**: put bugs and improvements in tools the user uses every day ahead of new experiments
 
-選んだ一覧(タスク・リポジトリ・担当モデル・見込み時間)を本人に1回だけ見せて、進めてよいか聞く。本人が不在なら、リスクの低いもの(テスト追加・ドキュメント・小さな修正)だけで進める。
+Show the chosen list (task, repository, model in charge, estimated time) to the user once, and ask whether to go ahead. If the user is away, go ahead only with low-risk work (adding tests, documentation, small fixes).
 
-## 4. 回す
+## 4. Run
 
-- モデルを分ける: 設計とレビューは上位のモデル、実装は軽いモデル。本人がモデルの使い分けを決めていれば、それに従う。最上位の重いモデルは、難しい設計のときだけにする
-- 独立したタスクはサブエージェントで並列に回す。同じリポジトリの同じファイルを触るタスクは並列にしない
-- 1タスクごとにブランチを切り、PRを作るところで止める。**mainへのマージはしない**
-- GitHubの文書の書き方(名前の書き方など)に本人のルールがあれば、それに従う
+- Split the models: a higher-tier model for design and review, a lighter model for implementation. If the user has decided how to split models, follow that. Use the heaviest top-tier model only for hard design
+- Run independent tasks in parallel with subagents. Do not run in parallel tasks that touch the same file in the same repository
+- Cut a branch for each task, and stop at creating the PR. **Do not merge into main**
+- If the user has rules for writing on GitHub (how names are written, and so on), follow them
 
-## 5. 報告する
+## 5. Report
 
-リセット前に、次の形でまとめる。
+Before the reset, summarize in this form, in the user's language.
 
-- 終わったもの: PRのリンクと、何を確かめたか
-- 途中のもの: どこまで進んだか、次に何をするか
-- やめたもの: 理由(大きすぎた、仕様が決まっていない など)
+- Finished: links to the PRs, and what was checked
+- In progress: how far it got, and what to do next
+- Dropped: the reason (too large, spec not decided, and so on)
 
-本人があとで見て、マージするかどうかを判断できる状態にしておく。
+Leave it so that the user can look later and decide whether to merge.
