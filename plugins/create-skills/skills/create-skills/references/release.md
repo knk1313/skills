@@ -20,7 +20,7 @@ Claude Code compares the installed version string with the newly computed one an
 | Set, but not bumped | Does not change | Stays at the last Release |
 | Set, and bumped in the same PR | Moves to that version | A Release with the same version is created |
 
-Without it, the same skill differs between places on the same day, and a bug report cannot be tied to a version. Use the third row everywhere. Its weakness is a forgotten bump, which `skill_repo.py check` and the CI of separate repositories catch.
+Without it, the same skill differs between places on the same day, and a bug report cannot be tied to a version. Use the third row everywhere. Its weakness is a forgotten bump, which `skill_repo.py check` and the CI of `skills` and of separate repositories catch.
 
 Do not set `version` in the catalog entry. When both exist, `plugin.json` wins and the number in the catalog becomes wrong.
 

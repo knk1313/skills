@@ -46,12 +46,12 @@ Go down the table and take the first match. Tell the user the place and the reas
 | --- | --- | --- |
 | 1 | It is useless once client, employer, or personal information is removed | Do not publish. Install it directly in the app, or use a private repository |
 | 2 | It serves the development flow in Claude Code (PRs, reviews, handing over designs) | `skills/` in `knk1313/harness` |
-| 3 | It installs packages at run time, needs its own CI or build, or is released often on its own schedule | Its own repository, `knk1313/<skill-name>` |
-| 4 | None of the above (SKILL.md only, or scripts that use only the standard library) | `plugins/<skill-name>/` in `knk1313/skills` |
+| 3 | It installs packages at run time, needs its own CI, needs a build before each use, or is released often on its own schedule | Its own repository, `knk1313/<skill-name>` |
+| 4 | None of the above (SKILL.md only, scripts that use only the standard library, or prebuilt scripts that need no install when used) | `plugins/<skill-name>/` in `knk1313/skills` |
 
 - **When unsure, choose 4.** Every separate repository adds its own CI, README, and releases to maintain. Moving from 4 to 3 later only swaps `source` in the catalog and keeps the name
 - Do not decide by line or file count. What matters is whether using it installs anything and whether it needs its own release history
-- For 3 and 4, **always list it in the catalog** (`marketplace.json` and the README of `knk1313/skills`). An unlisted skill cannot be found and is missing from the bundled zips. For 2, the single `harness` entry is enough
+- For 3 and 4, **always list it in the catalog** (`marketplace.json` and the README of `knk1313/skills`). An unlisted skill cannot be found and is missing from the bundled zips. For 2, the single `harness` entry in `marketplace.json` is enough, but add a row for the skill to the 「開発系」 table of the README
 
 ## 3. Write the content
 
@@ -118,7 +118,7 @@ python3 scripts/skill_repo.py register --catalog <path-to-skills-repo> --repo kn
 ```
 
 - For a separate repository, add AGENTS.md, CLAUDE.md, and the issue and PR templates with `/harness:setup`, and fill in 「使い方」 in the README
-- For harness, put the folder in `skills/<skill-name>/`, bump the version in harness's `plugin.json`, and update its README
+- For harness, put the folder in `skills/<skill-name>/`, bump the version in harness's `plugin.json`, and update its README. Put a subagent that the skill calls in `agents/` of harness, so that nothing has to be prepared by hand
 - Register a separate repository only after its first Release exists. Registered earlier, it is missing from the bundled zips
 
 ## 5. Check it
