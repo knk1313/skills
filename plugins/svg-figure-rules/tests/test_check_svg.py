@@ -15,7 +15,7 @@ SCRIPT = SKILL_DIR / "scripts" / "check_svg.py"
 
 
 def template() -> str:
-    """SKILL.md の「8. 雛形」の SVG を取り出す。"""
+    """SKILL.md の「8. Template」の SVG を取り出す。"""
     text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
     match = re.search(r"```xml\n(.*?)```", text, re.S)
     assert match, "SKILL.md に xml のコードブロックがない"

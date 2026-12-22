@@ -1,133 +1,133 @@
 ---
 name: business-email-writing
-description: Drafts the user's Japanese business emails (to clients or colleagues) in their own structured style, with a senior colleague's work emails as a reference for structure and phrasing.
+description: "仕事で送る日本語のメール（社外の取引先あて、社内あて）の下書きを、本人の構成と言い回しで作るときに使う。「メールの文面を考えて」「取引先に返信を書いて」「日程調整のメールを作って」「お詫びのメールを書いて」「催促のメールを送りたい」と頼まれたときに使う。Slackのメッセージはslack-message-writingを使う。"
 ---
 
-# 仕事メールの書き方
+# How to write work emails
 
-## このスキルの目的
-仕事で送るメール（社外の取引先あて、社内あて）の下書きを、ユーザー本人の書き方で作るためのスキルです。会社や所属先を問わず使います。
-土台にするのは、ユーザー自身の仕事メールの癖です。
-ユーザーのメールに例が少ない場面（提案、日程調整、催促、見送りを受けたときなど）は、先輩社員の仕事メールの構成と言い回しを参考にします。
-このスキルは、構成を考えて丁寧に書く仕事メール専用です。ユーザーが Slack などで普段書く文章とは別物として扱います。
+## Purpose of this skill
+Use this skill to draft work emails (to external clients and business partners, or to colleagues) in the user's own writing style. Use it regardless of company or affiliation. Write the email drafts in Japanese.
+Base the drafts on the habits in the user's own work emails.
+For situations with few examples in the user's emails (proposals, scheduling, follow-ups, being turned down, and so on), refer to the structure and phrasing of a senior colleague's work emails.
+This skill is only for work emails that are structured and written carefully. Treat them separately from the writing the user normally does on Slack and similar tools.
 
-## 基本の形
-1. 宛名
-2. 書き出し（挨拶と名乗り）
-3. お礼（あれば）
-4. 本題（1通につき目的は1つが基本です）
-5. 結び
-6. 署名
+## Basic structure
+1. Addressee
+2. Opening (greeting and self-introduction)
+3. Thanks (if any)
+4. Main point (as a rule, one purpose per email)
+5. Closing
+6. Signature
 
-## 宛名
-- 社外あては、1行目に会社名、2行目に「〇〇様」と書きます。
-- 相手が複数いるときは、1人1行で並べます。
-- CC があるときは、宛名の下に「（CC：〇〇様、関係者の皆様）」と書きます。
-- 柔らかく返したいときは「〇〇さま」とひらがなにすることもあります。
-- 社内あては、会社名を書かずに「〇〇さん」か「〇〇様」とします。
+## Addressee
+- For external recipients, write the company name on line 1 and 「〇〇様」 on line 2.
+- With several recipients, list one per line.
+- With CC, write 「（CC：〇〇様、関係者の皆様）」 below the addressee.
+- To reply in a softer tone, you may write 「〇〇さま」 with the honorific in hiragana.
+- For internal recipients, omit the company name and use 「〇〇さん」 or 「〇〇様」.
 
-## 書き出し
-- 社外あての基本は「お世話になっております。」と「株式会社〇〇の△△です。」です。名乗る会社名は、そのメールを送る所属先にします。
-- 丁寧さを上げたいときは「いつも大変お世話になっております。」や「平素より大変お世話になっております。」を使い、名乗りを「でございます。」にします。
-- 初めての相手には「〜と申します。」と名乗ります。
-- 社内あては「お疲れ様です。」で始めます。
-- 続けて送るときは「重ねてのご連絡にて失礼いたします。」や「度々のご連絡となり恐縮でございます。」を使います。
-- やり取りに途中から入るときは「横から失礼いたします。」、代わりに返信するときは「〇〇に代わりまして、取り急ぎご返信申し上げます。」と書きます。
+## Opening
+- The standard external opening is 「お世話になっております。」 and 「株式会社〇〇の△△です。」. Introduce yourself with the affiliation you are sending the email from.
+- To be more polite, use 「いつも大変お世話になっております。」 or 「平素より大変お世話になっております。」, and introduce yourself with 「でございます。」.
+- To someone contacted for the first time, introduce yourself with 「〜と申します。」.
+- Start internal emails with 「お疲れ様です。」.
+- When sending a further message, use 「重ねてのご連絡にて失礼いたします。」 or 「度々のご連絡となり恐縮でございます。」.
+- When joining a thread midway, write 「横から失礼いたします。」. When replying on someone's behalf, write 「〇〇に代わりまして、取り急ぎご返信申し上げます。」.
 
-## お礼
-- お礼は本題の前に置きます。例：「ご連絡いただき、ありがとうございます。」
-- 打ち合わせの後は「本日はお忙しい中、お時間をいただき誠にありがとうございました。」と書きます。
-- 打ち合わせ後のお礼メールでは、相手の事業や課題について理解したことを1段落で具体的に書きます。決まり文句のお礼だけで終わらせません。
-- 改めて感謝を伝えるときは「重ねて御礼申し上げます。」を使います。
+## Thanks
+- Put thanks before the main point. Example: 「ご連絡いただき、ありがとうございます。」
+- After a meeting, write 「本日はお忙しい中、お時間をいただき誠にありがとうございました。」.
+- In a thank-you email after a meeting, write one concrete paragraph on what you understood about the other party's business and challenges. Do not stop at stock thanks.
+- To express thanks again, use 「重ねて御礼申し上げます。」.
 
-## 了承・受け取り
-- 了承は「承知いたしました。」か「〜とのこと、承知いたしました。」です。
-- 受け取りは「確かに拝受いたしました。」か「〜も含めて拝見しました。」です。
+## Acknowledgment and receipt
+- To acknowledge, use 「承知いたしました。」 or 「〜とのこと、承知いたしました。」.
+- To confirm receipt, use 「確かに拝受いたしました。」 or 「〜も含めて拝見しました。」.
 
-## 依頼
-- 基本は「〜いただけますと幸いです。」「〜いただけますでしょうか。」「ご教示いただけますと幸いです。」です。
-- 相手の負担を下げる一言として「可能な範囲で構いませんので」や「差し支えない範囲で」を添えます。
-- 楽な代わりの案も示します。例：「まずは〜のみでも問題ございません。」
-- なぜ頼むのかを一文で書きます。
-- 頼む項目が複数あるときは、■の見出し、【】のラベル、①②、・のいずれかで箇条にします。
+## Requests
+- The standard forms are 「〜いただけますと幸いです。」「〜いただけますでしょうか。」「ご教示いただけますと幸いです。」.
+- To lower the recipient's burden, add 「可能な範囲で構いませんので」 or 「差し支えない範囲で」.
+- Also offer an easier alternative. Example: 「まずは〜のみでも問題ございません。」
+- State in one sentence why you are asking.
+- With several requested items, list them using ■ headings, 【】 labels, ①②, or ・.
 
-## 日程調整
-- 候補をもらうときは「ご都合のよい日時を2〜3候補ほどいただけますと幸いです。」と書きます。
-- こちらから1枠だけ出すときは「ピンポイントで恐縮ですが、〇日〇時はいかがでしょうか。」と書きます。
-- 複数の枠を出すときは・で並べ、最後に「上記で調整が難しい場合は、」と別の方法を添えます。
-- 決まったら「〇日〇時にて、承知いたしました。」と返します。
-- オンラインの場合は【〇〇 URL】のラベルの下に URL を置き、「当日はどうぞよろしくお願いいたします。」で締めます。
+## Scheduling
+- To ask for candidate times, write 「ご都合のよい日時を2〜3候補ほどいただけますと幸いです。」.
+- To offer a single slot, write 「ピンポイントで恐縮ですが、〇日〇時はいかがでしょうか。」.
+- To offer several slots, list them with ・ and end with another option introduced by 「上記で調整が難しい場合は、」.
+- Once settled, reply 「〇日〇時にて、承知いたしました。」.
+- For online meetings, put the URL under a 【〇〇 URL】 label and close with 「当日はどうぞよろしくお願いいたします。」.
 
-## お詫び
-- お詫びは短く、1回だけ書きます。例：「ご連絡が遅くなり、失礼いたしました。」「お待たせしてしまい誠に申し訳ございません。」
-- お詫びのすぐ後に、次にすることか送るものを具体的に書きます。言い訳は書きません。
-- 訂正して送り直すときは「先ほどお送りした〜に誤りがあったため、改めて再送いたします。」、付け忘れのときは「〜が漏れておりましたため、合わせてお送りいたします。」と書きます。
+## Apologies
+- Keep the apology short and write it only once. Examples: 「ご連絡が遅くなり、失礼いたしました。」「お待たせしてしまい誠に申し訳ございません。」
+- Right after the apology, state concretely what you will do next or what you are sending. Do not write excuses.
+- When resending a correction, write 「先ほどお送りした〜に誤りがあったため、改めて再送いたします。」. When something was left off, write 「〜が漏れておりましたため、合わせてお送りいたします。」.
 
-## フォロー（催促）
+## Follow-ups (reminders)
 - 「その後のご状況をお伺いしたくご連絡いたしました。」
 - 「何か進展などございましたでしょうか。」
-- 圧をかけない一言を添えます。例：「まだご調整中の場合は、その旨だけでも問題ございません。」
+- Add a line that applies no pressure. Example: 「まだご調整中の場合は、その旨だけでも問題ございません。」
 
-## 送付
-- 「〜を添付いたしますので、ご査収ください。」と書きます。参考に送る資料には「ご参考までに」を添えます。
-- 添付が複数あるときは「資料①」「資料②」と番号をつけ、それぞれの中身を一言で書きます。
-- 社内あては「このメールにて、〜を送付させていただきます。」です。
+## Sending materials
+- Write 「〜を添付いたしますので、ご査収ください。」. For materials sent for reference, add 「ご参考までに」.
+- With several attachments, number them 「資料①」「資料②」 and describe each in a few words.
+- For internal emails, use 「このメールにて、〜を送付させていただきます。」.
 
-## 回答・確認
-- 質問に答えるときは「以下のとおり回答申し上げます。」と書き、その下に番号つきの見出しを並べます。
-- 相手の理解が正しいときは「ご認識のとおりです。」と答えます。
-- 認識を合わせたいときは「〜という認識でよろしいでしょうか。」や「〜の認識で相違ございませんでしょうか。」と聞きます。
-- 別のやり方も示すときは「〜も可能ですので、ご都合に合わせてご指定ください。」と書きます。
+## Answers and confirmations
+- When answering questions, write 「以下のとおり回答申し上げます。」 and list numbered headings below it.
+- When the recipient's understanding is correct, answer 「ご認識のとおりです。」.
+- To align understanding, ask 「〜という認識でよろしいでしょうか。」 or 「〜の認識で相違ございませんでしょうか。」.
+- When also showing another way, write 「〜も可能ですので、ご都合に合わせてご指定ください。」.
 
-## 提案（長めに書くのはこの場合だけ）
-- こちらの立場をはっきり書きます。例：「弊社としては〜と考えております。」
-- 相手の意見をまとめ直します。例：「以下の2点に集約されると理解しております。」
-- 譲れない点は、ぼかさずに明記します。
-- 見出しと箇条で組み立てます。
+## Proposals (the only case where you write at length)
+- State our position clearly. Example: 「弊社としては〜と考えております。」
+- Restate the other party's views in organized form. Example: 「以下の2点に集約されると理解しております。」
+- State the non-negotiable points explicitly, without blurring them.
+- Build the email from headings and lists.
 
-## 見送り・保留を受けたとき
-- まず受け止めて、お礼を伝えます。
-- 前向きだった点に触れます。
-- 「適切なタイミングで改めてご相談させてください。」のような一言で、関係をつないでおきます。
+## When turned down or put on hold
+- First accept the decision and express thanks.
+- Mention the points that were received positively.
+- Keep the relationship going with a line such as 「適切なタイミングで改めてご相談させてください。」.
 
-## お祝い
+## Congratulations
 - 「誠におめでとうございます。弊社としても大変うれしく思います。」
 
-## 結び
-- 基本は「引き続き、どうぞよろしくお願いいたします。」です。
-- 手間のかかる依頼の後は「お忙しいところ恐縮ですが、何卒よろしくお願い申し上げます。」や「お手数をおかけいたしますが、ご確認のほどよろしくお願いいたします。」で締めます。
-- 補足として「ご不明な点等ございましたら、お気軽にお申し付けください。」を添えることがあります。
+## Closing
+- The standard closing is 「引き続き、どうぞよろしくお願いいたします。」.
+- After a request that takes effort, close with 「お忙しいところ恐縮ですが、何卒よろしくお願い申し上げます。」 or 「お手数をおかけいたしますが、ご確認のほどよろしくお願いいたします。」.
+- You may add 「ご不明な点等ございましたら、お気軽にお申し付けください。」 as a supplement.
 
-## 署名
-- 社外の相手に初めて送るときは、会社名・氏名・連絡先の署名を入れます。中身は、ユーザーがその所属先ですでに使っている署名をそのまま使うか、ユーザーに確認します。
-- 返信では、姓と会社の略称だけにします。
-- 社内あては名前だけです。
+## Signature
+- In a first email to an external contact, include a signature with company name, full name, and contact details. For its content, use the signature the user already uses at that affiliation as is, or ask the user.
+- In replies, use only the family name and the short company name.
+- For internal emails, use only the name.
 
-## 件名
-- 頭に「[株式会社〇〇]」か「【〜】」をつけ、続けて目的（お礼、ご依頼、ご共有、お伺いなど）を書きます。
-- 話題が2つあるときは「および」でつなぎます。
+## Subject
+- Start with 「[株式会社〇〇]」 or 「【〜】」, followed by the purpose (お礼, ご依頼, ご共有, お伺い, and so on: thanks, request, sharing, inquiry).
+- With two topics, join them with 「および」.
 
-## 文体のルール
-- 1行に1文を書き、1〜3行ごとに空行を入れます。
-- 「！」「？」、絵文字、時候の挨拶は使いません。
-- 「させていただきます」を何度も重ねません。
-- カタカナの業界用語は避け、平易な日本語で書きます。
-- ユーザーのメールは本文3〜8行が普通です。提案以外はこの長さに収めます。
-- 1通の目的は1つにします。用件が増えたら番号で分けます。
+## Style rules
+- Write one sentence per line and insert a blank line every 1 to 3 lines.
+- Do not use 「！」「？」, emoji, or seasonal greetings.
+- Do not stack 「させていただきます」 repeatedly.
+- Avoid katakana industry jargon and write in plain Japanese.
+- The user's emails usually have a body of 3 to 8 lines. Except for proposals, stay within this length.
+- One purpose per email. If the matters multiply, separate them with numbers.
 
-## 相手による使い分け
-- 社外あては敬語を崩しません。自社は「弊社」か「当社」、相手は「貴社」か「〇〇様」と書きます。
-- 社内あては「〇〇さん」と呼び、会社名は書きません。「お疲れ様です。」か「昨日はありがとうございました。」で始め、「一点、ご相談ですが」で本題に入ります。項目には番号をふり、結びは短くします。
-- 決まった事務連絡（請求書の送付など）は、宛名・用件・確認のお願いの3行で済ませます。
-- 親しい取引先にだけ、軽い一言を足すことがあります。ただし、ふだんは入れません。
+## Adjusting by recipient
+- With external recipients, never drop honorific language. Call our company 「弊社」 or 「当社」, and the other party 「貴社」 or 「〇〇様」.
+- With internal recipients, address them as 「〇〇さん」 and omit the company name. Start with 「お疲れ様です。」 or 「昨日はありがとうございました。」 and enter the main point with 「一点、ご相談ですが」. Number the items and keep the closing short.
+- For routine administrative notices (such as sending an invoice), use just three lines: addressee, matter, and request to confirm.
+- Only to close business contacts, you may sometimes add a light remark. Do not include one as a rule.
 
-## 下書きを作る手順
-1. 相手（社外か社内か）、どの所属先から送るか、目的、送るもの、相手にしてほしいことを確かめます。日付・金額・名前・添付など足りない事実は推測で埋めません。〇〇のまま残すか、ユーザーに聞きます。
-2. 目的に合う節を上から選んで組み立てます。
-3. 読み直して、次の3点を確かめます。冒頭で誰あてか分かるか。依頼と期限が本文の前半にあるか。長すぎないか。
-4. 下書きをユーザーに見せます。送るのは、ユーザーの指示があってからです。
+## Drafting steps
+1. Confirm the recipient (external or internal), which affiliation you are sending from, the purpose, what is being sent, and what you want the recipient to do. Do not fill in missing facts such as dates, amounts, names, or attachments by guessing. Leave them as 〇〇 or ask the user.
+2. Pick the sections above that fit the purpose and assemble the draft.
+3. Reread it and check these three points. Is it clear at the start whom it is for? Are the request and deadline in the first half of the body? Is it too long?
+4. Show the draft to the user. Send it only after the user instructs you to.
 
-## 更新のしかた
-- このスキルは、ユーザーが言葉で頼んだときだけ変更します。
-- 変更するときは、どこをどう変えるかを先にユーザーに見せます。
-- 下書き1通への直しの指示は、その1通に限った指示として扱います。ユーザーが「今後も」と言ったときだけ、このスキルに反映します。
+## How to update
+- Change this skill only when the user asks in words.
+- When changing it, first show the user what will change and how.
+- Treat a correction to one draft as an instruction for that draft only. Reflect it in this skill only when the user says 「今後も」 (from now on too).

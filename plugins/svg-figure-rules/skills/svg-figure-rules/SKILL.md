@@ -3,123 +3,125 @@ name: "svg-figure-rules"
 description: "図（フロー図、構成図、比較図、概念図、仕組みの図など）をSVGのコードで作る・直すときに使う。「図解して」「図にして」「フロー図を描いて」「構成図を作って」と頼まれたときも使う。白黒、幅1200、文字3段階、余白・線の太さ・クラス名を固定し、複数の図の見た目をそろえる。棒グラフや折れ線グラフなどのデータのグラフには使わず、datavizスキルに任せる。"
 ---
 
-# SVG図のルール
+# SVG figure rules
 
-SVGのコードで図を作るときのルール。複数の図の見た目をそろえることを最優先にする。論文、レポート、スライド、ドキュメントなど、載せ先は問わない。
+Rules for SVG figures. A consistent look across figures comes first, wherever they go (papers, reports, slides, documents, etc.).
 
-## 進め方
+Reply in the language the user writes in.
 
-1. 同じ文書にすでに図がある場合は先に読む。クラス名、値、レイアウトがこのルールと違っていたら、既存の図に合わせるかをユーザーに確認する。
-2. 載せる幅（掲載幅）を決める。指定がなければ15cmとする。
-3. 「8. 雛形」から書き始め、1〜7のルールに沿って中身を描く。
-4. 「9. 仕上げの確認」をすべて行ってから渡す。
+## How to proceed
 
-データのグラフ（棒グラフ、折れ線グラフなど）は、このスキルではなくdatavizスキルで作る。
+1. Read any figures already in the same document first. If their class names, values, or layout differ from these rules, ask the user whether to match them.
+2. Decide the width the figure will be placed at (placed width). Use 15cm if unspecified.
+3. Start from "8. Template" and draw following rules 1 to 7.
+4. Do every item in "9. Final checks" before handing it over.
 
-`<スキルのディレクトリ>`は、このSKILL.mdがあるディレクトリの絶対パスである。
+Make data charts (bar charts, line charts, and so on) with the dataviz skill, not this one.
 
-## 1. キャンバス
+`<スキルのディレクトリ>` (the skill's directory) is the absolute path of the directory containing this SKILL.md.
 
-- `viewBox`の幅は**1200**で固定する。高さは内容に合わせて決める。
-- `width`と`height`には`viewBox`と同じ値を書き、ルートに`style="max-width: 100%; height: auto"`を付ける。載せ先が1200pxより狭いと、図はその幅まで縦横の比を保って縮む。座標はいつも幅1200で考える。
-- 縮めたあとの文字の大きさは次の表で見る。
+## 1. Canvas
 
-  | 掲載幅 | 26px（本文） | 32px（見出し） |
+- Fix the `viewBox` width at **1200**. Set the height to fit the content.
+- Write the same values as the `viewBox` in `width` and `height`, and put `style="max-width: 100%; height: auto"` on the root. On a destination narrower than 1200px, the figure shrinks to fit, keeping its aspect ratio. Always think in 1200-wide coordinates.
+- Check the text size after shrinking in this table.
+
+  | Placed width | 26px (body) | 32px (heading) |
   |---|---|---|
   | 15cm | 9.2pt | 11.3pt |
   | 13cm | 8.0pt | 9.8pt |
   | 10cm | 6.1pt | 7.6pt |
 
-- 掲載幅が13cm未満になると本文が8ptを下回る。その場合は文字を小さくせず、図の中身を減らすかキャンバスを分ける。
-- 最初の要素として、図全体と同じ大きさの白い`rect`（`.background`）を置く。透過のまま貼ると、背景が白くない環境で崩れるため。
+- Under 13cm placed width, body text falls below 8pt. Then do not shrink the text; reduce content or split the canvas.
+- First, place a full-size white `rect` (`.background`), because a transparent figure breaks on non-white backgrounds.
 
-## 2. 色
+## 2. Color
 
-- **白と黒だけ**で描く。塗りは`#ffffff`、線と文字は`#000000`を使う。
-- 種類の区別は色に頼らず、**実線か破線か、太いか細いか**でつける。白黒で印刷しても読めるようにするため。
-- 背景に回したい要素（たくさんのエッジ、目盛りの補助線など）だけは、灰色（`#9a9a9a`）の細い線（1.5）にして目立たせないようにしてよい。灰色はこの1色だけにする。
+- Draw in **white and black only**. Use `#ffffff` for fills and `#000000` for lines and text.
+- Distinguish kinds by **solid or dashed, thick or thin**, not color, so black-and-white printing stays readable.
+- Only elements that should recede (many edges, tick lines, etc.) may use thin (1.5) gray (`#9a9a9a`) lines. This is the only gray.
 
-## 3. 文字
+## 3. Text
 
-- フォントは「8. 雛形」の`text`の指定を、全図で共通に使う。
-- 使う大きさは次の3段階だけにする。
+- Use the `text` font setting in "8. Template" across all figures.
+- Use only these three sizes.
 
-  | クラス | 大きさ | 太さ | 用途 |
+  | Class | Size | Weight | Use |
   |---|---|---|---|
-  | `.title` | 32px | 700 | パネルの見出し |
-  | `.label` | 26px | 通常 | 本文、ノード名、凡例、数値 |
-  | `.label-strong` | 26px | 700 | 本文の中の小見出し、強調したい語や記号 |
+  | `.title` | 32px | 700 | Panel headings |
+  | `.label` | 26px | Regular | Body, node names, legend, numbers |
+  | `.label-strong` | 26px | 700 | Subheadings within body text, words or symbols to emphasize |
 
-- 本文の文字を26pxより小さくしない。
-- 複数行は`<text>`の中に`<tspan>`を並べて組む。1行目は`dy="0"`、2行目からは`dy="36"`にし、各`<tspan>`に同じ`x`を書く。行送りは**36px**（26pxの約1.4倍）にそろえる。
-- 和文と英数字の間には半角スペースを1つ入れる（例：「API から」「LLM による」）。図の文字は小さく、詰めると読みにくいため、図ではこの書き方にそろえる。
-- 1行の文字数は、枠の内側の幅に収まるように手で改行する。26pxの和文は1文字26px、半角英数字は1文字およそ15pxで見積もる。SVGは自動で折り返さないため、書いたあとに表示して、はみ出していないか確かめる。
+- Do not make body text smaller than 26px.
+- Build multiple lines with `<tspan>`s inside `<text>`. Use `dy="0"` for line 1 and `dy="36"` from line 2 on, and write the same `x` on each `<tspan>`. Keep line spacing at **36px** (about 1.4 times 26px).
+- Put one half-width space between Japanese text and alphanumerics (examples: 「API から」「LLM による」). Packed small text is hard to read, so figures always do this.
+- Break lines by hand so each line fits the inner width of its box. Estimate 26px per character for 26px Japanese and about 15px per half-width alphanumeric. SVG does not auto-wrap, so render and check for overflow.
 
-## 4. 余白とレイアウト
+## 4. Margins and layout
 
-数値は幅1200pxのときのもの。
+Values are for a width of 1200px.
 
-| 箇所 | 値 |
+| Place | Value |
 |---|---|
-| 図の外側の余白 | 左右12px、上下24px |
-| パネルの間（間に矢印がないとき） | 16px |
-| パネルの間（間に流れの矢印を置くとき） | 32px（矢印は24px） |
-| パネルの見出しのベースライン | パネル上端から44px下。中央揃え（`text-anchor="middle"`） |
-| パネルの中身の開始位置 | パネル上端から64px下 |
-| パネルの内側に置く枠 | パネルの端から12px内側 |
-| 枠の中の文字 | 枠の左端から16px内側 |
-| 縦に並べる枠どうしの間 | 12px |
-| 凡例の段の間 | 40px |
+| Outer margin of the figure | 12px left and right, 24px top and bottom |
+| Between panels (no arrow between) | 16px |
+| Between panels (with a flow arrow between) | 32px (arrow is 24px) |
+| Baseline of the panel heading | 44px below the panel top. Centered (`text-anchor="middle"`) |
+| Start of panel content | 64px below the panel top |
+| Box placed inside a panel | 12px inside the panel edge |
+| Text in a box | 16px inside the box's left edge |
+| Between vertically stacked boxes | 12px |
+| Between legend rows | 40px |
 
-- 横に並べるパネルは**幅をそろえる**。幅は`(1200 − 24 − 間隔 × (枚数 − 1)) / 枚数`で出し、端数は切り捨てて、あまりを右の余白に足す。
+- Give side-by-side panels **equal widths**. The width is `(1200 − 24 − 間隔 × (枚数 − 1)) / 枚数` (間隔 = gap, 枚数 = panel count). Round down and add the remainder to the right margin.
 
-  | 枚数 | 間隔16px（矢印なし） | 間隔32px（矢印あり） |
+  | Panels | Gap 16px (no arrow) | Gap 32px (with arrow) |
   |---|---|---|
-  | 2枚 | 580px | 572px |
-  | 3枚 | 381px | 370px |
-  | 4枚 | 282px | 270px |
+  | 2 | 580px | 572px |
+  | 3 | 381px | 370px |
+  | 4 | 282px | 270px |
 
-- 左から右、上から下へ読む流れにする（入力 → 処理 → 出力、図 → 説明 など）。
-- パネルを使わない図（1つのフロー図など）でも、外側の余白と枠・文字の内側の余白は同じ値にする。
+- Make the reading flow left to right and top to bottom (input → process → output, figure → explanation, and so on).
+- In figures without panels (such as a single flowchart), use the same values for the outer margin and the inner margins of boxes and text.
 
-## 5. 線の太さと角丸
+## 5. Line width and corner radius
 
-線の太さは「細い 1.5」「普通 2」「太い 3」の3段階だけにする。0.2〜0.4の差は縮めると見分けられないため、段階を増やさない。
+Use only "thin 1.5", "normal 2", and "thick 3". Do not add levels: 0.2 to 0.4 differences vanish when shrunk.
 
-| 要素 | クラス | 線の太さ | 角丸（`rx`） |
+| Element | Class | Line width | Corner radius (`rx`) |
 |---|---|---|---|
-| パネル | `.panel` | 1.5 | 10 |
-| パネルの中の枠・カード | `.card` | 2 | 5 |
-| 吹き出し | `.callout` | 2 | ― |
-| ノードの円 | `.node` | 2 | ― |
-| 強調したい大きな枠（中心となる仕組みなど） | `.emphasis` | 3 | 14 |
-| 主な流れ・確かな関係を表す矢印（実線） | `.flow` | 3 | ― |
-| 補足的・不確か・推定の関係を表す矢印（破線） | `.flow-dashed` | 3、`stroke-dasharray: 10 8` | ― |
-| 補助線（基準線、区切りなど） | `.guide` | 1.5、`stroke-dasharray: 4 4` | ― |
-| 背景に回す線 | `.muted` | 1.5（`#9a9a9a`） | ― |
+| Panel | `.panel` | 1.5 | 10 |
+| Box or card inside a panel | `.card` | 2 | 5 |
+| Callout | `.callout` | 2 | ― |
+| Node circle | `.node` | 2 | ― |
+| Large box to emphasize (a central mechanism, etc.) | `.emphasis` | 3 | 14 |
+| Arrow for the main flow or a certain relation (solid) | `.flow` | 3 | ― |
+| Arrow for a supplementary, uncertain, or inferred relation (dashed) | `.flow-dashed` | 3, `stroke-dasharray: 10 8` | ― |
+| Guide line (reference line, divider, etc.) | `.guide` | 1.5, `stroke-dasharray: 4 4` | ― |
+| Receding line | `.muted` | 1.5 (`#9a9a9a`) | ― |
 
-- 破線も実線と同じ太さにする。
-- 実線と破線の意味は図ごとに凡例で示す。同じ文書の中では、同じ線種に同じ意味を持たせる。
-- 吹き出しは`path`で描き、しっぽは左下に下向きにつける。
-- 矢印の線は、矢じりの分だけ相手の枠の手前で止める。線を枠まで引くと、矢じりが枠の線に食い込む。雛形の矢じりは、先が線の端より約1.3px先に出るため、線の端を相手の枠の座標から3px手前にする（例：枠の左端が`x="400"`なら、横向きの矢印は`x2="397"`で止める）。
+- Give dashed lines the same width as solid lines.
+- Show the meaning of solid and dashed in a legend in each figure. Within one document, give the same line style the same meaning.
+- Draw callouts with `path`, with the tail at the lower left pointing down.
+- Stop arrow lines short of the target box by the arrowhead's share, or the arrowhead bites into the border. The template's arrowhead extends about 1.3px past the line end, so end the line 3px before the target box's coordinate (example: if the box's left edge is `x="400"`, stop a horizontal arrow at `x2="397"`).
 
-## 6. コードの書き方
+## 6. How to write the code
 
-- ルート要素には`role="img"`と`aria-labelledby`をつけ、`<title>`（図の名前）と`<desc>`（図が何を示すかの説明）を書く。
-- 見た目はすべて`<style>`の**クラス**で指定する。個々の要素に`fill`や`stroke`を直接書かない。
-- クラス名は「5. 線の太さと角丸」の表と「3. 文字」の表にあるものを使う。新しい種類の要素が必要なときだけクラスを足し、足したクラスは同じ文書の全図で同じ名前と値にする。
-- 意味のまとまりごとに`<g id="...">`で囲む。idは英語のケバブケース（`panel-input`、`edge-a-b`、`legend`など）にする。
-- 各グループの直前に、何を描いているかを**日本語のコメント**で書く。
-- まとまりごと位置をずらすときは、中の座標を書き換えず、`<g>`に`transform="translate(x y)"`をつける。ずらした理由もコメントに書く。
+- Put `role="img"` and `aria-labelledby` on the root element, and write `<title>` (the figure's name) and `<desc>` (what the figure shows).
+- Specify all appearance with **classes** in `<style>`. Do not write `fill` or `stroke` directly on individual elements.
+- Use the class names in the tables of "5. Line width and corner radius" and "3. Text". Add a class only when a new kind of element is needed, and give an added class the same name and values in all figures of the document.
+- Wrap each unit of meaning in `<g id="...">`. Use English kebab case for ids (`panel-input`, `edge-a-b`, `legend`, and so on).
+- Just before each group, write a **comment in Japanese** saying what it draws.
+- To shift a unit, add `transform="translate(x y)"` to the `<g>` instead of rewriting inner coordinates, and give the reason in a comment.
 
-## 7. 凡例
+## 7. Legend
 
-- 線種や枠の種類を2つ以上使う図には凡例を置く。
-- 凡例は図の下か右下にまとめ、線の見本（長さ60px）と`.label`の説明を横に並べる。
+- Put a legend on figures that use two or more line styles or box types.
+- Gather the legend below the figure or at the lower right, with a line sample (60px long) beside its `.label` description.
 
-## 8. 雛形
+## 8. Template
 
-2枚のパネルを横に並べる例。
+An example with two panels side by side.
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg"
@@ -179,11 +181,11 @@ SVGのコードで図を作るときのルール。複数の図の見た目を�
 </svg>
 ```
 
-## 9. 仕上げの確認
+## 9. Final checks
 
-- `python3 <スキルのディレクトリ>/scripts/check_svg.py <SVGのパス>`で検査し、「誤り」を0件にする。「注意」は文字の幅を見積もった目安なので、表示して確かめる。Pythonがない環境では、この行を飛ばす。
-- ブラウザで開き、文字が枠からはみ出していないか、矢じりがノードや枠に重なっていないかを見る。
-- 掲載幅に縮めて表示し、本文の文字が読めるかを確かめる。
-- 白黒で見ても、凡例の線の種類が区別できるかを確かめる。
-- 同じ文書の既存の図と並べて、見出しの位置、パネルの余白、線の太さ、クラス名がそろっているかを確かめる。
-- PDFや画像（PNGなど）に変換して渡すときは、変換した後のファイルも開いて確かめる。変換する環境に指定のフォントがないと別のフォントで描かれ、文字の幅が変わって枠からはみ出すことがある。変換する環境に指定のフォントを入れるか、文字をアウトライン（図形）にしてから変換する。
+- Check with `python3 <スキルのディレクトリ>/scripts/check_svg.py <SVGのパス>` and bring 「誤り」 (errors) to 0. 「注意」 (warnings) are estimates of text width, so verify them by rendering. In environments without Python, skip this item.
+- Open it in a browser and check that text does not overflow boxes and arrowheads do not overlap nodes or boxes.
+- Display it shrunk to the placed width and confirm the body text is readable.
+- Confirm that the line styles in the legend can be told apart in black and white.
+- Place it beside existing figures in the same document and confirm that heading positions, panel margins, line widths, and class names match.
+- When converting to PDF or an image (PNG, etc.) for delivery, also open and check the converted file. Without the specified font there, a substitute changes text widths and may overflow boxes. Install the specified font in the converting environment, or outline the text (turn it into shapes) before converting.
