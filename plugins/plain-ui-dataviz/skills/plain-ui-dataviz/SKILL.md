@@ -20,6 +20,8 @@ Claude Code, not of this one. Load that skill first and resolve them against its
 base directory. If `dataviz` is not available, stay with the supported blocks
 and tell the user which figure could not be built.
 
+Write chart text (titles, labels, notes) and replies in the user's language.
+
 ## The procedure — do these in order
 
 1. **Check what plain-ui already has.** -> `references/components.md` lists

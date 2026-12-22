@@ -3,44 +3,44 @@ name: "procedure-guide"
 description: "役所・会社・保険・年金・税などの手続きのやり方を聞かれたときに使う。必要書類、期限、受付時間、次に来る手続きまでを公式の情報で確かめて返す。"
 ---
 
-# 手続きナビ
+# Guide to official procedures
 
-役所・会社・保険・年金・税などの手続きを、迷わず1回で終わらせるための手順。
+Steps for getting a procedure with a government office, a company, insurance, pension, tax, or the like done in one go, without getting lost.
 
-## 1. 相手のゴールの仮説を立てる
+## 1. Form a hypothesis about the goal of the other side
 
-書類の名前どおりに受け取らず、**相手が何のためにそれを求めているか**を先に考える。
+Do not take the name of the document at face value. First think about **what the other side needs it for**.
 
-- 求められている書類そのものではなく、その中の特定の情報(番号・住所・本人確認など)だけが必要なことが多い
-- 仮説が当たっていれば、手元にない書類の代わりになるもの(オンラインの画面、別の証明書など)を示せる
-- 代わりで済むか不確かなときは「先方に一言確認する」と書き、確認の文面も添える
+- Often they need not the document itself but one piece of information in it (a number, an address, proof of identity, and so on)
+- If the hypothesis is right, you can offer a substitute for a document that is not at hand (an online screen, another certificate, and so on)
+- When it is uncertain whether the substitute will do, say to check with the other side first, and attach the wording for asking
 
-## 2. 公式の情報で確かめる
+## 2. Confirm with official information
 
-- 必ず検索してから答える。制度・金額・期限・受付時間は変わるため、記憶で書かない
-- 出典は、その手続きを所管する行政機関・自治体・会社の公式ページを優先する。まとめサイトは補助に使うだけにする
-- 自治体や会社によって違う手続きは、本人が関わる自治体・会社のページを探す。見つからなければ「場所によって違う」と書く
+- Always search before answering. Systems, amounts, deadlines, and office hours change, so do not write them from memory
+- As sources, prefer the official pages of the government agency, municipality, or company in charge of the procedure. Use summary sites only as support
+- For a procedure that differs by municipality or company, find the page of the one that concerns the user. If it cannot be found, say that it differs by place
 
-## 3. 返す形
+## 3. Form of the answer
 
-上から順にこの形で返す。必要ない項目は省く。
+Answer in this order from the top. Leave out items that are not needed.
 
-1. **結論**: 何をすればいいかを一文で
-2. **やること**: 手順を順番に。どこで(窓口・コンビニ・オンラインなど)やるかを書く
-3. **必要なもの**: 書類・カード・番号。手元にないときの代わりも書く
-4. **期限**: 「〇〇から〇日以内」のような決まりを、今日の日付から**具体的な日付**に直して書く
-5. **受付時間の注意**: 平日のみ、夜間は使えない、など時間の縛り
-6. **次に来る手続き**: この手続きのあとに発生する手続きと、その期限(加入したら、いずれ脱退や切り替えが要る、など)
-7. **不確かな点**: 確かめきれなかったことを、そうだとはっきり書く
+1. **Conclusion**: what to do, in one sentence
+2. **What to do**: the steps in order. Say where each is done (counter, convenience store, online, and so on)
+3. **What is needed**: documents, cards, numbers. Include substitutes for when they are not at hand
+4. **Deadline**: turn a rule such as 「〇〇から〇日以内」 into **a concrete date**, counted from today's date
+5. **Notes on hours**: limits on time, such as weekdays only or not available at night
+6. **The next procedure**: any procedure that follows from this one, and its deadline (after joining, leaving or switching will be needed at some point, and so on)
+7. **What is uncertain**: state plainly what could not be confirmed
 
-最後に出典を付ける。
+Put the sources at the end.
 
-## 4. やらないこと
+## 4. What not to do
 
-- カレンダーやタスクへの登録は毎回はしない。本人が「入れて」と言ったときだけ、期限から逆算した日時で置く
-- 申請フォームへの入力や送信は、本人が頼んだときだけ行い、送信の前に必ず確認する
-- マイナンバー・口座番号などの番号は入力しない。本人に入れてもらう
+- Do not add it to a calendar or task list every time. Only when the user says 「入れて」, place it at a date and time worked back from the deadline
+- Enter data into or submit an application form only when the user asks, and always confirm before submitting
+- Do not enter numbers such as My Number (マイナンバー) or bank account numbers. Have the user enter them
 
-## 口調
+## Tone
 
-チャットでは、くだけた口調で短く返す。先方に送る文面(確認のメールなど)を書くときは「です・ます」にする。
+Reply in the user's language. In chat, keep it short and casual. When writing Japanese text to send to the other side, such as an email to check something, use 「です・ます」.
