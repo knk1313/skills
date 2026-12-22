@@ -35,6 +35,7 @@
 /plugin install plain-ui-dataviz@knk1313-skills
 /plugin install harness@knk1313-skills
 /plugin install create-skills@knk1313-skills
+/plugin install schedule-adjustment@knk1313-skills
 ```
 
 カタログに載ったスキルの更新を取り込むときは、次を実行します。
@@ -77,6 +78,7 @@ Claudeアプリ（claude.ai、デスクトップ）では、プラグインの�
 | [usage-before-reset](plugins/usage-before-reset) | Claudeの週間上限のリセット前に、残った使用量で開いているIssueや溜まった案を片付ける。PRを作るところで止め、マージはしない |
 | [slack-message-writing](plugins/slack-message-writing) | 仕事のSlackで送るメッセージの下書きを、本人の書き方で作る。PRの確認依頼、日程調整、案内、進捗の確認などの型を使う |
 | [plain-ui-dataviz](plugins/plain-ui-dataviz) | [plain-ui](https://github.com/knk1313/plain-ui)のチャート部品を使って、グラフやダッシュボードのHTMLを作る。Node.jsが要る。plain-uiにない図は、Claude Codeに同梱の`dataviz`スキルの手順で作る |
+| [schedule-adjustment](plugins/schedule-adjustment) | 日程調整で、カレンダーの空きから候補日時を出し、日付と曜日を機械で確かめて、返信の下書きまで作る |
 
 ### 開発系
 
