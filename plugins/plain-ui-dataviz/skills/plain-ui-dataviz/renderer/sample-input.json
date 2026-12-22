@@ -1,0 +1,151 @@
+{
+  "title": "全コンポーネント動作確認",
+  "note": "build-tree.mjs に追加した13種のケースを一通り試すためのサンプルデータ。",
+  "blocks": [
+    { "type": "stat", "label": "期間合計", "value": 43.8, "unit": "M", "trend": [8.7, 12.1, 7.2, 15.8] },
+    {
+      "type": "bar-chart",
+      "label": "モデル別トークン使用量",
+      "description": "Sonnetが中心。",
+      "labels": ["12/2", "12/3", "12/4", "12/5"],
+      "series": [
+        { "name": "Opus", "values": [1.8, 2.6, 1.2, 3.4] },
+        { "name": "Sonnet", "values": [6.4, 9.1, 5.3, 11.8] }
+      ],
+      "unit": "M", "valueLabel": "トークン数", "categoryLabel": "日付"
+    },
+    {
+      "type": "line-chart",
+      "label": "日次の推移",
+      "description": "日ごとのトークン数の推移。",
+      "labels": ["12/2", "12/3", "12/4", "12/5"],
+      "series": [{ "name": "合計", "values": [8.7, 12.1, 7.2, 15.8] }],
+      "unit": "M", "valueLabel": "トークン数", "categoryLabel": "日付", "includeZero": true
+    },
+    {
+      "type": "area-chart",
+      "label": "累積トークン数",
+      "description": "積み上げ面グラフ。",
+      "labels": ["12/2", "12/3", "12/4", "12/5"],
+      "series": [
+        { "name": "Opus", "values": [1.8, 2.6, 1.2, 3.4] },
+        { "name": "Sonnet", "values": [6.4, 9.1, 5.3, 11.8] }
+      ],
+      "unit": "M", "valueLabel": "トークン数", "categoryLabel": "日付", "stacked": true
+    },
+    {
+      "type": "scatter-chart",
+      "label": "作業時間とトークン数の関係",
+      "description": "散布図のテスト。",
+      "series": [
+        { "name": "セッション", "points": [
+          { "label": "月曜", "x": 1.2, "y": 8.7 },
+          { "label": "火曜", "x": 2.1, "y": 12.1 },
+          { "label": "水曜", "x": 0.8, "y": 7.2 }
+        ] }
+      ],
+      "xLabel": "作業時間", "xUnit": "h", "yLabel": "トークン数", "yUnit": "M"
+    },
+    {
+      "type": "radar-chart",
+      "label": "観点別スコア",
+      "description": "レーダーチャートのテスト。",
+      "labels": ["速度", "正確さ", "コスト", "読みやすさ", "保守性"],
+      "series": [{ "name": "今回", "values": [4, 5, 3, 4, 5] }],
+      "valueLabel": "スコア", "categoryLabel": "観点"
+    },
+    {
+      "type": "funnel-chart",
+      "label": "導入ファネル",
+      "description": "ファネルチャートのテスト。",
+      "labels": ["閲覧", "登録", "有料化"],
+      "values": [1000, 400, 120],
+      "valueLabel": "件数"
+    },
+    {
+      "type": "combo-chart",
+      "label": "売上と成長率",
+      "description": "棒と線の複合グラフ。",
+      "labels": ["1月", "2月", "3月"],
+      "bars": [{ "name": "売上", "values": [10, 12, 15] }],
+      "lines": [{ "name": "成長率", "values": [5, 20, 25] }],
+      "unit": "M", "lineUnit": "%", "categoryLabel": "月"
+    },
+    {
+      "type": "sankey-chart",
+      "label": "流入経路",
+      "description": "サンキーチャートのテスト。",
+      "links": [
+        { "source": "検索", "target": "LP", "value": 500 },
+        { "source": "SNS", "target": "LP", "value": 200 },
+        { "source": "LP", "target": "登録", "value": 300 }
+      ],
+      "unit": "件"
+    },
+    {
+      "type": "radial-chart",
+      "label": "達成率",
+      "description": "ラジアルチャートのテスト。",
+      "items": [{ "name": "今月", "value": 72, "max": 100, "unit": "%" }],
+      "shape": "half"
+    },
+    {
+      "type": "heatmap-chart",
+      "label": "曜日×時間帯の活動量",
+      "description": "ヒートマップのテスト。",
+      "labels": ["朝", "昼", "夜"],
+      "series": [
+        { "name": "月", "values": [2, 5, 8] },
+        { "name": "火", "values": [3, 6, 7] }
+      ],
+      "seriesLabel": "曜日"
+    },
+    {
+      "type": "contribution-chart",
+      "label": "コントリビューション",
+      "description": "GitHub風の活動グラフのテスト。",
+      "start": "2026-09-01",
+      "values": [0, 1, 2, 3, 4, 0, 1, 2, 3, 0, 1, 5, 2, 0]
+    },
+    {
+      "type": "bar-list",
+      "label": "よく使う機能",
+      "description": "バーリストのテスト。",
+      "items": [
+        { "name": "検索", "value": 120 },
+        { "name": "要約", "value": 90 },
+        { "name": "翻訳", "value": 40 }
+      ],
+      "unit": "回"
+    },
+    {
+      "type": "stacked-bar",
+      "label": "内訳",
+      "description": "スタックバーのテスト。",
+      "items": [
+        { "name": "Opus", "value": 30 },
+        { "name": "Sonnet", "value": 60 },
+        { "name": "Haiku", "value": 10 }
+      ],
+      "unit": "%"
+    },
+    {
+      "type": "meter",
+      "label": "週間上限の使用率",
+      "value": 72, "min": 0, "max": 100, "low": 50, "high": 85,
+      "valueText": "72%"
+    },
+    {
+      "type": "table",
+      "label": "モデル別の明細",
+      "description": "素のTableプリミティブで組む簡易表。",
+      "columns": ["モデル", "トークン数"],
+      "align": ["left", "right"],
+      "rows": [
+        ["Opus", "9.0M"],
+        ["Sonnet", "32.6M"],
+        ["Haiku", "2.2M"]
+      ]
+    }
+  ]
+}

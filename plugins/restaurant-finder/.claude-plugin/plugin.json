@@ -1,0 +1,9 @@
+{
+  "name": "restaurant-finder",
+  "description": "今から行ける飲食店を、好みと条件で絞り、少ない往復で1店に決めるスキル",
+  "author": {
+    "name": "knk1313"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "slack-message-writing",
+  "description": "仕事のSlackで送るメッセージの下書きを、本人の書き方に沿って作るスキル",
+  "author": {
+    "name": "knk1313"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}

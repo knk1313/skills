@@ -1,0 +1,9 @@
+{
+  "name": "usage-before-reset",
+  "description": "Claudeの週間上限のリセット前に、残った使用量で開いているIssueや溜まった案を片付けるスキル",
+  "author": {
+    "name": "knk1313"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}
