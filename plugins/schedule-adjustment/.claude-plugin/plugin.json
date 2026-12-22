@@ -1,0 +1,9 @@
+{
+  "name": "schedule-adjustment",
+  "description": "日程調整で、カレンダーの空きから候補日時を出し、日付と曜日を機械で確かめて、返信の下書きまで作るスキル",
+  "author": {
+    "name": "knk1313"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}

@@ -147,6 +147,13 @@
       "description": "スキルを作る・直す・載せるときの入口として、置き場所、版の付け方、配布までを同じ形にそろえるスキル",
       "category": "development",
       "homepage": "https://github.com/knk1313/skills/tree/main/plugins/create-skills"
+    },
+    {
+      "name": "schedule-adjustment",
+      "source": "./plugins/schedule-adjustment",
+      "description": "日程調整で、カレンダーの空きから候補日時を出し、日付と曜日を機械で確かめて、返信の下書きまで作るスキル",
+      "category": "productivity",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/schedule-adjustment"
     }
   ]
 }
