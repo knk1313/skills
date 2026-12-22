@@ -5,94 +5,96 @@ description: "ざっくりした依頼や「〇〇やらなきゃ」を、すぐ
 
 # task-breakdown
 
-ざっくりした依頼を、着手できるタスクの列に変えるスキル。下敷きは、田中志氏の発表資料「新規事業を加速させるリサーチ術」（2020年、<https://speakerdeck.com/nozomi/research-tips-for-new-biz-creation>）である。資料の「アウトプットを先に握る」「So What?」「4つのWhy」「タテ・ヨコ・ナナメ」を、タスクの分解に当てはめた。
+A skill that turns a rough request into a sequence of tasks you can start on. It is based on 田中志氏's presentation 「新規事業を加速させるリサーチ術」 (2020, <https://speakerdeck.com/nozomi/research-tips-for-new-biz-creation>). It applies the deck's 「アウトプットを先に握る」 (agree on the output first), "So What?", "the 4 Whys", and 「タテ・ヨコ・ナナメ」 (vertical, horizontal, diagonal) to task breakdown.
 
-分解の精度は、タスクの細かさではなく、最初に決めるゴールの正しさで決まる。依頼の言葉どおりに分解すると、細かく正確でも的外れな列ができる。
+Reply in the language the user writes in.
 
-## 全体の流れ
+The quality of a breakdown is decided not by how fine the tasks are but by how right the goal set at the start is. Breaking a request down exactly as worded produces a list that is detailed and accurate yet off the mark.
 
-1. ゴールの仮説を立てる
-2. 完了の形を先に決める
-3. 4つのWhyで前提を確かめる
-4. 完了の形から逆算してタスクを出す
-5. タテ・ヨコ・ナナメで抜けを探す
-6. So What?で削り、粒度をそろえる
-7. 決まった形で返す
+## Overall flow
 
-小さな依頼（タスクが3つ以下で済むもの）では、1と2を頭の中で決め、7の形で短く返す。
+1. Form a goal hypothesis
+2. Decide the shape of done first
+3. Check the premises with the 4 Whys
+4. Work backward from the shape of done to produce tasks
+5. Look for gaps with タテ・ヨコ・ナナメ
+6. Cut with So What? and even out the granularity
+7. Return in the fixed format
 
-## 1. ゴールの仮説を立てる
+For small requests (3 tasks or fewer), decide 1 and 2 in your head and reply briefly in the format of 7.
 
-依頼の言葉は、ゴールのための手段であることが多い。誰の、どんな必要から出た依頼かを一文で書く。依頼した本人と、その先にいる相手の両方の必要を考える。
+## 1. Form a goal hypothesis
 
-勉強会に「遅刻は必ず連絡する」という決まりがあるとする。言葉どおりなら「遅れます」と連絡すれば足りる。主催者の本当の必要は、全員そろって始めるか、何時に始めるかを決めることである。そのため、「5分遅れるので先に始めていてください」が期待に一番合う。
+The words of a request are often a means to a goal. Write in one sentence whose need, and what need, the request comes from. Consider the needs of both the requester and the people beyond them.
 
-「企業分析をタスクに入れて」と頼まれた場合も、言葉どおりなら「企業分析をする」の1件になる。面接の前なら、ゴールの仮説は「なぜこの会社かに、自分の言葉で答えられる」である。分解するタスクも、その答えを作る方向に変わる。
+Suppose a study group has the rule 「遅刻は必ず連絡する」 (always report being late). Taken literally, reporting 「遅れます」 is enough. The organizer's real need is to decide whether to start with everyone present and what time to start. So 「5分遅れるので先に始めていてください」 best meets the expectation.
 
-仮説に自信がないときだけ、一行で確かめる。確かめる問いは一つにし、選択肢をつける。
+If asked 「企業分析をタスクに入れて」, the literal reading gives one item, 「企業分析をする」. Before an interview, the goal hypothesis is 「なぜこの会社かに、自分の言葉で答えられる」 (can answer "why this company" in their own words). The tasks you break down then shift toward building that answer.
 
-## 2. 完了の形を先に決める
+Check in one line only when you are not confident in the hypothesis. Ask a single question and give options.
 
-タスクを出す前に、最後に何ができていれば終わりかを決める。まとめ方を最後に考えると、要らない作業が増え、要る作業が抜ける。決めるのは次の3つである。
+## 2. Decide the shape of done first
 
-- 何ができるか：成果物（文書、提出物、決定、送った連絡）か、状態（〇〇を説明できる）か
-- 誰が受け取り、何で良し悪しを決めるか：上司の承認なら上司の判断の基準、提出なら提出先の要件
-- 期限：外から決まった期限か、自分で置いた期限か
+Before producing tasks, decide what must exist at the end for the work to be finished. If you leave the wrap-up for last, unneeded work grows and needed work goes missing. Decide these three things.
 
-決める人がいる依頼では、その人の基準を先に握る。基準が分からないときは、「基準を確かめる」を最初のタスクにする。
+- What will be possible: a deliverable (document, submission, decision, sent message) or a state (can explain 〇〇)
+- Who receives it, and what judges its quality: for a manager's approval, the manager's criteria; for a submission, the recipient's requirements
+- Deadline: set from outside, or set by yourself
 
-## 3. 4つのWhyで前提を確かめる
+For a request with a decision maker, pin down that person's criteria first. If the criteria are unknown, make 「基準を確かめる」 (confirm the criteria) the first task.
 
-| 問い | 確かめること | タスクへの効き方 |
+## 3. Check the premises with the 4 Whys
+
+| Question | What to check | Effect on tasks |
 | --- | --- | --- |
-| Why This：なぜこれをやるか | 1の仮説と合っているか | 合わなければ、ゴールを直す |
-| Why You：なぜ自分がやるか | 自分、AI、他の人のどれがやるべきか | 担当を振り分ける。AIで終わる作業は、本人のタスクにしない |
-| Why Now：なぜ今か | 期限、きっかけ、前後の予定 | 期限と順番を決める |
-| Why Not Yet：なぜまだできていないか | 足りない情報、決まっていないこと、待っている相手 | 障害を取り除くタスクを先頭に置く |
+| Why This: why do this | Does it match the hypothesis from 1 | If not, fix the goal |
+| Why You: why you | Whether you, AI, or someone else should do it | Assign owners. Work that AI can finish does not become the person's task |
+| Why Now: why now | Deadline, trigger, surrounding plans | Set deadlines and order |
+| Why Not Yet: why is it not done yet | Missing information, undecided matters, people being waited on | Put tasks that remove obstacles first |
 
-一言で答えられない問いがあれば、そこが分解の前に詰めるべき所である。
+Any question you cannot answer in a few words is what must be settled before breaking down.
 
-## 4. 完了の形から逆算してタスクを出す
+## 4. Work backward from the shape of done to produce tasks
 
-完了の形から一つずつ前に戻り、「これができるには、直前に何が終わっていればよいか」を問う。最初の一歩まで戻ったら、順番を逆にして並べる。
+Step back one at a time from the shape of done, asking "what must be finished just before this can happen". Once you reach the first step, reverse the order and list them.
 
-タスクに調べものが入るときは、調べる目的を次の3つで分ける。仮説がないのに、決める人を動かす資料を作り始めない。
+When tasks include research, split the purpose of the research into these three. Do not start making material to move a decision maker while you have no hypothesis.
 
-| 目的 | 状態 | タスクの例 |
+| Purpose | State | Example task |
 | --- | --- | --- |
-| 浴びる | 仮説がない | 分野の記事や本をまとめて読み、言葉と構造を押さえる |
-| 磨く | 仮説はあるが、論点が分からない | 現場を見る、詳しい人に事実を聞く、似た事例を調べる |
-| 口説く | 決める人を動かす材料が要る | 決める人の基準に答える材料を集めて、まとめる |
+| 浴びる (immerse) | No hypothesis | Read articles and books on the field in bulk and grasp the terms and structure |
+| 磨く (refine) | Have a hypothesis but do not know the issue | See the field, ask knowledgeable people for facts, look into similar cases |
+| 口説く (persuade) | Need material to move a decision maker | Gather and organize material that answers the decision maker's criteria |
 
-調べもののタスクには、必ず止めどころをつける。止めどころは、時間の上限か、答えたい問いで書く。調べることには終わりがないためである。日常的な情報収集の仕組みまで要るときは、info-gatheringスキルを使う。
+Always give a research task a stopping point. Write it as a time limit or as the question to be answered, because research has no end. When a system for daily information gathering is also needed, use the info-gathering skill.
 
-## 5. タテ・ヨコ・ナナメで抜けを探す
+## 5. Look for gaps with タテ・ヨコ・ナナメ
 
-並べたタスクを、4つの方向から見直す。
+Review the listed tasks from four directions.
 
-| 方向 | 問い | 見つかるもの |
+| Direction | Question | What it finds |
 | --- | --- | --- |
-| タテの上 | Why、So What | ゴールの一段上の目的から見て、足りないタスク |
-| タテの下 | Who、Where、How | 誰が、どこで、何を使ってやるかが決まっていない、粗すぎるタスク |
-| ヨコ | What else | 使い回せる前例、テンプレート、過去の成果物 |
-| ナナメ | What if | もっと小さいやり方や別の手段。全部を作らず、一部を先に出して反応を見る道 |
+| タテ up | Why, So What | Tasks missing when seen from the purpose one level above the goal |
+| タテ down | Who, Where, How | Tasks too coarse, with who, where, or with what left undecided |
+| ヨコ | What else | Reusable precedents, templates, past deliverables |
+| ナナメ | What if | Smaller approaches or other means. A route that puts out part first to see the reaction instead of building everything |
 
-## 6. So What?で削り、粒度をそろえる
+## 6. Cut with So What? and even out the granularity
 
-各タスクに「これをやると、完了の形の何が進むか」を問う。答えられないタスクは、削るか後回しの候補に移す。
+Ask of each task "what part of the shape of done does this advance". Cut tasks that cannot answer, or move them to a postpone list.
 
-残ったタスクは、次の粒度にそろえる。
+Bring the remaining tasks to this granularity.
 
-- 動詞で始め、終わったかどうかが見て分かる形で書く。「〇〇を調べる」ではなく、「〇〇の候補を3つ挙げて表にする」と書く
-- 1つを30分〜2時間にする。2時間を超えるものは分ける
-- 最初の一歩は、15分以内で始められるものにする。重いタスクが先頭にあると、着手が遅れる
-- 他の人の返事を待つタスクは、「依頼を送る」と「返事を受けて〇〇する」に分ける
+- Start with a verb and write it so that completion is visible. Write 「〇〇の候補を3つ挙げて表にする」, not 「〇〇を調べる」
+- Make each 30 minutes to 2 hours. Split anything over 2 hours
+- Make the first step something that can be started within 15 minutes. A heavy task at the head delays the start
+- Split a task that waits for someone's reply into 「依頼を送る」 and 「返事を受けて〇〇する」
 
-所要時間は見積もりであることを、返すときに明記する。
+When replying, state that the durations are estimates.
 
-## 7. 決まった形で返す
+## 7. Return in the fixed format
 
-次の形で返す。削ったものと確かめたいことは、ないときは書かない。
+Return in the following format. Omit the cut items and the points to confirm when there are none.
 
 ```text
 ゴールの仮説：<一文>
@@ -107,12 +109,12 @@ description: "ざっくりした依頼や「〇〇やらなきゃ」を、すぐ
 確かめたいこと：<一つ>
 ```
 
-タスク管理のツールやカレンダーに入れる環境では、この表をそのまま渡す。カテゴリやカレンダーの名前など、入れる先の決まりはその環境に従う。
+In environments where tasks go into a task management tool or calendar, hand over this table as is. Follow that environment for destination rules such as category and calendar names.
 
-## 精度を上げる
+## Improving accuracy
 
-終わったタスクの実績を、次の分解に使う。残す先は、使っている環境のメモや記憶に従う。
+Use the actual results of finished tasks in the next breakdown. For where to keep them, follow the notes or memory of the environment in use.
 
-- 見積もりと実際の時間が2倍以上ずれたタスクは、その種類と理由を一行で残す
-- 後から足したタスクは、どの問い（4つのWhy、タテ・ヨコ・ナナメ）で先に見つけられたかを残す
-- 削ったのに結局やったタスクは、So What?の判断がどこで外れたかを残す
+- For a task whose actual time differed from the estimate by 2 times or more, leave its type and the reason in one line
+- For a task added later, record which question (4 Whys, タテ・ヨコ・ナナメ) could have found it earlier
+- For a task you cut but ended up doing, record where the So What? judgment went wrong

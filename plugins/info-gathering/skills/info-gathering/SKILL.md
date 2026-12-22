@@ -5,87 +5,89 @@ description: "ある業界や分野の知識を、日々の習慣として集め
 
 # info-gathering
 
-情報収集を、思い立ったときの検索ではなく、毎日回る仕組みにするためのスキル。考え方は、田中志氏の発表資料「新規事業を加速させるリサーチ術」（2020年、<https://speakerdeck.com/nozomi/research-tips-for-new-biz-creation>）を下敷きにしている。
+A skill that turns information gathering from searching on a whim into a system that runs every day. Its approach is based on 田中志氏's presentation 「新規事業を加速させるリサーチ術」 (2020, <https://speakerdeck.com/nozomi/research-tips-for-new-biz-creation>).
 
-調べることそのものは価値を生まない。集めた情報が、次の判断や問いに変わったときだけ価値になる。そのため、このスキルでは読む量よりも、どこで止めるかと、読んだ後に何を書き残すかを決める。
+Reply in the language the user writes in.
 
-## 使い分け
+Research in itself creates no value. It has value only when the gathered information turns into the next decision or question. So this skill decides where to stop and what to write down after reading, more than how much to read.
 
-| 依頼 | 使うスキル |
+## Which skill to use
+
+| Request | Skill |
 | --- | --- |
-| 分野の知識を日常的に集め続ける仕組みを作る。集めたものを振り返る | info-gathering |
-| 一つの問いを調べて、出典つきのレポートにする | research-report |
-| 一言で答えられる軽い質問に答える | quick-research |
+| Build a system to keep gathering knowledge of a field daily. Look back on what was gathered | info-gathering |
+| Research one question and produce a report with sources | research-report |
+| Answer a light question that needs only a short answer | quick-research |
 
-## 全体の流れ
+## Overall flow
 
-1. 目的を「浴びる・磨く・口説く」のどれかに決める
-2. 読む先を3軸で組む（初回だけ）
-3. 一気読みで土台を作る（初回だけ。目的が浴びるとき）
-4. 読んだものを、毎日問いに変える
-5. 週に一度振り返り、読む先を入れ替える
-6. 磨く段階では、机の外で事実を取る
+1. Set the purpose to one of 「浴びる・磨く・口説く」 (immerse, refine, persuade)
+2. Set up reading sources on 3 axes (first time only)
+3. Build a foundation by bulk reading (first time only, when the purpose is 浴びる)
+4. Turn what you read into questions, every day
+5. Review once a week and swap reading sources
+6. In the 磨く stage, get facts away from the desk
 
-依頼が「仕組みを作って」なら1〜3を行い、キャッチアップの計画として返す。「今日の分を見て」「集めた記事から何が言える？」なら4を、「振り返って」なら5を行う。
+If the request is 「仕組みを作って」, do 1 to 3 and return it as a catch-up plan. For 「今日の分を見て」 or 「集めた記事から何が言える？」, do 4. For 「振り返って」, do 5.
 
-## 1. 目的を決める
+## 1. Set the purpose
 
-同じ分野でも、仮説があるかないかで集め方が変わる。依頼の言葉と、その人の状況から仮説を立て、次の表のどれかに決める。決めた目的は、計画の先頭に一文で書く。
+Even in the same field, how you gather differs with whether you have a hypothesis. Form a hypothesis from the words of the request and the person's situation, and pick one row of the table below. Write the chosen purpose in one sentence at the top of the plan.
 
-| 目的 | 状態 | 集め方 | 止めどころ |
+| Purpose | State | How to gather | Stopping point |
 | --- | --- | --- | --- |
-| 浴びる | 仮説がない。分野の土地勘がない | 広く速く読み、業界の言葉と構造を押さえる | 主要な企業、商流、最近の変化を、何も見ずに説明できる |
-| 磨く | 仮説はあるが、本当の論点が分からない | 現場と人から事実を取り、仮説を構造にして論点を一つに絞る | 「何が分かれば決められるか」を一文で言える |
-| 口説く | 決める人を動かす材料が要る | 判断の基準を先に握り、それに答える材料だけを集める | 決める人の基準のすべてに、根拠つきで答えられる |
+| 浴びる | No hypothesis. No feel for the field | Read widely and fast to grasp the industry's terms and structure | Can explain the main companies, commercial flow, and recent changes without looking at anything |
+| 磨く | Have a hypothesis but do not know the real issue | Get facts from the field and people, structure the hypothesis, and narrow to one issue | Can say 「何が分かれば決められるか」 (what we need to know to decide) in one sentence |
+| 口説く | Need material to move a decision maker | Pin down the decision criteria first and gather only material that answers them | Can answer all of the decision maker's criteria with evidence |
 
-迷ったら浴びるから始める。仮説がないまま磨く・口説くの集め方をすると、狭い所を深く掘って全体を見誤るためである。口説くまで進んだ問いは、research-reportに渡してまとめる。
+When in doubt, start with 浴びる. Gathering in the 磨く or 口説く way without a hypothesis digs deep into a narrow spot and misreads the whole. Hand a question that has reached 口説く to research-report to write up.
 
-口説けなかったら、浴びる・磨くに戻る。この行き来は失敗ではなく、普通の進み方である。
+If you fail to persuade, go back to 浴びる or 磨く. This back and forth is not failure but the normal way of progressing.
 
-## 2. 読む先を3軸で組む
+## 2. Set up reading sources on 3 axes
 
-読む先は、次の3軸で登録する。軸を分けておくと、一つの軸が枯れても別の軸から情報が入る。
+Register reading sources on the following 3 axes. Keeping the axes separate means information still comes in from another axis when one dries up.
 
-| 軸 | 例 | 登録の仕方 |
+| Axis | Examples | How to register |
 | --- | --- | --- |
-| キーワード | 業界名、技術名、競合の社名、自分たちの社名や製品名 | Googleアラート、SNSの保存した検索 |
-| メディア | 業界誌、専門誌、学会誌、海外の業界メディア | RSS、ニュースレター |
-| キュレーター | その分野をよく紹介している個人、研究者、投資家 | SNSのリスト、ニュースレター |
+| Keywords | Industry names, technology names, competitor names, your own company and product names | Google Alerts, saved searches on social media |
+| Media | Trade magazines, specialist magazines, academic journals, overseas industry media | RSS, newsletters |
+| Curators | Individuals, researchers, and investors who often cover the field | Social media lists, newsletters |
 
-メディアは、役割の違う2種類を持つ。全国紙や総合ニュースは、誰もが読んでいる「共通言語のメディア」である。会話の前提をそろえるために読むが、ここだけでは他の人と差がつかない。業界誌、専門誌、現場の人の発信は、その分野の人しか読まない「考えるためのメディア」である。仮説の材料は、こちらから出る。
+Keep two kinds of media with different roles. National newspapers and general news are 「共通言語のメディア」 (common language media) that everyone reads. Read them to align the premises of conversation, but they alone will not set you apart. Trade magazines, specialist magazines, and posts from people in the field are 「考えるためのメディア」 (media for thinking) read only by people in that field. Material for hypotheses comes from these.
 
-海外の情報も1つ以上入れる。分野によっては、英語で検索した方が事例と議論の量が多い。英語の記事は、DeepLなどの翻訳を使って量を読む。
+Include at least one overseas source. In some fields, searching in English yields more cases and discussion. Read English articles in volume using translation such as DeepL.
 
-自分たちの社名や製品名のエゴサーチも入れる。外から自分たちがどう見えているかは、一番身近な現実のデータになる。
+Also include ego searches for your own company and product names. How you look from outside is the closest real-world data.
 
-計画には、各軸に3〜5件ずつ、具体的な登録先を書く。登録先を探すときは、良い探し方そのものを先に検索する（例：`〇〇業界 情報収集 おすすめ`、`〇〇 newsletter`）。探し方を変えると、同じ時間で見つかる量が変わるためである。
+In the plan, write 3 to 5 concrete sources for each axis. When looking for sources, first search for good ways of searching itself (examples: `〇〇業界 情報収集 おすすめ`, `〇〇 newsletter`). Changing how you search changes the amount you find in the same time.
 
-登録先のURLは、実在を確かめたものだけを書く。確かめられなかったものには「未確認」と書き添える。
+Write only source URLs that you have confirmed exist. Mark any you could not confirm with 「未確認」 (unconfirmed).
 
-## 3. 一気読みで土台を作る
+## 3. Build a foundation by bulk reading
 
-目的が浴びるときは、最初に短い期間でまとめて読む。毎日少しずつ読むより、一気に読む方が分野の構造を早くつかめる。資料が挙げる目安は、書籍10冊を2日、業界誌の1年分を1日、専門記事100本である。
+When the purpose is 浴びる, first read in bulk over a short period. Reading all at once grasps the structure of a field faster than reading a little each day. The guideline the deck gives is 10 books in 2 days, a year of a trade magazine in 1 day, and 100 specialist articles.
 
-読むときは、目次と見出しを先に読み、知らない言葉と繰り返し出る話だけを拾い読みする。全文を頭から順に読まない。
+When reading, read tables of contents and headings first, and skim only unfamiliar words and recurring topics. Do not read the whole text in order from the start.
 
-量は、その人が使える時間に合わせて減らしてよい。計画には、読むもの、量、日数を書く。
+You may reduce the volume to fit the time the person has. In the plan, write what to read, how much, and over how many days.
 
-## 4. 読んだものを問いに変える
+## 4. Turn what you read into questions
 
-読んだ記事の要約を貯めるだけでは、知識は増えても判断には使えない。1日分の情報ごとに、次の順で書き残す。
+Piling up summaries of articles adds knowledge but cannot be used for decisions. For each day's information, write down the following in order.
 
-1. So What?を書く。この情報で、自分の仮説や判断の何が変わるかを一文で書く。何も変わらない情報は捨てる
-2. タテ・ヨコ・ナナメの4方向で、次の問いを出す
-3. 出た問いのうち一つだけを、次に調べることとして残す
+1. Write the So What?. In one sentence, write what this information changes in your hypothesis or judgment. Discard information that changes nothing
+2. Produce next questions in the four directions of タテ・ヨコ・ナナメ (vertical, horizontal, diagonal)
+3. Keep only one of those questions as the next thing to look into
 
-| 方向 | 問い | 例 |
+| Direction | Question | Example |
 | --- | --- | --- |
-| タテの上 | Why、So What | なぜ起きたか。業界の構造の何が変わるか |
-| タテの下 | Who、Where、How | 誰が、どこで、どうやっているか。具体の事例と数字 |
-| ヨコ | What else | 似たことが、ほかの業界や国で起きていないか |
-| ナナメ | What if | 逆の立場から、10年後から、規制が変わったら、どう見えるか |
+| タテ up | Why, So What | Why did it happen. What changes in the industry structure |
+| タテ down | Who, Where, How | Who does it, where, and how. Concrete cases and numbers |
+| ヨコ | What else | Is something similar happening in other industries or countries |
+| ナナメ | What if | How does it look from the opposite side, from 10 years ahead, or if regulations change |
 
-書き残す形は次のとおり。
+Write it down in this form.
 
 ```text
 ## 2026-12-03 のインプット
@@ -95,31 +97,31 @@ description: "ある業界や分野の知識を、日々の習慣として集め
 今日の一言：<今日の情報から言えることを一文で>
 ```
 
-複数の記事が同じ方向を指していたら、社会の変化の兆しかもしれない。兆しとして別に書き留め、週の振り返りで確かめる。
+If several articles point in the same direction, it may be a sign of social change. Note it separately as a sign and check it in the weekly review.
 
-## 5. 週に一度振り返る
+## 5. Review once a week
 
-1週間分の「今日の一言」を並べ、仮説が変わったかを一文で書く。そのうえで、次の3つを決める。
+Line up the week's 「今日の一言」 and write in one sentence whether your hypothesis changed. Then decide these three things.
 
-- 1週間で一度もSo What?が書けなかった読む先を外し、代わりを1件足す
-- 目的を進めるかを決める（浴びるから磨くへ、磨くから口説くへ）
-- 磨くに進んだら、机の外で事実を取る予定を1つ入れる
+- Drop any source that never led to a So What? during the week, and add one replacement
+- Decide whether to advance the purpose (浴びる to 磨く, 磨く to 口説く)
+- Once you advance to 磨く, schedule one activity to get facts away from the desk
 
-## 6. 磨く段階では机の外で事実を取る
+## 6. In the 磨く stage, get facts away from the desk
 
-仮説を磨く段階では、検索よりも、現場と人から取った事実が効く。次の4つから、できるものを予定に入れる。
+In the stage of refining a hypothesis, facts taken from the field and from people work better than searching. Schedule whichever of these four you can.
 
-| やり方 | 中身 |
+| Method | Content |
 | --- | --- |
-| 現場観察 | 使われている場所に行って見る。店、工場、利用者のSNSの使い方など |
-| 専門家との壁打ち | 意見ではなく事実を聞く。まだ広まっていない理由（Not Yet）を聞けると良い |
-| 職場の外の人に聞く | 文化や文脈が遠い人ほど、「そもそも」を問い直してくれる |
-| 似た事業の深掘り | 同じことを考えている人は世界のどこかにいると考えて探す。何を打ち出し、何に気を配っているかを読む |
+| Field observation | Go and see where it is used: stores, factories, how users use social media, and so on |
+| Sounding out experts | Ask for facts, not opinions. Ideally hear why it has not yet spread (Not Yet) |
+| Asking people outside your workplace | The further their culture and context, the more they re-ask 「そもそも」 (the basic premises) |
+| Digging into similar businesses | Assume someone in the world is thinking the same thing and look for them. Read what they put forward and what they take care over |
 
-壁打ちやインタビューの質問を頼まれたら、5〜8個作る。「どう思いますか」とは聞かず、数字、行動、仮定で聞く（例：「月に何件ありますか」「最後にそれをしたのはいつですか」「半額なら切り替えますか」）。
+When asked for expert or interview questions, write 5 to 8. Do not ask 「どう思いますか」. Ask with numbers, behavior, and hypotheticals (examples: 「月に何件ありますか」「最後にそれをしたのはいつですか」「半額なら切り替えますか」).
 
-## 注意
+## Cautions
 
-- 調査は成功を保証しない。致命的な失敗の確率を下げるだけである
-- 成功した例だけを集めると、生き残った例だけを見る偏り（生存者バイアス）で判断を誤る。失敗した例や撤退した例も1つは探す
-- 毎朝の配信のような定期の実行を組むかは、使っている環境のスケジュール機能に従う。このスキルは、読む先と書き残し方を決めるところまでを受け持つ
+- Research does not guarantee success. It only lowers the probability of fatal failure
+- Collecting only successful cases leads to misjudgment through the bias of seeing only survivors (survivorship bias). Also look for at least one case that failed or withdrew
+- Whether to set up a periodic run such as a morning delivery follows the scheduling features of the environment in use. This skill covers only deciding the reading sources and how to write things down
