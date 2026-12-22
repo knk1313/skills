@@ -18,6 +18,7 @@
 | 用途 | コマンド |
 | --- | --- |
 | カタログの JSON が読めるかの確認 | `jq empty .claude-plugin/marketplace.json` |
+| `.github/scripts/`のテスト | `python3 -m unittest discover -s tests` |
 | カタログの書式の検証 | `claude plugin validate .` |
 | `plugins/`のプラグインの検証 | `claude plugin validate plugins/<スキル名>` |
 

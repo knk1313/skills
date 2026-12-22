@@ -143,6 +143,6 @@ Read `references/release.md` for verifying delivery after the merge, migrating a
 2. The version (before → after) and what changes for users
 3. What was generalized: the incidental details left out, and any scope choice the user may want to overturn
 4. The check result, with the reason for each remaining `注意`
-5. What the user must do by hand, such as merging the PR or uploading the zip to the app again
+5. What the user must do by hand, such as merging the PR or adding a new skill once in the app
 
 "Written", "PR opened", "merged", "Release created", and "installed in the app" are separate stages. Report only the stage you confirmed.

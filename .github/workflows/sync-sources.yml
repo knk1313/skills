@@ -1,0 +1,36 @@
+name: Sync sources
+
+# 別のリポジトリのスキルの版が上がったら、カタログの参照先（source.sha）を書き換えて main に入れる。
+# Claudeアプリの自動同期は、このリポジトリの変更をきっかけに動くため
+on:
+  schedule:
+    - cron: "8 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-sources
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # 手で起動するときも main のスクリプトだけを動かし、ほかのブランチのコードにトークンを渡さない
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+      # CIの check の結果を読むため
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 版が上がったスキルをカタログに反映する
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # このリポジトリだけの Contents と Pull requests の読み書き。GITHUB_TOKEN で作ったPRでは、CIが自動で走らない
+          SYNC_TOKEN: ${{ secrets.CATALOG_SYNC_TOKEN }}
+        run: python3 .github/scripts/sync_sources.py
