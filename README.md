@@ -27,6 +27,13 @@
 /plugin install svg-figure-rules@knk1313-skills
 /plugin install task-breakdown@knk1313-skills
 /plugin install business-email-writing@knk1313-skills
+/plugin install procedure-guide@knk1313-skills
+/plugin install restaurant-finder@knk1313-skills
+/plugin install understanding-check@knk1313-skills
+/plugin install usage-before-reset@knk1313-skills
+/plugin install slack-message-writing@knk1313-skills
+/plugin install plain-ui-dataviz@knk1313-skills
+/plugin install harness@knk1313-skills
 ```
 
 カタログに載ったスキルの更新を取り込むときは、次を実行します。
@@ -39,7 +46,7 @@ Claude Codeで入るのは、各スキルのリポジトリの`main`の最新で
 
 各スキルのリポジトリにも、そのスキルだけを入れるためのマーケットプレイスがあります。同じスキルを両方から入れると二重になるため、どちらか一方から入れます。
 
-Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを設定のスキルの画面からアップロードします。全スキルの最新のzipは、このリポジトリのReleaseの[「全スキルの最新のzip」](https://github.com/knk1313/skills/releases/tag/all-skills)にまとめてあります。別のリポジトリのスキルも含め、どれかの版が上がると1時間以内に入れ替わります。
+Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを設定のスキルの画面からアップロードします。全スキルの最新のzipは、このリポジトリのReleaseの[「全スキルの最新のzip」](https://github.com/knk1313/skills/releases/tag/all-skills)にまとめてあります。別のリポジトリのスキルも含め、どれかの版が上がると1時間以内に入れ替わります。`harness`のzipは、まだありません。
 
 ## スキルの一覧
 
@@ -61,6 +68,18 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 | [svg-figure-rules](plugins/svg-figure-rules) | SVGのコードで図を作る・直すときに、白黒、幅1200、文字3段階、余白・線の太さ・クラス名を固定し、複数の図の見た目をそろえる |
 | [task-breakdown](plugins/task-breakdown) | 「タスク入れて」のようなざっくりした依頼を、ゴールの仮説と完了の形から逆算して、すぐ着手できる具体的なタスクに分解する |
 | [business-email-writing](plugins/business-email-writing) | 仕事で送る日本語のメール（社外の取引先あて、社内あて）の下書きを、本人の構成と言い回しで作る。宛名、書き出し、依頼、日程調整、お詫び、結びなどの型を場面ごとに選んで組み立てる |
+| [procedure-guide](plugins/procedure-guide) | 役所・会社・保険・年金・税などの手続きのやり方を、公式の情報で確かめて返す。必要書類、期限、受付時間、次に来る手続きまでをまとめる |
+| [restaurant-finder](plugins/restaurant-finder) | 今から行ける飲食店を、好み・予算・営業時間で絞り、少ない往復で1店に決める。好みは記憶にあれば使い、なければその場で聞く |
+| [understanding-check](plugins/understanding-check) | 自分の言葉で書いた概念や仕組みの説明を読み、合っているところとずれているところを、小さな具体例と確認問題つきで返す |
+| [usage-before-reset](plugins/usage-before-reset) | Claudeの週間上限のリセット前に、残った使用量で開いているIssueや溜まった案を片付ける。PRを作るところで止め、マージはしない |
+| [slack-message-writing](plugins/slack-message-writing) | 仕事のSlackで送るメッセージの下書きを、本人の書き方で作る。PRの確認依頼、日程調整、案内、進捗の確認などの型を使う |
+| [plain-ui-dataviz](plugins/plain-ui-dataviz) | [plain-ui](https://github.com/knk1313/plain-ui)のチャート部品を使って、グラフやダッシュボードのHTMLを作る。Node.jsが要る。plain-uiにない図は、Claude Codeに同梱の`dataviz`スキルの手順で作る |
+
+### 開発系
+
+| スキル | 内容 |
+| --- | --- |
+| [harness](https://github.com/knk1313/harness) | Claude Codeで開発するためのコマンドとスキルの集まり。設計と実装を分ける[design-handoff](https://github.com/knk1313/harness/tree/main/skills/design-handoff)、PRを作る[create-pr](https://github.com/knk1313/harness/tree/main/skills/create-pr)、差分をレビューするdiff-reviewが入る |
 
 ## スキルを足すとき
 
@@ -68,8 +87,9 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 
 | スキルの中身 | 置き場所 |
 | --- | --- |
-| SKILL.mdと、標準ライブラリだけで動く小さなスクリプト（入れるパッケージがない） | このリポジトリの`plugins/<スキル名>/` |
+| SKILL.mdと、標準ライブラリだけで動く小さなスクリプト、ビルド済みのスクリプト（使うときに入れるパッケージがない） | このリポジトリの`plugins/<スキル名>/` |
 | 入れるパッケージがあるスクリプト、独自のCIがある。または更新が多い | スキルごとのリポジトリ |
+| 開発に使うスキル | [harness](https://github.com/knk1313/harness)の`skills/`。カタログには`harness`の1件だけを載せる |
 
 ### このリポジトリに置く場合
 

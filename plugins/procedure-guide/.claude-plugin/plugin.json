@@ -1,0 +1,9 @@
+{
+  "name": "procedure-guide",
+  "description": "役所・会社・保険・年金・税などの手続きのやり方を、必要書類・期限・受付時間・次に来る手続きまで、公式の情報で確かめて返すスキル",
+  "author": {
+    "name": "knk1313"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}

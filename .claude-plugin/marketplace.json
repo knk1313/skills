@@ -82,6 +82,58 @@
       "description": "仕事で送る日本語のメール（社外の取引先あて、社内あて）の下書きを、本人の構成と言い回しに沿って作るスキル",
       "category": "productivity",
       "homepage": "https://github.com/knk1313/skills/tree/main/plugins/business-email-writing"
+    },
+    {
+      "name": "procedure-guide",
+      "source": "./plugins/procedure-guide",
+      "description": "役所・会社・保険・年金・税などの手続きのやり方を、必要書類・期限・受付時間・次に来る手続きまで、公式の情報で確かめて返すスキル",
+      "category": "productivity",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/procedure-guide"
+    },
+    {
+      "name": "restaurant-finder",
+      "source": "./plugins/restaurant-finder",
+      "description": "今から行ける飲食店を、好みと条件で絞り、少ない往復で1店に決めるスキル",
+      "category": "productivity",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/restaurant-finder"
+    },
+    {
+      "name": "understanding-check",
+      "source": "./plugins/understanding-check",
+      "description": "自分の言葉で書いた説明を読み、合っているところとずれているところを返すスキル",
+      "category": "productivity",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/understanding-check"
+    },
+    {
+      "name": "usage-before-reset",
+      "source": "./plugins/usage-before-reset",
+      "description": "Claudeの週間上限のリセット前に、残った使用量で開いているIssueや溜まった案を片付けるスキル",
+      "category": "productivity",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/usage-before-reset"
+    },
+    {
+      "name": "slack-message-writing",
+      "source": "./plugins/slack-message-writing",
+      "description": "仕事のSlackで送るメッセージの下書きを、本人の書き方に沿って作るスキル",
+      "category": "productivity",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/slack-message-writing"
+    },
+    {
+      "name": "plain-ui-dataviz",
+      "source": "./plugins/plain-ui-dataviz",
+      "description": "plain-uiのチャート部品を使って、グラフやダッシュボードのHTMLを作るスキル",
+      "category": "productivity",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/plain-ui-dataviz"
+    },
+    {
+      "name": "harness",
+      "source": {
+        "source": "github",
+        "repo": "knk1313/harness"
+      },
+      "description": "Claude Codeで開発するためのコマンドとスキル（design-handoff、create-pr、diff-review）の集まり",
+      "category": "development",
+      "homepage": "https://github.com/knk1313/harness"
     }
   ]
 }

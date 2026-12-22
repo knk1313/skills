@@ -1,0 +1,9 @@
+{
+  "name": "plain-ui-dataviz",
+  "description": "plain-uiのチャート部品を使って、グラフやダッシュボードのHTMLを作るスキル",
+  "author": {
+    "name": "knk1313"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}
