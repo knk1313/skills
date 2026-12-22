@@ -9,7 +9,8 @@
       "name": "paper-analysis",
       "source": {
         "source": "github",
-        "repo": "knk1313/paper-analysis"
+        "repo": "knk1313/paper-analysis",
+        "sha": "b88fce7be7eedbddde946509b62404dee8f1d84b"
       },
       "description": "論文1本を、本文に書かれた事実だけを根拠に深く読み解き、日本語のレポート（HTML）にまとめるスキル",
       "category": "research",
@@ -19,7 +20,8 @@
       "name": "quick-research",
       "source": {
         "source": "github",
-        "repo": "knk1313/quick-research"
+        "repo": "knk1313/quick-research",
+        "sha": "289ee2959f536002c81e3202c76c116219907b8e"
       },
       "description": "軽い知識の質問に、形と深さをそろえた答えを返し、数字・年・固有名詞を出典の本文と照合するスキル",
       "category": "research",
@@ -29,7 +31,8 @@
       "name": "research-report",
       "source": {
         "source": "github",
-        "repo": "knk1313/research-report"
+        "repo": "knk1313/research-report",
+        "sha": "56b4768690ea161ebaf4aee84e68197dff8e1100"
       },
       "description": "テーマや問いについて調べ、出典つきの日本語のレポート（HTML）にまとめるスキル",
       "category": "research",
@@ -46,7 +49,8 @@
       "name": "docs-rules",
       "source": {
         "source": "github",
-        "repo": "knk1313/docs-rules"
+        "repo": "knk1313/docs-rules",
+        "sha": "e89ad2be1c1c757721dffab55a0094501c743f2e"
       },
       "description": "日本語の文書を、共通の表記・文体ルールと文書種別ごとの構成に沿って書くためのスキル",
       "category": "productivity",
@@ -56,7 +60,8 @@
       "name": "presentation-slides",
       "source": {
         "source": "github",
-        "repo": "knk1313/presentation-slides"
+        "repo": "knk1313/presentation-slides",
+        "sha": "4f39f6781a560ce3b98795dc45d40da47c8e9737"
       },
       "description": "発表スライドを、聴衆とコアメッセージから設計し、1枚1メッセージのアウトラインを確かめてから作るスキル",
       "category": "productivity",
@@ -129,7 +134,8 @@
       "name": "harness",
       "source": {
         "source": "github",
-        "repo": "knk1313/harness"
+        "repo": "knk1313/harness",
+        "sha": "18f1a69a12af4999ece8f8ff1deb1cb3ef1aefdb"
       },
       "description": "Claude Codeで開発するためのコマンドとスキル（design-handoff、create-pr、diff-review）の集まり",
       "category": "development",
