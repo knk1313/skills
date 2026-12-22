@@ -1,0 +1,9 @@
+{
+  "name": "create-skills",
+  "description": "スキルを作る・直す・載せるときの入口として、置き場所、版の付け方、配布までを同じ形にそろえるスキル",
+  "author": {
+    "name": "knk1313"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}

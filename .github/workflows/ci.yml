@@ -18,6 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # 版の確認で、PRの元のコミットと比べるため
+          fetch-depth: 0
       # カタログが JSON として読めること
       - run: jq empty .claude-plugin/marketplace.json
       # README の表と marketplace.json の plugins が食い違っていないこと
@@ -32,6 +35,21 @@ jobs:
             jq empty "$src/.claude-plugin/plugin.json" || { echo "$src の plugin.json がない"; exit 1; }
             test -f "$src/skills/$name/SKILL.md" || { echo "$src に SKILL.md がない"; exit 1; }
           done
+      # plugins/ のスキルを変えたPRで、版を上げたこと。上げないと、使う人に届かないため
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="$(git merge-base "$BASE" HEAD)"
+          failed=0
+          for dir in plugins/*/; do
+            dir="${dir%/}"
+            if git diff --quiet "$base" HEAD -- "$dir/skills"; then continue; fi
+            before="$(git show "$base:$dir/.claude-plugin/plugin.json" 2>/dev/null | jq -r '.version // empty' || true)"
+            after="$(jq -r .version "$dir/.claude-plugin/plugin.json")"
+            if [ "$before" = "$after" ]; then echo "$dir のスキルを変えたのに version が $after のまま"; failed=1; fi
+          done
+          exit "$failed"
       # plugins/ のスキルにテストがあれば実行する（標準ライブラリだけで動くもの）
       - run: |
           for t in plugins/*/tests; do

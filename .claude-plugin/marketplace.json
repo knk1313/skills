@@ -134,6 +134,13 @@
       "description": "Claude Codeで開発するためのコマンドとスキル（design-handoff、create-pr、diff-review）の集まり",
       "category": "development",
       "homepage": "https://github.com/knk1313/harness"
+    },
+    {
+      "name": "create-skills",
+      "source": "./plugins/create-skills",
+      "description": "スキルを作る・直す・載せるときの入口として、置き場所、版の付け方、配布までを同じ形にそろえるスキル",
+      "category": "development",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/create-skills"
     }
   ]
 }

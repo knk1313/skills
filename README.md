@@ -34,6 +34,7 @@
 /plugin install slack-message-writing@knk1313-skills
 /plugin install plain-ui-dataviz@knk1313-skills
 /plugin install harness@knk1313-skills
+/plugin install create-skills@knk1313-skills
 ```
 
 カタログに載ったスキルの更新を取り込むときは、次を実行します。
@@ -46,7 +47,7 @@ Claude Codeで入るのは、各スキルのリポジトリの`main`の最新で
 
 各スキルのリポジトリにも、そのスキルだけを入れるためのマーケットプレイスがあります。同じスキルを両方から入れると二重になるため、どちらか一方から入れます。
 
-Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを設定のスキルの画面からアップロードします。全スキルの最新のzipは、このリポジトリのReleaseの[「全スキルの最新のzip」](https://github.com/knk1313/skills/releases/tag/all-skills)にまとめてあります。別のリポジトリのスキルも含め、どれかの版が上がると1時間以内に入れ替わります。`harness`のzipは、まだありません。
+Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを設定のスキルの画面からアップロードします。全スキルの最新のzipは、このリポジトリのReleaseの[「全スキルの最新のzip」](https://github.com/knk1313/skills/releases/tag/all-skills)にまとめてあります。別のリポジトリのスキルも含め、どれかの版が上がると1時間以内に入れ替わります。`harness`のスキルはClaude Codeだけで使うため、zipはありません。
 
 ## スキルの一覧
 
@@ -79,7 +80,11 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 
 | スキル | 内容 |
 | --- | --- |
-| [harness](https://github.com/knk1313/harness) | Claude Codeで開発するためのコマンドとスキルの集まり。設計と実装を分ける[design-handoff](https://github.com/knk1313/harness/tree/main/skills/design-handoff)、PRを作る[create-pr](https://github.com/knk1313/harness/tree/main/skills/create-pr)、差分をレビューするdiff-reviewが入る |
+| [harness](https://github.com/knk1313/harness) | Claude Codeで開発するためのコマンド、スキル、エージェントの集まり。次の3つのスキルは、harnessを入れるとまとめて使える |
+| └ [design-handoff](https://github.com/knk1313/harness/tree/main/skills/design-handoff) | 上位モデルで設計して計画ファイルに書き、実装を、同梱の`implementer`エージェント（Sonnet）に渡す |
+| └ [create-pr](https://github.com/knk1313/harness/tree/main/skills/create-pr) | リポジトリの手順とPRのテンプレートに沿って、PRを作る・更新する |
+| └ [diff-review](https://github.com/knk1313/harness/tree/main/skills/diff-review) | コードの差分を、決まった観点でレビューする |
+| [create-skills](plugins/create-skills) | スキルを作る・直す・載せるときの入口として、置き場所、版の付け方、配布までを同じ形にそろえる |
 
 ## スキルを足すとき
 
@@ -89,7 +94,7 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 | --- | --- |
 | SKILL.mdと、標準ライブラリだけで動く小さなスクリプト、ビルド済みのスクリプト（使うときに入れるパッケージがない） | このリポジトリの`plugins/<スキル名>/` |
 | 入れるパッケージがあるスクリプト、独自のCIがある。または更新が多い | スキルごとのリポジトリ |
-| 開発に使うスキル | [harness](https://github.com/knk1313/harness)の`skills/`。カタログには`harness`の1件だけを載せる |
+| 開発に使うスキル | [harness](https://github.com/knk1313/harness)の`skills/`。カタログ（`marketplace.json`）には`harness`の1件だけを載せ、スキルは上の開発系の表に1行ずつ足す |
 
 ### このリポジトリに置く場合
 
@@ -106,7 +111,8 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 
 ## 版の管理
 
-- 別のリポジトリのスキルは、そのリポジトリのタグとReleaseで管理します
-- `plugins/`のスキルは、それぞれの`plugin.json`の`version`で管理します。版を上げたら、このリポジトリで`vX.Y.Z`の形のタグを付けてReleaseを公開します。`release-zip.yml`が、`plugins/`のスキルのzipをReleaseに添付します
-- このリポジトリのタグも、ほかのスキルのリポジトリと同じく[Semantic Versioning 2.0.0](https://semver.org/lang/ja/)に従います。スキルを足したときや、`plugins/`のスキルの版のマイナーかメジャーを上げたときはマイナー、`plugins/`のスキルの直しだけのときはパッチ、スキルを外したり名前を変えたりしたときはメジャーを上げます。最初の版は`v0.1.0`です。日付の形のタグ（`v20261202`など）は使いません。`release-zip.yml`は、`vX.Y.Z`の形でないタグでは止まります
+- どのスキルも、`plugin.json`の`version`だけで版を管理します。スキルを変えるPRの中で一緒に上げます。上げ忘れは、CIが止めます
+- 上げる桁は、使う人が何かを直さないと動かなくなる変更はメジャー、できることや反応する場面が増える変更はマイナー、直しや言い回しの変更はパッチです。`1.0.0`までは、互換のない変更もマイナーに含めます
+- 別のリポジトリのスキルは、版を上げたPRを`main`にマージすると、そのリポジトリのGitHub Actionsがタグ、Release、zipを作ります。`plugins/`のスキルは、マージするだけで次の`bundle.yml`がzipを入れ替えます。どちらも、スキルの版のために手でタグを打ちません
+- このリポジトリのタグ（`vX.Y.Z`）は、カタログ全体の節目を残したいときだけ付けます。スキルを届けるのには要りません。Releaseを公開すると、`release-zip.yml`が`plugins/`のスキルのzipを添付します。`vX.Y.Z`の形でないタグでは止まります
 - `bundle.yml`が1時間ごとに各スキルの最新のReleaseを確かめ、版が変わっていればRelease「all-skills」のzipを入れ替えます。スキルのリポジトリはすべて公開なので、トークンは要りません。非公開のリポジトリを載せるときだけ、リポジトリのシークレット`SKILLS_READ_TOKEN`に読み取り用のトークンを入れます
