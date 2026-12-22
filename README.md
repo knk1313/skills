@@ -34,6 +34,7 @@
 /plugin install slack-message-writing@knk1313-skills
 /plugin install plain-ui-dataviz@knk1313-skills
 /plugin install harness@knk1313-skills
+/plugin install create-skills@knk1313-skills
 ```
 
 カタログに載ったスキルの更新を取り込むときは、次を実行します。
@@ -80,6 +81,7 @@ Claudeアプリ（claude.ai、デスクトップ）では、スキルのzipを�
 | スキル | 内容 |
 | --- | --- |
 | [harness](https://github.com/knk1313/harness) | Claude Codeで開発するためのコマンドとスキルの集まり。設計と実装を分ける[design-handoff](https://github.com/knk1313/harness/tree/main/skills/design-handoff)、PRを作る[create-pr](https://github.com/knk1313/harness/tree/main/skills/create-pr)、差分をレビューするdiff-reviewが入る |
+| [create-skills](plugins/create-skills) | スキルを作る・直す・載せるときの入口として、置き場所、版の付け方、配布までを同じ形にそろえる |
 
 ## スキルを足すとき
 
