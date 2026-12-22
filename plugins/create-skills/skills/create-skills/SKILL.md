@@ -5,11 +5,9 @@ description: "スキルを新しく作る、直して版を上げる、リポジ
 
 # create-skills
 
-One entry point for skill work, so that placement, versioning, and distribution end the same way every time.
+The goal is not "SKILL.md is written" but **the latest version reaches the places where it is used** (Claude Code and the Claude apps). A skill that never enters the catalog is not finished.
 
-The goal is not "SKILL.md is written" but **the latest version reaches the places where it is used** (Claude Code and the Claude apps). The most common failure is a finished skill that stays on one machine or in one app and never enters the catalog, so treat placement as part of the job.
-
-Reply to the user in the user's language, whatever language these instructions are in.
+Reply to the user in the user's language.
 
 ## Pick the job first
 
@@ -49,9 +47,9 @@ Go down the table and take the first match. Tell the user the place and the reas
 | 3 | It installs packages at run time, needs its own CI, needs a build before each use, or is released often on its own schedule | Its own repository, `knk1313/<skill-name>` |
 | 4 | None of the above (SKILL.md only, scripts that use only the standard library, or prebuilt scripts that need no install when used) | `plugins/<skill-name>/` in `knk1313/skills` |
 
-- **When unsure, choose 4.** Every separate repository adds its own CI, README, and releases to maintain. Moving from 4 to 3 later only swaps `source` in the catalog and keeps the name
-- Do not decide by line or file count. What matters is whether using it installs anything and whether it needs its own release history
-- For 3 and 4, **always list it in the catalog** (`marketplace.json` and the README of `knk1313/skills`). An unlisted skill cannot be found and is missing from the bundled zips. For 2, the single `harness` entry in `marketplace.json` is enough, but add a row for the skill to the 「開発系」 table of the README
+- **When unsure, choose 4.** A separate repository adds CI, a README, and releases to maintain, and moving from 4 to 3 later is easy
+- Do not decide by line or file count
+- For 3 and 4, **always list it in the catalog** (`marketplace.json` and the README of `knk1313/skills`). An unlisted skill is missing from the bundled zips. For 2, add only a row to that README
 
 ## 3. Write the content
 
@@ -59,40 +57,39 @@ Delegate drafting, trial runs, and trigger tuning to `skill-creator`, and pass i
 
 ### Language: instructions in English, Japanese where it does work
 
-People do not read SKILL.md or `references/`; only the AI does. Write the **instructions** there in English: steps, rules, reasons, conditions.
+Only the AI reads SKILL.md and `references/`, so write the instructions there in English: steps, rules, reasons, conditions. Keep these in Japanese inside the same files:
 
-Keep these in Japanese inside those same files:
-
-- **`description`, all of it**: it has to react to requests typed in Japanese, such as 「ご飯どこ行こう」
-- **Japanese that goes into the output**: sample sentences and phrasings for emails or chat messages, heading templates, fixed output text, and good/bad examples of notation rules. Translating them breaks the output
+- **`description`, all of it**: it has to react to requests typed in Japanese
+- **Japanese that goes into the output**: sample sentences, heading templates, fixed output text, good/bad examples of notation rules. Translating them breaks the output
 - Names of Japanese headings, files, or settings being referred to
 
-So in a skill about writing Japanese, such as `slack-message-writing`, `business-email-writing`, or `docs-rules`, only the instructions around the samples become English. When converting one, compare before and after and confirm that every Japanese sample, template, and rule example is unchanged.
+State the output language in SKILL.md, because English instructions can pull the output into English. Files people read stay in Japanese: README, the catalog summary, `plugin.json`'s `description`, release notes, PRs. Code comments follow the repository.
 
-Files people read stay in Japanese: README, the catalog summary, `plugin.json`'s `description`, release notes, PRs. Code comments follow the repository's own convention.
-
-An English skill can pull the output into English, so state the output language in SKILL.md. Convert an existing Japanese skill when it is being revised anyway, not all in one sweep unless asked.
+To convert an existing Japanese skill, compare before and after and confirm that every Japanese sample and template is unchanged. Convert when the skill is being revised anyway, not all in one sweep unless asked.
 
 ### Generality: do not copy the conversation into the skill
 
-A skill is usually requested right after one specific task, so that task's subject, tools, and wording leak into the use cases and examples. The next reader then takes the example as the scope: the skill fires only on similar topics, or bends other topics toward it. The conversation is one sample of the need, not its definition.
+A skill is usually requested right after one specific task, whose subject, tools, and wording leak into it. The skill then fires only on similar topics, or bends other topics toward them.
 
-1. Sort what the conversation contains:
-   - **Standing**: true whenever the skill runs, such as the purpose, the steps, and preferences the user stated as lasting. Keep it
-   - **Incidental**: true only this time, such as the subject, names, numbers, dates, the tool that happened to be open, and what was fixed along the way. Leave it out
-   - **Unclear**: if guessing wrong would change the scope, ask one short question. Otherwise choose the general reading and tell the user
-2. State each rule as a principle with its reason first. Add an example only where the rule is easily misread without one
-3. When examples are needed, use two or more from clearly different fields, and do not use the originating task as one of them. If only one fits, mark the variable parts as `<placeholder>`
-4. In `description`, give kinds of request plus varied Japanese phrasings, not only the sentence the user typed this time
-5. Do not over-generalize either. If the skill is meant for one field or one tool, keep that scope and say so
+1. Sort what the conversation contains. Keep what is true whenever the skill runs (purpose, steps, lasting preferences). Leave out what was true only this time (subject, names, numbers, dates, the tool that happened to be open). If guessing wrong would change the scope, ask one short question; otherwise take the general reading and tell the user
+2. State each rule as a principle with its reason. Add examples only where the rule is easily misread, two or more from clearly different fields, none of them the originating task. If only one fits, use `<placeholder>`
+3. In `description`, give kinds of request plus varied Japanese phrasings, not only the sentence typed this time
+4. Do not over-generalize. If the skill is meant for one field or one tool, keep that scope and say so
 
-Then check the draft against these questions:
+Check: would someone who never saw this conversation understand every example? With all examples removed, do the rules still say what to do? Include a request from a different field in the trial runs.
 
-- Would someone who never saw this conversation understand every example and see why it is there?
-- Pick a request from an unrelated field that is still in scope. Do the steps work without rewording?
-- Remove all the examples. Do the rules still say what to do?
+### Length: keep only what every run needs
 
-Include at least one request from a different field than the originating task in the trial runs. Testing only with the original task hides this problem.
+| Part | Loaded | Put here |
+| --- | --- | --- |
+| `description` | In every conversation, even when the skill is not used | What it does and when to use it |
+| SKILL.md body | Every time the skill runs, and it stays in the context | Only what every run needs: steps, decisions, rules that change the result |
+| `references/` | Only when a step says to read it | Particular cases, long tables, templates, background |
+| `scripts/` | Only the output, when run | Work with a fixed procedure |
+
+Go through the draft line by line and ask "would the result get worse without this line?". If not, delete it: what the AI already knows, a rule stated twice, reasons and examples that change no decision. Move steps that most runs do not meet to `references/`, and leave one line saying when to read which file.
+
+Do not cut conditions, limits, safety rules, or output samples to save length. After shortening, run the same requests again and confirm that the output has not become worse. When revising, look for lines to remove as well as lines to add.
 
 ### Ready to distribute
 
@@ -100,26 +97,18 @@ Include at least one request from a different field than the originating task in
 - `description` says when to use the skill, up to 1,024 characters. If a similar skill exists, say which one to use when
 - If it relies on something only the user's environment has (memory files, a particular folder, another skill), write **what to do when that is missing**. For a required skill, include a line that tells the user how to install it
 - It becomes public. Leave out real names, email addresses, client names, keys, and verbatim quotes from conversations. Refer to the owner as `knk1313`
-- Put long material in `references/` and deterministic work in `scripts/`, and say in SKILL.md at which step to read or run each
+- Say in SKILL.md at which step to read each file in `references/` and run each script
 
 ## 4. Place it
 
-`scripts/skill_repo.py` creates the standard files and registers the skill (Python 3.9+, standard library only). Use it, because editing by hand tends to miss one of `marketplace.json`, the README, or `plugin.json`. `--summary` is shown to people in the catalog, so write one Japanese sentence of the form 「〜するスキル」.
+`scripts/skill_repo.py` creates the standard files and registers the skill (Python 3.9+, standard library only). Use it instead of editing by hand, which tends to miss a file. `--summary` is shown to people in the catalog, so write one Japanese sentence of the form 「〜するスキル」.
 
 ```bash
-# Case 4: put it inside the skills repository
 python3 scripts/skill_repo.py add-plugin --catalog <path-to-skills-repo> --skill <skill-folder> \
-  --category research|productivity|development --summary "<Japanese sentence>"
-
-# Case 3: create a separate repository, then list it in the catalog
-python3 scripts/skill_repo.py new-repo --dest <new-folder> --skill <skill-folder> --summary "<Japanese sentence>"
-python3 scripts/skill_repo.py register --catalog <path-to-skills-repo> --repo knk1313/<skill-name> \
   --category research|productivity|development --summary "<Japanese sentence>"
 ```
 
-- For a separate repository, add AGENTS.md, CLAUDE.md, and the issue and PR templates with `/harness:setup`, and fill in 「使い方」 in the README
-- For harness, put the folder in `skills/<skill-name>/`, bump the version in harness's `plugin.json`, and update its README. Put a subagent that the skill calls in `agents/` of harness, so that nothing has to be prepared by hand
-- Register a separate repository only after its first Release exists. Registered earlier, it is missing from the bundled zips
+This is for case 4. For cases 2 and 3, read `references/placement.md`.
 
 ## 5. Check it
 
@@ -127,9 +116,9 @@ python3 scripts/skill_repo.py register --catalog <path-to-skills-repo> --repo kn
 python3 scripts/skill_repo.py check <repo-path> [<repo-path> ...]
 ```
 
-It checks names, descriptions, versions, agreement between the catalog and the README, traces of information that must not be public, and **content that changed without a version bump**. The version check reads git history, so in a shallow clone fetch the history first (`git fetch --unshallow`).
+It also finds content that changed without a version bump. That check reads git history, so in a shallow clone run `git fetch --unshallow` first.
 
-Fix every `NG` before continuing. A `注意` (warning) may stay if it is intentional; tell the user why. Also run `claude plugin validate .` when available. The script cannot judge language or generality, so review those against step 3 yourself.
+Fix every `NG` before continuing. A `注意` (warning) may stay if it is intentional; tell the user why. Also run `claude plugin validate .` when available. The script cannot judge language, generality, or length, so review those against step 3 yourself.
 
 ## 6. Bump the version and ship
 
@@ -142,7 +131,7 @@ Fix every `NG` before continuing. A `注意` (warning) may stay if it is intenti
 | Z | Fixes, wording, translation of the instructions, updated internal packages |
 
 - Start at `0.1.0`. Until `1.0.0`, an incompatible change may use Y
-- Do not bump for changes only to the README, tests, or CI, because what users receive is unchanged
+- Do not bump for changes only to the README, tests, or CI
 
 Commit, push, and open PRs only when the user asks. When asked, follow the repository's PR template (use the `create-pr` skill if present).
 
@@ -150,7 +139,7 @@ Read `references/release.md` for verifying delivery after the merge, migrating a
 
 ## 7. Report
 
-1. The place and the reason, in one sentence
+1. The place and the reason
 2. The version (before → after) and what changes for users
 3. What was generalized: the incidental details left out, and any scope choice the user may want to overturn
 4. The check result, with the reason for each remaining `注意`
