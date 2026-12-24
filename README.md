@@ -84,10 +84,17 @@ Claudeアプリ（claude.ai、デスクトップ）では、プラグインの�
 
 | スキル | 内容 |
 | --- | --- |
-| [harness](https://github.com/knk1313/harness) | Claude Codeで開発するためのコマンド、スキル、エージェントの集まり。次の3つのスキルは、harnessを入れるとまとめて使える |
+| [harness](https://github.com/knk1313/harness) | Claude Codeで開発するためのコマンド、スキル、エージェントの集まり。次の10個のスキルは、harnessを入れるとまとめて使える |
+| └ [idea-sparring](https://github.com/knk1313/harness/tree/main/skills/idea-sparring) | 作りたいものを、設計の前に壁打ちして構想メモ1枚にまとめる。「作らない」も結論に含める |
+| └ [prototype](https://github.com/knk1313/harness/tree/main/skills/prototype) | 1つの疑問に答えるための、捨てる試作を作る |
+| └ [product-doc](https://github.com/knk1313/harness/tree/main/skills/product-doc) | プロダクトの原則を、リポジトリの調査と数問の確認から`docs/PRODUCT.md`にまとめる |
 | └ [design-handoff](https://github.com/knk1313/harness/tree/main/skills/design-handoff) | 上位モデルで設計して計画ファイルに書き、実装を、同梱の`implementer`エージェント（Sonnet）に渡す |
-| └ [create-pr](https://github.com/knk1313/harness/tree/main/skills/create-pr) | リポジトリの手順とPRのテンプレートに沿って、PRを作る・更新する |
+| └ [bug-fix](https://github.com/knk1313/harness/tree/main/skills/bug-fix) | 再現してから原因を証拠で絞り、最小の修正をして、同じ手順で確かめる |
+| └ [unattended-run](https://github.com/knk1313/harness/tree/main/skills/unattended-run) | 終わりの条件を先に決めて、席を外している間に最後まで進め、判断の記録を残す |
+| └ [verify-app](https://github.com/knk1313/harness/tree/main/skills/verify-app) | アプリを実際に動かして、変更した機能を証拠つきで確かめる |
 | └ [diff-review](https://github.com/knk1313/harness/tree/main/skills/diff-review) | コードの差分を、決まった観点でレビューする |
+| └ [create-pr](https://github.com/knk1313/harness/tree/main/skills/create-pr) | リポジトリの手順とPRのテンプレートに沿って、PRを作る・更新する |
+| └ [session-retro](https://github.com/knk1313/harness/tree/main/skills/session-retro) | 終わった作業の記録から、つまずいた所と、仕組みの直し方を出す |
 | [create-skills](plugins/create-skills) | スキルを作る・直す・載せるときの入口として、置き場所、版の付け方、配布までを同じ形にそろえる |
 
 ## スキルを足すとき
