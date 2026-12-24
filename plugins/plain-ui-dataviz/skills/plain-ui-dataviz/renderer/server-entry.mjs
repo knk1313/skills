@@ -26,17 +26,22 @@ const bodyHtml = renderToStaticMarkup(buildTree(data));
 const css = readFileSync(path.join(ASSETS_DIR, "plain-ui.css"), "utf8");
 const clientJs = readFileSync(path.join(ASSETS_DIR, "client-bundle.js"), "utf8");
 
+// ReactでSSRした部分(bodyHtml)はReactがエスケープするが、下のテンプレートに直接埋める値は自分でエスケープする。
+// <script>の中では「<」だけをJSONの\u003cにする(読み戻すと同じ文字列になる)
+const titleHtml = String(data.title).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const dataJson = JSON.stringify(data).replace(/</g, "\\u003c");
+
 const page = `<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${data.title}</title>
+<title>${titleHtml}</title>
 <style>${css}</style>
 </head>
 <body>
 <div id="app">${bodyHtml}</div>
-<script>window.__CHART_DATA__ = ${JSON.stringify(data)};</script>
+<script>window.__CHART_DATA__ = ${dataJson};</script>
 <script>${clientJs}</script>
 </body>
 </html>
