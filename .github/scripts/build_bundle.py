@@ -49,10 +49,15 @@ def repo_name() -> str:
 
 
 def latest_release(repo: str, token: str | None) -> dict | None:
-    """リポジトリの最新の Release のタグとzipの一覧を返す。読めないか、Release がなければ None。"""
+    """リポジトリの最新の Release のタグとzipの一覧を返す。Release がないか、読む権限がなければ（どちらも404）None。
+
+    ほかの失敗（通信の切断、GitHubの障害、回数の上限）は止める。None で続けると、配っているzipを消してしまう。
+    """
     result = gh("api", f"repos/{repo}/releases/latest", token=token, check=False)
     if result.returncode != 0:
-        return None
+        if "HTTP 404" in result.stderr:
+            return None
+        sys.exit(f"{repo} の最新の Release を取れないので、何も変えずに止める: {result.stderr.strip()}")
     data = json.loads(result.stdout)
     return {
         "tag": data["tag_name"],
@@ -160,9 +165,7 @@ def main(argv: list[str]) -> int:
         notes_file = Path(tmp) / "notes.md"
         notes_file.write_text(body)
         if before is None:
-            gh("release", "create", TAG, "--repo", repo, "--title", TITLE, "--notes-file", str(notes_file), "--latest=false")
-        else:
-            gh("release", "edit", TAG, "--repo", repo, "--title", TITLE, "--notes-file", str(notes_file), "--latest=false")
+            gh("release", "create", TAG, "--repo", repo, "--title", TITLE, "--notes", "zipを添付しています。", "--latest=false")
         if files:
             gh("release", "upload", TAG, *map(str, files), "--repo", repo, "--clobber")
         # 古い版のzipを外す
@@ -170,6 +173,8 @@ def main(argv: list[str]) -> int:
         for asset in (before or {}).get("assets", []):
             if asset["name"] not in keep:
                 gh("release", "delete-asset", TAG, asset["name"], "--repo", repo, "--yes")
+        # 版の記録は最後に書く。先に書くと、添付に失敗しても次の実行が「前回と同じ」とみなし、古いzipが残り続ける
+        gh("release", "edit", TAG, "--repo", repo, "--title", TITLE, "--notes-file", str(notes_file), "--latest=false")
     return 0
 
 
