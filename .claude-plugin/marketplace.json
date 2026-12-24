@@ -10,7 +10,7 @@
       "source": {
         "source": "github",
         "repo": "knk1313/paper-analysis",
-        "sha": "b88fce7be7eedbddde946509b62404dee8f1d84b"
+        "sha": "b66f582207f53d96753c698ebfa6bb83e86964cf"
       },
       "description": "論文1本を、本文に書かれた事実だけを根拠に深く読み解き、日本語のレポート（HTML）にまとめるスキル",
       "category": "research",
@@ -21,7 +21,7 @@
       "source": {
         "source": "github",
         "repo": "knk1313/quick-research",
-        "sha": "289ee2959f536002c81e3202c76c116219907b8e"
+        "sha": "3b9ded33503ec063aa82594f69c970c2b713b35b"
       },
       "description": "軽い知識の質問に、形と深さをそろえた答えを返し、数字・年・固有名詞を出典の本文と照合するスキル",
       "category": "research",
@@ -32,7 +32,7 @@
       "source": {
         "source": "github",
         "repo": "knk1313/research-report",
-        "sha": "56b4768690ea161ebaf4aee84e68197dff8e1100"
+        "sha": "8d69926e42e0bf77639285aef73fc5be00e5b7dd"
       },
       "description": "テーマや問いについて調べ、出典つきの日本語のレポート（HTML）にまとめるスキル",
       "category": "research",
@@ -50,7 +50,7 @@
       "source": {
         "source": "github",
         "repo": "knk1313/docs-rules",
-        "sha": "21b2d4bd9703bb5d49438424be88e75955806dc4"
+        "sha": "3809a1cf2f6d9940cff9777de72c377ebfbef118"
       },
       "description": "日本語の文書を、共通の表記・文体ルールと文書種別ごとの構成に沿って書くためのスキル",
       "category": "productivity",
@@ -135,7 +135,7 @@
       "source": {
         "source": "github",
         "repo": "knk1313/harness",
-        "sha": "30d7f908b8887d18e15aa1838a597fc0b333e719"
+        "sha": "1a6ff1cc8eb772230341d8e7686ea83317d77b56"
       },
       "description": "Claude Codeで開発するためのコマンドとスキル（design-handoff、create-pr、diff-review）の集まり",
       "category": "development",
