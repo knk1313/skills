@@ -33,7 +33,7 @@ Sort each event:
 | --- | --- | --- |
 | Fixed | meetings, classes, reservations, travel | busy |
 | Movable | tentative holds, blocks the user set aside for solo work | free only if needed |
-| Not a conflict | declined, cancelled | ignored by the script |
+| Not a conflict | declined, cancelled, set to show as free (「予定なし」) | ignored by the script |
 
 If the kind is unclear, treat it as fixed. A tentative hold made for this same request is not a conflict.
 
