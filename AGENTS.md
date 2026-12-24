@@ -13,7 +13,7 @@
 
 ## コマンド
 
-リポジトリのルートで実行する。依存パッケージとビルドはない。`plugins/`のスキルのテストは、Pythonの標準ライブラリだけで動く（`python3 -m unittest discover -s plugins/<スキル名>/tests`）。
+リポジトリのルートで実行する。依存パッケージとビルドはない。`plugins/`のスキルのテストは、Pythonの標準ライブラリだけで動く（`python3 -m unittest discover -s plugins/<スキル名>/tests`。`plain-ui-dataviz`だけはNode.jsも使う）。
 
 | 用途 | コマンド |
 | --- | --- |
