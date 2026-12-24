@@ -1,6 +1,6 @@
 # skills
 
-自作のClaude Codeのスキルの一覧です。パッケージを入れて動くスクリプトや独自のCIを持つスキルは、それぞれのリポジトリに本体があります。SKILL.mdと、標準ライブラリだけで動く小さなスクリプトで済むスキルは、このリポジトリの`plugins/`に本体を置きます。カタログを一度登録すれば、その中から欲しいスキルだけを選んで入れられます。
+自作のClaude Codeのスキルのカタログです。一度登録すれば、欲しいスキルだけを選んで入れられます。本体の場所は、[スキルを足すとき](#スキルを足すとき)にあります。
 
 ## 動作環境
 
@@ -38,19 +38,19 @@
 /plugin install schedule-adjustment@knk1313-skills
 ```
 
-カタログに載ったスキルの更新を取り込むときは、次を実行します。
+更新を取り込むときは、次を実行します。
 
 ```text
 /plugin marketplace update knk1313-skills
 ```
 
-別のリポジトリのスキルは、版が上がると1時間ほどでカタログに反映されます。反映されたあとは、このカタログを更新すれば取り込めます。手で更新しないときは、`/plugin`の画面でこのマーケットプレイスの自動更新を有効にします。
+別のリポジトリのスキルは、版が上がると自動でカタログに反映されます。定期実行の遅れで数時間かかることがあるので、急ぐときはActionsの「Sync sources」を動かします。カタログの更新も自動にするときは、`/plugin`の画面でこのマーケットプレイスの自動更新を有効にします。
 
-各スキルのリポジトリにも、そのスキルだけを入れるためのマーケットプレイスがあります。同じスキルを両方から入れると二重になるため、どちらか一方から入れます。
+各スキルのリポジトリからも入れられますが、両方から入れると二重になるため、どちらか一方にします。
 
 Claudeアプリ（claude.ai、デスクトップ）では、プラグインの画面でマーケットプレイスに`knk1313/skills`を追加し、使うスキルを選んで追加します。マーケットプレイスの管理の画面で「自動的に同期」をオンにすると、更新も自動で届きます。同じアカウントでログインしたClaude Codeにも同期されるため、Claude Codeで別に入れる必要はありません。
 
-スキルを1つだけzipで入れることもできます。この場合、更新は自動では届きません。全スキルの最新のzipは、このリポジトリのReleaseの[「全スキルの最新のzip」](https://github.com/knk1313/skills/releases/tag/all-skills)にまとめてあります。別のリポジトリのスキルも含め、どれかの版が上がると1時間以内に入れ替わります。`harness`のzipはありません。
+スキルを1つだけzipで入れることもできます。更新は自動では届きません。最新のzipは、Releaseの[「全スキルの最新のzip」](https://github.com/knk1313/skills/releases/tag/all-skills)にまとめてあります。どれかの版が上がると、自動で入れ替わります。`harness`のzipはありません。
 
 ## スキルの一覧
 
@@ -84,17 +84,17 @@ Claudeアプリ（claude.ai、デスクトップ）では、プラグインの�
 
 | スキル | 内容 |
 | --- | --- |
-| [harness](https://github.com/knk1313/harness) | Claude Codeで開発するためのコマンド、スキル、エージェントの集まり。次の10個のスキルは、harnessを入れるとまとめて使える |
-| └ [idea-sparring](https://github.com/knk1313/harness/tree/main/skills/idea-sparring) | 作りたいものを、設計の前に壁打ちして構想メモ1枚にまとめる。「作らない」も結論に含める |
-| └ [prototype](https://github.com/knk1313/harness/tree/main/skills/prototype) | 1つの疑問に答えるための、捨てる試作を作る |
-| └ [product-doc](https://github.com/knk1313/harness/tree/main/skills/product-doc) | プロダクトの原則を、リポジトリの調査と数問の確認から`docs/PRODUCT.md`にまとめる |
-| └ [design-handoff](https://github.com/knk1313/harness/tree/main/skills/design-handoff) | 上位モデルで設計して計画ファイルに書き、実装を、同梱の`implementer`エージェント（Sonnet）に渡す |
-| └ [bug-fix](https://github.com/knk1313/harness/tree/main/skills/bug-fix) | 再現してから原因を証拠で絞り、最小の修正をして、同じ手順で確かめる |
-| └ [unattended-run](https://github.com/knk1313/harness/tree/main/skills/unattended-run) | 終わりの条件を先に決めて、席を外している間に最後まで進め、判断の記録を残す |
-| └ [verify-app](https://github.com/knk1313/harness/tree/main/skills/verify-app) | アプリを実際に動かして、変更した機能を証拠つきで確かめる |
-| └ [diff-review](https://github.com/knk1313/harness/tree/main/skills/diff-review) | コードの差分を、決まった観点でレビューする |
-| └ [create-pr](https://github.com/knk1313/harness/tree/main/skills/create-pr) | リポジトリの手順とPRのテンプレートに沿って、PRを作る・更新する |
-| └ [session-retro](https://github.com/knk1313/harness/tree/main/skills/session-retro) | 終わった作業の記録から、つまずいた所と、仕組みの直し方を出す |
+| [harness](https://github.com/knk1313/harness) | Claude Codeで開発するためのコマンド、スキル、エージェントの集まり。次の10個のスキルがまとめて入る（本体は`skills/`） |
+| └ `idea-sparring` | 作る前の構想を壁打ちして、メモ1枚にまとめる |
+| └ `prototype` | 1つの疑問に答える、捨てる試作を作る |
+| └ `product-doc` | プロダクトの原則を`docs/PRODUCT.md`にまとめる |
+| └ `design-handoff` | 上位モデルで設計し、実装を同梱の`implementer`エージェント（Sonnet）に渡す |
+| └ `bug-fix` | 再現して原因を証拠で絞ってから、バグを直す |
+| └ `unattended-run` | 席を外している間に最後まで進め、判断を記録する |
+| └ `verify-app` | アプリを実際に動かして、証拠つきで確かめる |
+| └ `diff-review` | コードの差分を、決まった観点でレビューする |
+| └ `create-pr` | 手順とテンプレートに沿って、PRを作る・更新する |
+| └ `session-retro` | 作業の記録から、つまずきと仕組みの直し方を出す |
 | [create-skills](plugins/create-skills) | スキルを作る・直す・載せるときの入口として、置き場所、版の付け方、配布までを同じ形にそろえる |
 
 ## スキルを足すとき
@@ -128,4 +128,4 @@ Claudeアプリ（claude.ai、デスクトップ）では、プラグインの�
 - `sync-sources.yml`が1時間ごとに別のリポジトリの版を確かめ、上がっていれば、カタログの`source.sha`を書き換えるPRを作ります。CIが成功すると、自動でマージします。アプリの自動同期が、このリポジトリの変更をきっかけに動くためです。`sha`は手で書きません
 - `sync-sources.yml`には、シークレット`CATALOG_SYNC_TOKEN`が要ります。このリポジトリだけを対象にした、ContentsとPull requestsの読み書きができるfine-grained personal access tokenです。期限が切れると、次に版が上がったときに実行が失敗し、別のリポジトリのスキルの更新が止まります
 - このリポジトリのタグ（`vX.Y.Z`）は、カタログ全体の節目を残したいときだけ付けます。スキルを届けるのには要りません。Releaseを公開すると、`release-zip.yml`が`plugins/`のスキルのzipを添付します。`vX.Y.Z`の形でないタグでは止まります
-- `bundle.yml`が1時間ごとに各スキルの最新のReleaseを確かめ、版が変わっていればRelease「all-skills」のzipを入れ替えます。スキルのリポジトリはすべて公開なので、トークンは要りません。非公開のリポジトリを載せるときだけ、リポジトリのシークレット`SKILLS_READ_TOKEN`に読み取り用のトークンを入れます
+- `bundle.yml`が1時間ごとに各スキルの最新のReleaseを確かめ、版が変わっていればRelease「all-skills」のzipを入れ替えます。非公開のリポジトリを載せるときだけ、リポジトリのシークレット`SKILLS_READ_TOKEN`に読み取り用のトークンを入れます
