@@ -90,6 +90,43 @@ class SlotsTest(unittest.TestCase):
         text = self.save("t.txt", "1月7日（月）")
         self.assertEqual(self.run_script("check", "--base", "2029-12-25", text).returncode, 0)
 
+    def check(self, base, text):
+        done = self.run_script("check", "--base", base, self.save("t.txt", text))
+        return done.returncode, done.stdout
+
+    def test_うるう年の2月29日をない日付にしない(self):
+        self.assertEqual(self.check("2028-02-01", "2月29日（火）")[0], 0)
+        self.assertIn("2028年は（火）", self.check("2028-02-01", "2月29日（水）")[1])
+        self.assertIn("ない日付", self.check("2030-01-07", "2月29日（金）")[1])
+
+    def test_月を省いた日付の曜日も確かめる(self):
+        code, out = self.check("2030-01-07", "1月8日（火）10:00〜12:00、9日（木）13:00〜、1/10（木）・11（土）")
+        self.assertEqual(code, 1)
+        self.assertIn("NG 9日（木）：2030年1月は（水）", out)
+        self.assertIn("NG 11（土）：2030年1月は（金）", out)
+        self.assertIn("4件、NG 2件", out)
+
+    def test_月を省いて日が戻るときは同じ月と翌月のどちらでもよい(self):
+        self.assertEqual(self.check("2030-01-07", "1月30日（水）〜2日（土）")[0], 0)
+        self.assertEqual(self.check("2029-12-20", "12月30日（日）〜2日（水）")[0], 0)
+        self.assertEqual(self.check("2030-01-07", "1月10日（木）、9日（水）")[0], 0)
+        self.assertEqual(self.check("2030-01-07", "1月30日（水）〜2日（日）")[0], 1)
+
+    def test_日付ではない数を日付とみなさない(self):
+        self.assertIn("1件、NG 0件", self.check("2030-01-07", "1月8日（火）は会議室3（木）を使う")[1])
+
+    def test_何月か分からない日付は確かめていないと知らせる(self):
+        code, out = self.check("2030-01-07", "9日（木）はどうですか")
+        self.assertEqual(code, 0)
+        self.assertIn("確かめていない日付がある（9日（木））", out)
+
+    def test_予定なしにした予定では埋まっているとみなさない(self):
+        free = event("勤務場所", "2030-01-07T09:00:00+09:00", "2030-01-07T18:00:00+09:00", transparency="transparent")
+        self.assertIn("10:00〜18:00", self.free("--busy", self.save("a.json", {"events": [free]})))
+
+    def test_時刻は1桁でもよい(self):
+        self.assertIn("（月）9:00〜18:00", self.free("--hours", "9:00-18:00"))
+
 
 if __name__ == "__main__":
     unittest.main()

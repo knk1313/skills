@@ -27,7 +27,7 @@ def load_events(path, zone):
     timed, whole = [], []
     for event in data["events"] if isinstance(data, dict) else data:
         mine = [a for a in event.get("attendees", []) if owner and a.get("email") == owner]
-        if event.get("status") == "cancelled" or declined(event):
+        if event.get("status") == "cancelled" or event.get("transparency") == "transparent" or declined(event):
             continue
         if any(a.get("responseStatus") == "declined" for a in mine):
             continue
@@ -84,7 +84,7 @@ def label(start, end):
 def clock(text, day, zone):
     if text == "24:00":
         return datetime.combine(day + timedelta(days=1), time(), zone)
-    return datetime.combine(day, time.fromisoformat(text), zone)
+    return datetime.combine(day, time(*map(int, text.split(":"))), zone)
 
 
 def free(args):
@@ -130,35 +130,63 @@ def free(args):
 
 
 DATE = re.compile(
-    r"(?:(\d{4})[年/\-])?(?<!\d)(\d{1,2})[月/\-](\d{1,2})(?!\d)日?\s*[（(]\s*([月火水木金土日])(?:曜日?)?(?:・祝)?\s*[)）]"
+    r"(?:(?:(\d{4})[年/／\-])?(?<!\d)(\d{1,2})[月/／\-])?(?<!\d)(\d{1,2})(日?)\s*"
+    r"[（(]\s*([月火水木金土日])(?:曜日?)?(?:・祝)?\s*[)）]"
 )
+JOINT = re.compile(r"[\s、,，・〜～~\-]*")
+
+
+def day_of(year, month, day):
+    try:
+        return date(year, month, day)
+    except ValueError:
+        return None
+
+
+def candidates(last, day):
+    """月を省いた「9日（水）」が指しうる日を返す。直前の日付と同じ月か、日が戻っていれば翌月。"""
+    values = [day_of(last.year, last.month, day)]
+    if day < last.day:
+        values.append(day_of(last.year + last.month // 12, last.month % 12 + 1, day))
+    return values
 
 
 def check(args):
     base = date.fromisoformat(args.base)
     text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
-    wrong = count = 0
+    wrong = count = end = 0
+    last, unknown = None, []
     for found in DATE.finditer(text):
-        year, month, day, weekday = found.groups()
+        year, month, day, mark, weekday = found.groups()
+        if month:
+            years = [int(year)] if year else [base.year + n for n in (-1, 0, 1)]
+            near = [d for d in (day_of(y, int(month), int(day)) for y in years) if d]
+            values = [min(near, key=lambda d: abs((d - base).days))] if near else []
+        elif not mark and (last is None or not JOINT.fullmatch(text, end, found.start())):
+            continue  # 「会議室3（木）」のような、日付ではないもの
+        elif last is None:
+            unknown.append(found.group())
+            continue
+        else:
+            values = [d for d in candidates(last, int(day)) if d]
+        end = found.end()
         count += 1
-        try:
-            if year:
-                value = date(int(year), int(month), int(day))
-            else:
-                near = [date(base.year + n, int(month), int(day)) for n in (-1, 0, 1)]
-                value = min(near, key=lambda d: abs((d - base).days))
-        except ValueError:
+        if not values:
             wrong += 1
             print(f"NG {found.group()}：ない日付")
             continue
+        value = next((d for d in values if WEEK[d.weekday()] == weekday), values[0])
+        last = value
         right = WEEK[value.weekday()]
         past = "、過ぎた日付" if value < base else ""
         if right != weekday or past:
             wrong += 1
-            print(f"NG {found.group()}：{value.year}年は（{right}）{past}")
+            print(f"NG {found.group()}：{value.year}年{'' if month else f'{value.month}月'}は（{right}）{past}")
     print(f"曜日つきの日付 {count}件、NG {wrong}件")
-    if not count:
+    if not count and not unknown:
         print("注意：曜日つきの日付が見つからない")
+    if unknown:
+        print(f"注意：何月か分からず、確かめていない日付がある（{'、'.join(unknown)}）")
     return 1 if wrong else 0
 
 
