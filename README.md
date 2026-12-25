@@ -128,4 +128,4 @@ Claudeアプリ（claude.ai、デスクトップ）では、プラグインの�
 - `sync-sources.yml`が1時間ごとに別のリポジトリの版を確かめ、上がっていれば、カタログの`source.sha`を書き換えるPRを作ります。CIが成功すると、自動でマージします。アプリの自動同期が、このリポジトリの変更をきっかけに動くためです。`sha`は手で書きません
 - `sync-sources.yml`には、シークレット`CATALOG_SYNC_TOKEN`が要ります。このリポジトリだけを対象にした、ContentsとPull requestsの読み書きができるfine-grained personal access tokenです。期限が切れると、次に版が上がったときに実行が失敗し、別のリポジトリのスキルの更新が止まります
 - このリポジトリのタグ（`vX.Y.Z`）は、カタログ全体の節目を残したいときだけ付けます。スキルを届けるのには要りません。Releaseを公開すると、`release-zip.yml`が`plugins/`のスキルのzipを添付します。`vX.Y.Z`の形でないタグでは止まります
-- `bundle.yml`が1時間ごとに各スキルの最新のReleaseを確かめ、版が変わっていればRelease「all-skills」のzipを入れ替えます。非公開のリポジトリを載せるときだけ、リポジトリのシークレット`SKILLS_READ_TOKEN`に読み取り用のトークンを入れます
+- `bundle.yml`が1時間ごとに各スキルの最新のReleaseを確かめ、版か添付のzipが変わっていればRelease「all-skills」のzipを入れ替えます。非公開のリポジトリを載せるときだけ、リポジトリのシークレット`SKILLS_READ_TOKEN`に読み取り用のトークンを入れます

@@ -22,10 +22,12 @@ class FakeGitHub:
 
     def __init__(self):
         self.version = "v0.1.0"
+        self.zip_id = 1  # 別のリポジトリの Release に付いたzipのID。None ならまだ付いていない
         self.api_error = None  # 最新の Release を読むときの失敗
         self.fail = None  # 失敗させる release の操作
         self.body = None
         self.assets = set()
+        self.uploads = 0
 
     def __call__(self, *args, token=None, check=True):
         code, out, err = self.answer(args)
@@ -37,7 +39,7 @@ class FakeGitHub:
         if args[0] == "api":
             if self.api_error:
                 return 1, "", f"gh: {self.api_error}"
-            zips = [{"id": 1, "name": f"ext-{self.version}.zip"}]
+            zips = [{"id": self.zip_id, "name": f"ext-{self.version}.zip"}] if self.zip_id else []
             return 0, json.dumps({"tag_name": self.version, "html_url": "https://example.com", "assets": zips}), ""
         action = args[1]
         if action == self.fail:
@@ -52,6 +54,7 @@ class FakeGitHub:
             else:
                 self.body = args[args.index("--notes") + 1]
         elif action == "upload":
+            self.uploads += 1
             self.assets |= {Path(a).name for a in args[3 : args.index("--repo")]}
         elif action == "delete-asset":
             self.assets.remove(args[3])
@@ -90,7 +93,29 @@ class BundleTest(unittest.TestCase):
         self.fake.version = "v0.2.0"
         self.assertEqual(self.run_main(), 0)
         self.assertEqual(self.fake.assets, {"ext-v0.2.0.zip", "local-v1.0.0.zip"})
-        self.assertIn("ext@v0.2.0,local@v1.0.0", self.fake.body)
+        self.assertIn("ext@v0.2.0#1,local@v1.0.0 -->", self.fake.body)
+
+    def test_Releaseにzipが後から付いたら次の実行で集める(self):
+        self.run_main()
+        # Release を作ってからzipを添付するまでの間に、まとめの処理が動いた
+        self.fake.version, self.fake.zip_id = "v0.2.0", None
+        self.run_main()
+        self.fake.zip_id = 2
+        self.run_main()
+        self.assertEqual(self.fake.assets, {"ext-v0.2.0.zip", "local-v1.0.0.zip"})
+        self.assertIn("| ext-v0.2.0.zip |", self.fake.body)
+
+    def test_同じ版のzipを添付し直したら入れ替える(self):
+        self.run_main()
+        self.fake.uploads, self.fake.zip_id = 0, 2
+        self.run_main()
+        self.assertEqual(self.fake.uploads, 1)
+
+    def test_版もzipも前回と同じなら何もしない(self):
+        self.run_main()
+        self.fake.uploads = 0
+        self.run_main()
+        self.assertEqual(self.fake.uploads, 0)
 
     def test_途中で失敗しても次の実行でやり直す(self):
         for action in ("upload", "delete-asset", "edit"):

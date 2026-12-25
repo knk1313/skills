@@ -5,8 +5,9 @@
     - 別のリポジトリのスキル：そのリポジトリの最新の Release に添付されたzip
     - plugins/ のスキル：このリポジトリの main から作ったzip（release-zip.yml と同じ作り方）
 
-各スキルの版が前回と同じなら、何もしない（--force で作り直す）。前回の版は、Release の本文の末尾に書いた
-<!-- state: ... --> の行で覚える。
+各スキルの版と、別のリポジトリの Release に付いたzipが前回と同じなら、何もしない（--force で作り直す）。
+前回の版とzipのIDは、Release の本文の末尾に書いた <!-- state: ... --> の行で覚える。版だけを覚えると、
+Release ができてからzipが付くまでの間に動いたとき、zipのないまま「前回と同じ」とみなし続ける。
 
 使い方:
     python3 .github/scripts/build_bundle.py [--force] [--dry-run]
@@ -114,7 +115,12 @@ def collect(out: Path, read_token: str | None) -> tuple[list[dict], list[Path]]:
         target.mkdir()
         for asset_id, zip_name in zip(release["ids"], release["zips"]):
             download(repo, asset_id, target / zip_name, read_token)
-        rows.append({"name": name, "version": release["tag"], "where": repo, "zips": release["zips"], "url": release["url"]})
+        rows.append({
+            "name": name, "version": release["tag"], "where": repo,
+            "zips": release["zips"], "ids": release["ids"], "url": release["url"],
+        })
+        if not release["zips"]:
+            print(f"注意: {repo} の {release['tag']} にzipがない。添付されたら、次の実行で集める", file=sys.stderr)
         files.extend(sorted(target.glob("*.zip")))
     names = [f.name for f in files]
     duplicated = {n for n in names if names.count(n) > 1}
@@ -136,7 +142,7 @@ def notes(rows: list[dict]) -> str:
         version = row["version"] or "読めなかった"
         where = f"[{row['where']}]({row['url']})" if row.get("url") else row["where"]
         lines.append(f"| {row['name']} | {version} | {where} | {'、'.join(row['zips']) or 'なし'} |")
-    state = ",".join(f"{r['name']}@{r['version'] or '-'}" for r in rows)
+    state = ",".join("#".join([f"{r['name']}@{r['version'] or '-'}", *map(str, r.get("ids", []))]) for r in rows)
     lines += ["", f"{STATE_PREFIX}{state} -->"]
     return "\n".join(lines)
 
@@ -156,7 +162,7 @@ def main(argv: list[str]) -> int:
         state_line = body.splitlines()[-1]
         before = previous(repo)
         if before and state_line in before["body"] and not force:
-            print("どのスキルの版も前回と同じなので、作り直さない")
+            print("どのスキルの版もzipも前回と同じなので、作り直さない")
             return 0
         print(body)
         if dry_run:
