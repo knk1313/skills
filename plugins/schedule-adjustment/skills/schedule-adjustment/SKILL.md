@@ -33,7 +33,7 @@ Sort each event:
 | --- | --- | --- |
 | Fixed | meetings, classes, reservations, travel | busy |
 | Movable | tentative holds, blocks the user set aside for solo work | free only if needed |
-| Not a conflict | declined, cancelled, set to show as free (「予定なし」) | ignored by the script |
+| Not a conflict | declined, cancelled, timed events set to show as free (「予定なし」) | ignored by the script |
 
 If the kind is unclear, treat it as fixed. A tentative hold made for this same request is not a conflict.
 
@@ -51,7 +51,7 @@ python3 scripts/slots.py free --from 2030-01-07 --to 2030-01-11 --hours 10:00-18
 - `--weekend` includes Saturdays and Sundays
 - To match several people, or to test the other side's candidates, add one `--also name.json` per person or list: `[{"start": "2030-01-07T10:00", "end": "2030-01-07T12:00"}]`
 
-All-day events are printed as notes and do not block time. Decide from their meaning (a holiday or a trip usually rules the day out).
+All-day events are printed as notes, even when set to show as free, and do not block time. Decide from their meaning (a holiday or a trip usually rules the day out).
 
 If Python cannot run, calculate by hand and tell the user to check the weekdays.
 
