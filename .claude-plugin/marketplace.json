@@ -10,7 +10,7 @@
       "source": {
         "source": "github",
         "repo": "knk1313/paper-analysis",
-        "sha": "b66f582207f53d96753c698ebfa6bb83e86964cf"
+        "sha": "a68329fefc6c707850da83c0aebeeacf2bc79b4b"
       },
       "description": "論文1本を、本文に書かれた事実だけを根拠に深く読み解き、日本語のレポート（HTML）にまとめるスキル",
       "category": "research",
@@ -21,7 +21,7 @@
       "source": {
         "source": "github",
         "repo": "knk1313/quick-research",
-        "sha": "3b9ded33503ec063aa82594f69c970c2b713b35b"
+        "sha": "072e1def258b343db6c7379e4be36820eb1b23e7"
       },
       "description": "軽い知識の質問に、形と深さをそろえた答えを返し、数字・年・固有名詞を出典の本文と照合するスキル",
       "category": "research",
@@ -32,7 +32,7 @@
       "source": {
         "source": "github",
         "repo": "knk1313/research-report",
-        "sha": "8d69926e42e0bf77639285aef73fc5be00e5b7dd"
+        "sha": "7e306968898bc5217549d37021969ac1fb6bbe77"
       },
       "description": "テーマや問いについて調べ、出典つきの日本語のレポート（HTML）にまとめるスキル",
       "category": "research",
@@ -50,7 +50,7 @@
       "source": {
         "source": "github",
         "repo": "knk1313/docs-rules",
-        "sha": "09fe8081a591106f23565e0acf3ede58d1916682"
+        "sha": "53c9a55424855665c3bb9f004819703c41569634"
       },
       "description": "日本語の文書を、共通の表記・文体ルールと文書種別ごとの構成に沿って書くためのスキル",
       "category": "productivity",
