@@ -77,6 +77,17 @@ class SlotsTest(unittest.TestCase):
         data = {"events": [{"summary": "旅行", "start": {"date": "2030-01-07"}, "end": {"date": "2030-01-09"}}]}
         self.assertIn("1月7日（月）〜1月8日（火） 旅行", self.free("--busy", self.save("a.json", data)))
 
+    def test_予定なしの設定でも終日の予定は注記にする(self):
+        # カレンダーの画面で終日にすると、旅行でも「予定なし」になることがある。黙って飛ばさず、読んで決める
+        trip = {"summary": "旅行", "start": {"date": "2030-01-07"}, "end": {"date": "2030-01-09"}, "transparency": "transparent"}
+        out = self.free("--busy", self.save("a.json", {"events": [trip]}))
+        self.assertIn("10:00〜18:00", out)
+        self.assertIn("1月7日（月）〜1月8日（火） 旅行", out)
+
+    def test_取り消した終日の予定は注記にしない(self):
+        gone = {"summary": "旅行", "start": {"date": "2030-01-07"}, "end": {"date": "2030-01-09"}, "status": "cancelled"}
+        self.assertNotIn("旅行", self.free("--busy", self.save("a.json", {"events": [gone]})))
+
     def test_曜日の誤りと過ぎた日付を見つける(self):
         text = self.save("t.txt", "1月8日（月）、1/9(水)、1月3日（木）、2/30（土）")
         done = self.run_script("check", "--base", "2030-01-07", text)

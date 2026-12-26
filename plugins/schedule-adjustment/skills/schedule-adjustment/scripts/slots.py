@@ -27,7 +27,7 @@ def load_events(path, zone):
     timed, whole = [], []
     for event in data["events"] if isinstance(data, dict) else data:
         mine = [a for a in event.get("attendees", []) if owner and a.get("email") == owner]
-        if event.get("status") == "cancelled" or event.get("transparency") == "transparent" or declined(event):
+        if event.get("status") == "cancelled" or declined(event):
             continue
         if any(a.get("responseStatus") == "declined" for a in mine):
             continue
@@ -35,6 +35,9 @@ def load_events(path, zone):
         start, end = event["start"], event["end"]
         if isinstance(start, dict) and "dateTime" not in start:
             whole.append((date.fromisoformat(start["date"]), date.fromisoformat(end["date"]), title))
+            continue
+        # 終日の予定は、旅行でも「予定なし」になることがあるので、上で注記に回してから見る
+        if event.get("transparency") == "transparent":
             continue
         if isinstance(start, dict):
             start, end = start["dateTime"], end["dateTime"]
