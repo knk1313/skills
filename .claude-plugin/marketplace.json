@@ -135,7 +135,7 @@
       "source": {
         "source": "github",
         "repo": "knk1313/harness",
-        "sha": "1a6ff1cc8eb772230341d8e7686ea83317d77b56"
+        "sha": "d929e34c9882e58fe83d8f49a54e98bb90e03d57"
       },
       "description": "Claude Codeで開発するためのコマンドとスキル（design-handoff、create-pr、diff-review）の集まり",
       "category": "development",
