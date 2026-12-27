@@ -132,9 +132,10 @@ def free(args):
             print(day_label(start) + (f"〜{day_label(finish)}" if finish > start else "") + f" {title}")
 
 
+# 「1月8日（火）」「1月8日（火・祝日）」「1月8日（火祝）」と、括弧のない「1月8日火曜日」
 DATE = re.compile(
     r"(?:(?:(\d{4})[年/／\-])?(?<!\d)(\d{1,2})[月/／\-])?(?<!\d)(\d{1,2})(日?)\s*"
-    r"[（(]\s*([月火水木金土日])(?:曜日?)?(?:・祝)?\s*[)）]"
+    r"(?:[（(]\s*([月火水木金土日])(?:曜日?)?(?:[・･、,]?\s*祝日?)?\s*[)）]|([月火水木金土日])曜日?)"
 )
 JOINT = re.compile(r"[\s、,，・〜～~\-]*")
 
@@ -160,13 +161,14 @@ def check(args):
     wrong = count = end = 0
     last, unknown = None, []
     for found in DATE.finditer(text):
-        year, month, day, mark, weekday = found.groups()
+        year, month, day, mark, boxed, bare = found.groups()
+        weekday = boxed or bare
         if month:
             years = [int(year)] if year else [base.year + n for n in (-1, 0, 1)]
             near = [d for d in (day_of(y, int(month), int(day)) for y in years) if d]
             values = [min(near, key=lambda d: abs((d - base).days))] if near else []
-        elif not mark and (last is None or not JOINT.fullmatch(text, end, found.start())):
-            continue  # 「会議室3（木）」のような、日付ではないもの
+        elif (bare or not mark) and (last is None or not JOINT.fullmatch(text, end, found.start())):
+            continue  # 「会議室3（木）」「第3月曜」「残り2日 月曜から」のような、日付ではないもの
         elif last is None:
             unknown.append(found.group())
             continue
