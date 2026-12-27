@@ -126,6 +126,25 @@ class SlotsTest(unittest.TestCase):
     def test_日付ではない数を日付とみなさない(self):
         self.assertIn("1件、NG 0件", self.check("2030-01-07", "1月8日（火）は会議室3（木）を使う")[1])
 
+    def test_祝日つきと括弧のない曜日も確かめる(self):
+        for right, wrong in (
+            ("1月14日（月・祝）", "1月14日（火・祝）"),
+            ("1月14日（月・祝日）", "1月14日（火・祝日）"),
+            ("1月14日（月祝）", "1月14日（火祝）"),
+            ("1月14日月曜日", "1月14日火曜日"),
+            ("1月14日 月曜", "1月14日 火曜"),
+            ("1/14 月曜日", "1/14 火曜日"),
+        ):
+            with self.subTest(right):
+                self.assertIn("1件、NG 0件", self.check("2030-01-07", right)[1])
+                self.assertIn(f"NG {wrong}：2030年は（月）", self.check("2030-01-07", wrong)[1])
+        self.assertIn("2件、NG 1件", self.check("2030-01-07", "1月14日月曜日、15日水曜日")[1])
+
+    def test_括弧のない曜日の前の数を日付とみなさない(self):
+        for text in ("1月8日（火）のほか、第3月曜日も空いています", "1月8日（火）まで残り2日、月曜から始めます", "1月8日（火）です。準備は2日 月曜から"):
+            with self.subTest(text):
+                self.assertIn("1件、NG 0件", self.check("2030-01-07", text)[1])
+
     def test_何月か分からない日付は確かめていないと知らせる(self):
         code, out = self.check("2030-01-07", "9日（木）はどうですか")
         self.assertEqual(code, 0)
