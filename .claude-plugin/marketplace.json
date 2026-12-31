@@ -50,7 +50,7 @@
       "source": {
         "source": "github",
         "repo": "knk1313/docs-rules",
-        "sha": "3e41015a4c9a59b407f8c0fc4b308ed9cae58471"
+        "sha": "e9c5f72a662f1fb2b42364bfae7311b91019c061"
       },
       "description": "日本語の文書を、共通の表記・文体ルールと文書種別ごとの構成に沿って書くためのスキル",
       "category": "productivity",
