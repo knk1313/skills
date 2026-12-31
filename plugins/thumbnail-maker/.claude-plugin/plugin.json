@@ -1,0 +1,9 @@
+{
+  "name": "thumbnail-maker",
+  "description": "記事や動画のサムネイルを、暗くした写真と細長い白い文字の決まった見た目で作るスキル",
+  "author": {
+    "name": "knk1313"
+  },
+  "repository": "https://github.com/knk1313/skills",
+  "version": "0.1.0"
+}

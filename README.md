@@ -36,6 +36,7 @@
 /plugin install harness@knk1313-skills
 /plugin install create-skills@knk1313-skills
 /plugin install schedule-adjustment@knk1313-skills
+/plugin install thumbnail-maker@knk1313-skills
 ```
 
 更新を取り込むときは、次を実行します。
@@ -79,6 +80,7 @@ Claudeアプリ（claude.ai、デスクトップ）では、プラグインの�
 | [slack-message-writing](plugins/slack-message-writing) | 仕事のSlackで送るメッセージの下書きを、本人の書き方で作る。PRの確認依頼、日程調整、案内、進捗の確認などの型を使う |
 | [plain-ui-dataviz](plugins/plain-ui-dataviz) | [plain-ui](https://github.com/knk1313/plain-ui)のチャート部品を使って、グラフやダッシュボードのHTMLを作る。Node.jsが要る。plain-uiにない図は、Claude Codeに同梱の`dataviz`スキルの手順で作る |
 | [schedule-adjustment](plugins/schedule-adjustment) | 日程調整で、カレンダーの空きから候補日時を出し、日付と曜日を機械で確かめて、返信の下書きまで作る |
+| [thumbnail-maker](plugins/thumbnail-maker) | 記事や動画のサムネイルを、暗くした写真と細長い白い文字の決まった見た目で作る。Pythonの画像ライブラリPillowが要る |
 
 ### 開発系
 
