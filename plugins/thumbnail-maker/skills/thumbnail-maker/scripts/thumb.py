@@ -2,7 +2,7 @@
 """写真（または無地の背景）の上に、細長いかな・広い字間の白い文字を載せて、サムネイルを1枚作る。
 
 使い方:
-    python3 thumb.py 出力.png --photo 写真.jpg --subject-top 0.45 --level 0.2,0.46,0.8,0.44 --title 'メインコピー' --sub 'サブコピー'
+    python3 thumb.py 出力.png --photo 写真.jpg --subject-top 0.45 --upright 0.1,0,0.11,0.9 --title 'メインコピー' --sub 'サブコピー'
 
 Pillowが要る。フォントは、同梱のM PLUS 1p（SIL Open Font License、assets/OFL.txt）を使う。
 """
@@ -58,40 +58,76 @@ def fit(text, font_path, width, largest, smallest, space):
     sys.exit(f"読める大きさでは入らないので、短くする: {text}")
 
 
-def tilt(im, points):
-    """2点を通る線を、水平（垂直に近い線なら垂直）にするための、時計回りの角度を返す。"""
+def upright_line(text, width, height):
+    """実物では垂直な線の2点を、中心を原点とする画素の位置に直し、(中心の高さでの横位置, 傾き)を返す。"""
     try:
-        x1, y1, x2, y2 = (float(v) for v in points.split(","))
+        x1, y1, x2, y2 = (float(v) for v in text.split(","))
     except ValueError:
-        sys.exit("--levelは、x1,y1,x2,y2の4つの数で渡す")
-    if not all(0 <= v <= 1 for v in (x1, y1, x2, y2)) or (x1, y1) == (x2, y2):
-        sys.exit("--levelは、離れた2点の位置を、写真の幅と高さに対する0〜1の割合で渡す")
-    degrees = -math.degrees(math.atan2((y2 - y1) * im.height, (x2 - x1) * im.width))
-    degrees = (degrees + 45) % 90 - 45
-    if abs(degrees) > 10:
-        sys.exit(f"線が{abs(degrees):.1f}度も傾いているので、2点の位置を確かめる")
-    return degrees
+        sys.exit("--uprightは、x1,y1,x2,y2の4つの数で渡す")
+    if not all(0 <= v <= 1 for v in (x1, y1, x2, y2)):
+        sys.exit("--uprightは、写真の幅と高さに対する0〜1の割合で渡す")
+    x1, x2 = (x1 - 0.5) * width, (x2 - 0.5) * width
+    y1, y2 = (y1 - 0.5) * height, (y2 - 0.5) * height
+    if y1 == y2 or abs((x2 - x1) / (y2 - y1)) > math.tan(math.radians(10)):
+        sys.exit(f"{text} は10度を超えて傾いている。実物で垂直な線を選び直す")
+    lean = (x2 - x1) / (y2 - y1)
+    return x1 - lean * y1, lean
 
 
-def turn(im, degrees):
-    """時計回りに回し、空いた角が入らない、元と同じ縦横比の最大の範囲で切り抜く。残った割合も返す。"""
-    if not degrees:
-        return im, 1.0
-    (w, h), r = im.size, math.radians(abs(degrees))
-    keep = min(w / (w * math.cos(r) + h * math.sin(r)), h / (h * math.cos(r) + w * math.sin(r)))
-    x, y = w * (1 - keep) / 2, h * (1 - keep) / 2
-    im = im.rotate(-degrees, Image.BICUBIC)
-    return im.crop((math.ceil(x) + 1, math.ceil(y) + 1, int(w - x) - 1, int(h - y) - 1)), keep
+def straighten(im, lines):
+    """実物で垂直な線が垂直になるように写真を直し、空いた角が入らない範囲で切り抜く。
+
+    カメラが横に傾くと、どの線も同じだけ傾く。上下を向くと、左右の端の線ほど大きく傾く。
+    そこで、傾きを横位置の一次式とみて、切片を回転（t）、係数を上下のすぼまり（b）として両方を直す。
+    直した画像と、元の写真での縦の割合を直した後の割合に変える関数を返す。
+    """
+    w, h = im.size
+    points = [upright_line(text, w, h) for text in lines]
+    mx = sum(c for c, _ in points) / len(points)
+    my = sum(m for _, m in points) / len(points)
+    # 1本だけ、または線どうしが近いときは、すぼまりがわからないので回転だけにする
+    wide = max(c for c, _ in points) - min(c for c, _ in points) > w * 0.25
+    b = sum((c - mx) * (m - my) for c, m in points) / sum((c - mx) ** 2 for c, _ in points) if wide else 0.0
+    t = my - b * mx
+    s = math.hypot(t, 1)
+    b /= s
+
+    def back(x, y):
+        q = 1 - b * y
+        return (x + t * y) / (s * q), (y - t * x) / (s * q)
+
+    def forward(x, y):
+        x, y = (x - t * y) / s, (t * x + y) / s
+        return x / (1 + b * y), y / (1 + b * y)
+
+    def inside(k):
+        corners = [back(x * k * w / 2, y * k * h / 2) for x in (-1, 1) for y in (-1, 1)]
+        return all(abs(x) <= w / 2 - 1 and abs(y) <= h / 2 - 1 for x, y in corners)
+
+    low, high = 0.5, 1.2
+    if not inside(low):
+        sys.exit("直すと写真の半分以上が切れるので、線を選び直すか、別の写真を使う")
+    for _ in range(30):
+        mid = (low + high) / 2
+        low, high = (mid, high) if inside(mid) else (low, mid)
+    w2, h2 = int(w * low), int(h * low)
+    # 直した後の画素から元の画素を求める式を、Pillowに渡す8つの係数にする
+    n = 1 + b * h2 / 2
+    x0, y0, e = -w2 / 2, -h2 / 2, -b / n
+    data = (1 / s / n, t / s / n + e * w / 2, (x0 + t * y0) / s / n + w / 2,
+            -t / s / n, 1 / s / n + e * h / 2, (y0 - t * x0) / s / n + h / 2, 0.0, e)
+    print(f"傾きの補正: 時計回りに{math.degrees(math.atan(t)):+.2f}度、"
+          f"上下のすぼまりは{'直した' if wide else '直していない'}、元の{low:.0%}を残した")
+    im = im.transform((w2, h2), Image.PERSPECTIVE, data, Image.BICUBIC)
+    return im, lambda y: forward(0, (y - 0.5) * h)[1] / h2 + 0.5
 
 
-def place_photo(path, width, height, subject_top, level, ratio, dark):
+def place_photo(path, width, height, subject_top, upright, ratio, dark):
     """傾きを直し、主役の上端が上からratioの高さに来るように切り抜いて、暗くする。"""
     src = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-    if level:
-        degrees = tilt(src, level)
-        src, keep = turn(src, degrees)
-        subject_top = (subject_top - (1 - keep) / 2) / keep
-        print(f"傾きの補正: 時計回りに{degrees:+.2f}度")
+    if upright:
+        src, moved = straighten(src, upright)
+        subject_top = moved(subject_top)
     scale = max(width / src.width, height / src.height)
     src = src.resize((max(width, round(src.width * scale)), max(height, round(src.height * scale))), Image.LANCZOS)
     want = round(subject_top * src.height - height * ratio)
@@ -113,7 +149,8 @@ def main():
     p.add_argument("--latin", default="", help="メインコピーの下の小さい英字の行")
     p.add_argument("--photo", help="写真。なければ無地の背景にする")
     p.add_argument("--subject-top", type=float, default=0.4, help="写真の中の主役の上端。上から0〜1")
-    p.add_argument("--level", help="x1,y1,x2,y2。水平か垂直になるはずの線の上の2点。左上から0〜1")
+    p.add_argument("--upright", action="append", metavar="X1,Y1,X2,Y2",
+                   help="実物で垂直な線の上の2点。左上から0〜1。線の数だけ繰り返す")
     p.add_argument("--ratio", type=float, help="文字に使う高さの割合。既定は、写真があれば0.4、なければ0.6")
     p.add_argument("--size", default="1280x670", help="幅x高さ")
     p.add_argument("--dark", type=float, default=0.42, help="写真を暗くする度合い。0〜1")
@@ -131,7 +168,7 @@ def main():
     band = int(height * ratio)
 
     if a.photo:
-        im = place_photo(a.photo, width, height, a.subject_top, a.level, ratio, a.dark)
+        im = place_photo(a.photo, width, height, a.subject_top, a.upright, ratio, a.dark)
     else:
         im = Image.new("RGB", (width, height), a.background)
 

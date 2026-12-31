@@ -93,36 +93,61 @@ class ImageTest(ThumbCase):
                 self.assertIn(message, done.stderr)
                 self.assertFalse(self.out.exists())
 
-    def test_傾いた写真をまっすぐにして空いた角を入れない(self):
+    def leaning_photo(self, turn, squeeze):
+        """実物で垂直な3本の黒い線が、カメラの傾き（turn）と上下の向き（squeeze）で傾いて写った写真を作る。"""
         from PIL import Image, ImageDraw
 
-        for left, right in ((840, 760), (760, 840)):
-            with self.subTest(left=left, right=right):
-                im = Image.new("RGB", (1200, 1600), "#808080")
-                ImageDraw.Draw(im).polygon([(0, left), (1200, right), (1200, 1600), (0, 1600)], fill="#ff0000")
-                path = self.box / "tilted.png"
-                im.save(path)
-                done = self.run_script("--title", "題名", "--photo", path, "--subject-top", 0.5, "--dark", 0,
-                                       "--level", f"0,{left / 1600},1,{right / 1600}")
+        width, height = 1600, 838
+        im = Image.new("RGB", (width, height), "white")
+        lines = []
+        for center in (-500, 100, 500):
+            lean = turn + squeeze * center / width
+            top, bottom = (width / 2 + center + lean * y for y in (-height / 2, height / 2))
+            ImageDraw.Draw(im).line([(top, 0), (bottom, height)], fill="black", width=8)
+            lines.append(f"{top / width},0,{bottom / width},1")
+        path = self.box / "leaning.png"
+        im.save(path)
+        return path, lines
+
+    def line_shifts(self):
+        """できた画像の上の端と下の端で、黒い線の横位置が何pxずれたかを返す。"""
+        im = self.opened().convert("L")
+        found = []
+        for y in (2, 667):
+            dark = [x for x in range(1280) if im.getpixel((x, y)) < 128]
+            groups = [[dark[0]]]
+            for x in dark[1:]:
+                if x - groups[-1][-1] > 1:
+                    groups.append([])
+                groups[-1].append(x)
+            found.append([sum(g) / len(g) for g in groups])
+        self.assertEqual([len(f) for f in found], [3, 3])
+        return [abs(a - b) for a, b in zip(*found)]
+
+    def test_カメラの傾きと上下の向きの両方を直す(self):
+        for turn, squeeze in ((0.05, 0), (-0.05, 0), (0, 0.12), (0.03, -0.12)):
+            with self.subTest(turn=turn, squeeze=squeeze):
+                path, lines = self.leaning_photo(turn, squeeze)
+                uprights = [v for line in lines for v in ("--upright", line)]
+                done = self.run_script("--title", "題名", "--photo", path, "--dark", 0, *uprights)
                 self.assertEqual(done.returncode, 0, done.stderr)
-                made = self.opened()
-                edges = [next(y for y in range(670) if made.getpixel((x, y))[1] < 60) for x in (3, 1276)]
-                self.assertLessEqual(abs(edges[0] - edges[1]), 2)
-                self.assertAlmostEqual(edges[0] / 670, 0.4, delta=0.01)
-                for x, y in ((0, 0), (1279, 0), (0, 669), (1279, 669)):
-                    self.assertGreater(made.getpixel((x, y))[0], 120)
+                self.assertIn("すぼまりは直した", done.stdout)
+                # 空いた角が入ると黒い画素が増え、線の数が合わなくなる
+                self.assertLess(max(self.line_shifts()), 1.5)
 
-    def test_垂直の線でも傾きを直せる(self):
-        done = self.run_script("--title", "題名", "--photo", self.photo(1000, 1000, 0.5), "--level", "0.5,0,0.45,1")
+    def test_線が1本なら回転だけを直す(self):
+        path, lines = self.leaning_photo(0.05, 0)
+        done = self.run_script("--title", "題名", "--photo", path, "--dark", 0, "--upright", lines[1])
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertIn("-2.86度", done.stdout)
+        self.assertIn("すぼまりは直していない", done.stdout)
+        self.assertLess(max(self.line_shifts()), 1.5)
 
-    def test_傾きの指定がおかしければ止まる(self):
+    def test_垂直ではない線や読めない値では止まる(self):
         photo = self.photo(1000, 1000, 0.5)
-        for level, message in (("0,0,1,0.5", "2点の位置を確かめる"), ("0,0,1", "4つの数"), ("10,20,900,20", "割合"),
-                               ("0.5,0.5,0.5,0.5", "離れた2点")):
-            with self.subTest(level=level):
-                done = self.run_script("--title", "題名", "--photo", photo, "--level", level)
+        for line, message in (("0,0.5,1,0.5", "選び直す"), ("0.2,0,0.5,1", "選び直す"), ("0,0,1", "4つの数"),
+                              ("10,20,10,900", "割合")):
+            with self.subTest(line=line):
+                done = self.run_script("--title", "題名", "--photo", photo, "--upright", line)
                 self.assertEqual(done.returncode, 1)
                 self.assertIn(message, done.stderr)
 
