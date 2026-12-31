@@ -1,11 +1,11 @@
 ---
-name: "thumbnail-maker"
-description: "記事・動画・投稿のサムネイル、見出し画像、アイキャッチ、OGP画像を作る・直すときに使う。「サムネ作って」「見出し画像を作って」「この写真でアイキャッチ作って」「サムネの文字を直して」「YouTubeのサムネほしい」と頼まれたときや、サムネに載せるコピーを考えてほしいときに使う。手持ちの写真の傾きを直して暗くし、細長いかなと広い字間の白い文字を載せる、決まった見た目で作る。画像生成は使わない。仕組みや流れを説明する図はsvg-figure-rules、データのグラフはdatavizに任せる。"
+name: "note-thumbnail-maker"
+description: "note記事のサムネイル（見出し画像、アイキャッチ）を作る・直すときに使う。「noteのサムネ作って」「見出し画像を作って」「この写真でアイキャッチ作って」「サムネの文字を直して」と頼まれたときや、サムネに載せるコピーを考えてほしいときに使う。手持ちの写真の傾きを直して切り抜き、細長いかなと広い字間の白い文字を載せる、決まった見た目で作る。写真の明るさは変えず、画像生成も使わない。仕組みや流れを説明する図はsvg-figure-rules、データのグラフはdatavizに任せる。"
 ---
 
-# thumbnail-maker
+# note-thumbnail-maker
 
-Make a thumbnail in a fixed style: white, narrow Japanese lettering with wide spacing over a darkened photo. The text takes the top 40% of the height and the subject the lower 60%, so that both survive when the image is shown small.
+Make the thumbnail of a note article in a fixed style: white, narrow Japanese lettering with wide spacing over a photo. The text takes the top 40% of the height and the subject the lower 60%, so that both survive when the image is shown small.
 
 Reply in the user's language. `<skill-dir>` is the absolute path of the directory containing this SKILL.md.
 
@@ -24,7 +24,7 @@ Only the main copy is readable when the image is small, so it has to work alone.
 - Use a photo that the user gave or took. Don't take pictures from the web, because the right to use them is unclear
 - Check that the photo and the copy tell the same story
 - If a face, an address, a screen with personal information, or someone else's property is visible, tell the user before using it
-- Only straighten, crop, darken, and put text on it. Don't use image generation in any form: no generated picture, no filled-in margin, no object added or removed. If the photo lacks space, ask for another photo
+- Only straighten it, crop it, and put text on it. Keep its brightness and colors as they are. Don't use image generation in any form: no generated picture, no filled-in margin, no object added or removed. If the photo lacks space, ask for another photo
 - With no photo, leave out `--photo`. Larger text then sits in the middle of a plain background (`--background`, dark gray by default)
 
 ### Measure the photo
@@ -52,8 +52,8 @@ python3 <skill-dir>/scripts/thumb.py out.png --photo photo.jpg --subject-top 0.4
 
 It needs Pillow. If Pillow is missing, ask the user before installing it, and install it into a virtual environment. The font (M PLUS 1p) is bundled.
 
-- `--size`: the default 1280x670 fits note. Use 1280x720 for YouTube and 1200x630 for link previews. For any other place, look up its current size. When one image has to serve two places, ask which matters more or make both
-- `--dark`: raise it from 0.42, up to about 0.6, when the text is hard to read on a bright photo
+- `--size`: the default 1280x670 fits note. Change it only when the user wants the image for another place too, after looking up that place's current size
+- The script puts a soft shadow around the letters only. If they are still hard to read on a bright photo, don't darken the photo: change the crop with `--subject-top` so that a darker area lies behind the text, or ask for another photo
 - `--ratio`: the share of the height for the text. Change it only when the user asks for another balance
 - When it prints 「注意」, the photo has too little free space. Use another photo if the user gave several. Otherwise deliver the best version, say in plain words what overlaps, and ask for a photo with more space above the subject
 - When it stops because an edge leans more than 10 degrees, that edge isn't vertical in reality or was measured wrong. Choose again

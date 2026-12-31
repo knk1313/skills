@@ -50,7 +50,7 @@ jobs:
             if [ "$before" = "$after" ]; then echo "$dir のスキルを変えたのに version が $after のまま"; failed=1; fi
           done
           exit "$failed"
-      # thumbnail-maker の画像のテストに使う。なければテストが飛ばされる
+      # note-thumbnail-maker の画像のテストに使う。なければテストが飛ばされる
       - run: sudo apt-get update -q && sudo apt-get install -yq python3-pil
       # plugins/ のスキルにテストがあれば実行する
       - run: |

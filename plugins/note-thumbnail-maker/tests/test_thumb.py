@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parents[1] / "skills/thumbnail-maker"
+SKILL = Path(__file__).resolve().parents[1] / "skills/note-thumbnail-maker"
 SCRIPT = SKILL / "scripts/thumb.py"
 HAS_PILLOW = importlib.util.find_spec("PIL") is not None
 
@@ -71,6 +71,17 @@ class ImageTest(ThumbCase):
         self.assertTrue(white)
         self.assertLess(max(white), first_red)
 
+    def test_文字から離れた所の色を変えない(self):
+        from PIL import Image
+
+        path = self.box / "color.png"
+        Image.new("RGB", (1280, 670), (200, 180, 90)).save(path)
+        done = self.run_script("--title", "題名", "--photo", path)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        im = self.opened()
+        for x, y in ((0, 0), (1279, 0), (640, 400), (0, 669), (1279, 669)):
+            self.assertEqual(im.getpixel((x, y)), (200, 180, 90))
+
     def test_写真の撮影情報を持ち込まない(self):
         self.run_script("--title", "題名", "--photo", self.photo(1200, 1600, 0.5), "--subject-top", 0.5)
         self.assertFalse(self.opened().getexif())
@@ -129,7 +140,7 @@ class ImageTest(ThumbCase):
             with self.subTest(turn=turn, squeeze=squeeze):
                 path, lines = self.leaning_photo(turn, squeeze)
                 uprights = [v for line in lines for v in ("--upright", line)]
-                done = self.run_script("--title", "題名", "--photo", path, "--dark", 0, *uprights)
+                done = self.run_script("--title", "題名", "--photo", path, *uprights)
                 self.assertEqual(done.returncode, 0, done.stderr)
                 self.assertIn("すぼまりは直した", done.stdout)
                 # 空いた角が入ると黒い画素が増え、線の数が合わなくなる
@@ -137,7 +148,7 @@ class ImageTest(ThumbCase):
 
     def test_線が1本なら回転だけを直す(self):
         path, lines = self.leaning_photo(0.05, 0)
-        done = self.run_script("--title", "題名", "--photo", path, "--dark", 0, "--upright", lines[1])
+        done = self.run_script("--title", "題名", "--photo", path, "--upright", lines[1])
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("すぼまりは直していない", done.stdout)
         self.assertLess(max(self.line_shifts()), 1.5)

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageDraw, ImageFont, ImageOps
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 except ImportError:
     sys.exit("Pillowがない。使う人に確かめてから、仮想環境に pip install pillow で入れる")
 
@@ -122,8 +122,8 @@ def straighten(im, lines):
     return im, lambda y: forward(0, (y - 0.5) * h)[1] / h2 + 0.5
 
 
-def place_photo(path, width, height, subject_top, upright, ratio, dark):
-    """傾きを直し、主役の上端が上からratioの高さに来るように切り抜いて、暗くする。"""
+def place_photo(path, width, height, subject_top, upright, ratio):
+    """傾きを直し、主役の上端が上からratioの高さに来るように切り抜く。明るさや色は変えない。"""
     src = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     if upright:
         src, moved = straighten(src, upright)
@@ -137,8 +137,7 @@ def place_photo(path, width, height, subject_top, upright, ratio, dark):
         result = "主役に文字が重なる" if actual < ratio else "文字と主役の間が空く"
         print(f"注意: 主役の上端が、上から{ratio:.0%}ではなく{actual:.0%}になり、{result}。写真の余白が足りない")
     left = (src.width - width) // 2
-    crop = src.crop((left, top, left + width, top + height))
-    return Image.blend(crop, Image.new("RGB", (width, height), "#101418"), dark)
+    return src.crop((left, top, left + width, top + height))
 
 
 def main():
@@ -153,7 +152,6 @@ def main():
                    help="実物で垂直な線の上の2点。左上から0〜1。線の数だけ繰り返す")
     p.add_argument("--ratio", type=float, help="文字に使う高さの割合。既定は、写真があれば0.4、なければ0.6")
     p.add_argument("--size", default="1280x670", help="幅x高さ")
-    p.add_argument("--dark", type=float, default=0.42, help="写真を暗くする度合い。0〜1")
     p.add_argument("--background", default="#20262B", help="写真がないときの背景の色")
     p.add_argument("--font", default=str(FONT), help="ほかのフォントを使うときのファイル")
     a = p.parse_args()
@@ -168,7 +166,7 @@ def main():
     band = int(height * ratio)
 
     if a.photo:
-        im = place_photo(a.photo, width, height, a.subject_top, a.upright, ratio, a.dark)
+        im = place_photo(a.photo, width, height, a.subject_top, a.upright, ratio)
     else:
         im = Image.new("RGB", (width, height), a.background)
 
@@ -184,9 +182,16 @@ def main():
     y = ((band if a.photo else height) - total) // 2
     if y < height * 0.03:
         sys.exit("文字が高さに入らないので、小さい行を1つ減らす")
+    text = Image.new("L", (width, height))
     for mask, _ in rows:
-        im.paste("white", ((width - mask.width) // 2, y), mask)
+        text.paste(mask, ((width - mask.width) // 2, y))
         y += mask.height + gap
+    if a.photo:
+        # 写真の明るさは変えないので、文字のまわりにだけ薄い影をつけて読めるようにする
+        for radius, strength in ((height * 0.018, 1.1), (height * 0.004, 0.6)):
+            shadow = text.filter(ImageFilter.GaussianBlur(radius)).point(lambda v: min(255, int(v * strength)))
+            im.paste("black", (0, 0), shadow)
+    im.paste("white", (0, 0), text)
     # 新しい画像に写して、撮影場所などの写真の情報を持ち込まない
     out = Image.new("RGB", (width, height))
     out.paste(im)
