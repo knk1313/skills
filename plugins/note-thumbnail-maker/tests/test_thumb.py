@@ -38,12 +38,12 @@ class WithoutPillowTest(ThumbCase):
 
 @unittest.skipUnless(HAS_PILLOW, "Pillowがない")
 class ImageTest(ThumbCase):
-    def photo(self, width, height, subject_top):
-        """上が灰色で、subject_topから下が赤い写真を、撮影情報つきで作る。"""
+    def photo(self, width, height, top, bottom=1):
+        """灰色の地の、topからbottomまでが赤い写真を、撮影情報つきで作る。"""
         from PIL import Image
 
         im = Image.new("RGB", (width, height), "#808080")
-        im.paste("#ff0000", (0, round(height * subject_top), width, height))
+        im.paste("#ff0000", (0, round(height * top), width, round(height * bottom)))
         exif = Image.Exif()
         exif[0x010E] = "secret"
         path = self.box / "photo.jpg"
@@ -58,8 +58,8 @@ class ImageTest(ThumbCase):
             return im
 
     def test_主役が上から4割の高さに来て文字は重ならない(self):
-        done = self.run_script("--title", "朝の10分で片づく", "--sub", "道具は3つだけ", "--latin", "MORNING",
-                               "--photo", self.photo(1200, 1600, 0.5), "--subject-top", 0.5)
+        done = self.run_script("--title", "記事の題を1行で書く", "--sub", "題を補う一言", "--latin", "CATEGORY",
+                               "--photo", self.photo(1200, 1600, 0.5), "--subject-edge", 0.5)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertNotIn("注意", done.stdout)
         im = self.opened()
@@ -70,6 +70,17 @@ class ImageTest(ThumbCase):
         white = [y for y in range(670) for x in range(0, 1280, 4) if min(im.getpixel((x, y))) > 240]
         self.assertTrue(white)
         self.assertLess(max(white), first_red)
+
+    def test_文字が下なら主役の下端が上から6割の高さに来る(self):
+        done = self.run_script("--title", "記事の題を1行で書く", "--sub", "題を補う一言", "--text-at", "bottom",
+                               "--photo", self.photo(1200, 1600, 0, 0.5), "--subject-edge", 0.5)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertNotIn("注意", done.stdout)
+        im = self.opened()
+        last_red = max(y for y in range(670) if im.getpixel((5, y))[0] - im.getpixel((5, y))[1] > 60)
+        self.assertAlmostEqual(last_red / 670, 0.6, delta=0.01)
+        white = [y for y in range(670) for x in range(0, 1280, 4) if min(im.getpixel((x, y))) > 240]
+        self.assertGreater(min(white), last_red)
 
     def test_文字から離れた所の色を変えない(self):
         from PIL import Image
@@ -83,13 +94,16 @@ class ImageTest(ThumbCase):
             self.assertEqual(im.getpixel((x, y)), (200, 180, 90))
 
     def test_写真の撮影情報を持ち込まない(self):
-        self.run_script("--title", "題名", "--photo", self.photo(1200, 1600, 0.5), "--subject-top", 0.5)
+        self.run_script("--title", "題名", "--photo", self.photo(1200, 1600, 0.5), "--subject-edge", 0.5)
         self.assertFalse(self.opened().getexif())
 
     def test_余白が足りない写真では注意を出す(self):
-        done = self.run_script("--title", "題名", "--photo", self.photo(1280, 670, 0.1), "--subject-top", 0.1)
+        done = self.run_script("--title", "題名", "--photo", self.photo(1280, 670, 0.1), "--subject-edge", 0.1)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("40%ではなく10%になり、主役に文字が重なる", done.stdout)
+        done = self.run_script("--title", "題名", "--photo", self.photo(1280, 670, 0, 0.9), "--subject-edge", 0.9,
+                               "--text-at", "bottom")
+        self.assertIn("60%ではなく90%になり、主役に文字が重なる", done.stdout)
 
     def test_写真がなくても大きさを変えて作れる(self):
         done = self.run_script("--title", "題名", "--size", "1200x630")
@@ -97,7 +111,7 @@ class ImageTest(ThumbCase):
         self.assertEqual(self.opened().size, (1200, 630))
 
     def test_長すぎる題名とフォントにない文字では画像を作らない(self):
-        for title, message in (("あ" * 40, "短くする"), ("朝の🍳", "フォントにない文字"), (" ", "空")):
+        for title, message in (("あ" * 40, "短くする"), ("題の🍳", "フォントにない文字"), (" ", "空")):
             with self.subTest(title=title):
                 done = self.run_script("--title", title)
                 self.assertEqual(done.returncode, 1)
@@ -125,9 +139,9 @@ class ImageTest(ThumbCase):
         im = self.opened().convert("L")
         found = []
         for y in (2, 667):
-            dark = [x for x in range(1280) if im.getpixel((x, y)) < 128]
-            groups = [[dark[0]]]
-            for x in dark[1:]:
+            black = [x for x in range(1280) if im.getpixel((x, y)) < 128]
+            groups = [[black[0]]]
+            for x in black[1:]:
                 if x - groups[-1][-1] > 1:
                     groups.append([])
                 groups[-1].append(x)

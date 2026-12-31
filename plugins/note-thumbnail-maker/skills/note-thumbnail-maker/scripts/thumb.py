@@ -2,7 +2,7 @@
 """写真（または無地の背景）の上に、細長いかな・広い字間の白い文字を載せて、サムネイルを1枚作る。
 
 使い方:
-    python3 thumb.py 出力.png --photo 写真.jpg --subject-top 0.45 --upright 0.1,0,0.11,0.9 --title 'メインコピー' --sub 'サブコピー'
+    python3 thumb.py 出力.png --photo 写真.jpg --text-at top --subject-edge 0.45 --upright 0.1,0,0.11,0.9 --title '記事の題' --sub '題を補う一言'
 
 Pillowが要る。フォントは、同梱のM PLUS 1p（SIL Open Font License、assets/OFL.txt）を使う。
 """
@@ -122,20 +122,22 @@ def straighten(im, lines):
     return im, lambda y: forward(0, (y - 0.5) * h)[1] / h2 + 0.5
 
 
-def place_photo(path, width, height, subject_top, upright, ratio):
-    """傾きを直し、主役の上端が上からratioの高さに来るように切り抜く。明るさや色は変えない。"""
+def place_photo(path, width, height, edge, text_at, upright, ratio):
+    """傾きを直し、主役の端（文字の側）が、文字との境目に来るように切り抜く。ほかの加工はしない。"""
+    border = ratio if text_at == "top" else 1 - ratio
+    edge = border if edge is None else edge
     src = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     if upright:
         src, moved = straighten(src, upright)
-        subject_top = moved(subject_top)
+        edge = moved(edge)
     scale = max(width / src.width, height / src.height)
     src = src.resize((max(width, round(src.width * scale)), max(height, round(src.height * scale))), Image.LANCZOS)
-    want = round(subject_top * src.height - height * ratio)
+    want = round(edge * src.height - height * border)
     top = min(max(want, 0), src.height - height)
     if abs(top - want) > height * 0.03:
-        actual = (subject_top * src.height - top) / height
-        result = "主役に文字が重なる" if actual < ratio else "文字と主役の間が空く"
-        print(f"注意: 主役の上端が、上から{ratio:.0%}ではなく{actual:.0%}になり、{result}。写真の余白が足りない")
+        actual = (edge * src.height - top) / height
+        result = "主役に文字が重なる" if (actual < border) == (text_at == "top") else "文字と主役の間が空く"
+        print(f"注意: 主役の端が、上から{border:.0%}ではなく{actual:.0%}になり、{result}。写真の余白が足りない")
     left = (src.width - width) // 2
     return src.crop((left, top, left + width, top + height))
 
@@ -147,7 +149,9 @@ def main():
     p.add_argument("--sub", default="", help="メインコピーの上の小さい行")
     p.add_argument("--latin", default="", help="メインコピーの下の小さい英字の行")
     p.add_argument("--photo", help="写真。なければ無地の背景にする")
-    p.add_argument("--subject-top", type=float, default=0.4, help="写真の中の主役の上端。上から0〜1")
+    p.add_argument("--text-at", choices=["top", "bottom"], default="top", help="文字を置く側")
+    p.add_argument("--subject-edge", type=float,
+                   help="写真の中の、主役の端の位置。上から0〜1。文字が上なら主役の上端、下なら下端")
     p.add_argument("--upright", action="append", metavar="X1,Y1,X2,Y2",
                    help="実物で垂直な線の上の2点。左上から0〜1。線の数だけ繰り返す")
     p.add_argument("--ratio", type=float, help="文字に使う高さの割合。既定は、写真があれば0.4、なければ0.6")
@@ -166,7 +170,7 @@ def main():
     band = int(height * ratio)
 
     if a.photo:
-        im = place_photo(a.photo, width, height, a.subject_top, a.upright, ratio)
+        im = place_photo(a.photo, width, height, a.subject_edge, a.text_at, a.upright, ratio)
     else:
         im = Image.new("RGB", (width, height), a.background)
 
@@ -179,15 +183,17 @@ def main():
         rows.append(fit(a.latin, a.font, width, int(band * 0.09), int(band * 0.065), 0.25))
     gap = int(band * 0.085)
     total = sum(m.height for m, _ in rows) + gap * (len(rows) - 1)
-    y = ((band if a.photo else height) - total) // 2
-    if y < height * 0.03:
+    # 写真があれば文字の側の帯の中央に、なければ全体の中央に置く
+    start, room = (height - band if a.text_at == "bottom" else 0, band) if a.photo else (0, height)
+    y = start + (room - total) // 2
+    if y - start < height * 0.03:
         sys.exit("文字が高さに入らないので、小さい行を1つ減らす")
     text = Image.new("L", (width, height))
     for mask, _ in rows:
         text.paste(mask, ((width - mask.width) // 2, y))
         y += mask.height + gap
     if a.photo:
-        # 写真の明るさは変えないので、文字のまわりにだけ薄い影をつけて読めるようにする
+        # 写真そのものは加工せず、文字のまわりにだけ薄い影をつけて読めるようにする
         for radius, strength in ((height * 0.018, 1.1), (height * 0.004, 0.6)):
             shadow = text.filter(ImageFilter.GaussianBlur(radius)).point(lambda v: min(255, int(v * strength)))
             im.paste("black", (0, 0), shadow)
