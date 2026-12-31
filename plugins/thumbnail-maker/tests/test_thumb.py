@@ -93,6 +93,39 @@ class ImageTest(ThumbCase):
                 self.assertIn(message, done.stderr)
                 self.assertFalse(self.out.exists())
 
+    def test_傾いた写真をまっすぐにして空いた角を入れない(self):
+        from PIL import Image, ImageDraw
+
+        for left, right in ((840, 760), (760, 840)):
+            with self.subTest(left=left, right=right):
+                im = Image.new("RGB", (1200, 1600), "#808080")
+                ImageDraw.Draw(im).polygon([(0, left), (1200, right), (1200, 1600), (0, 1600)], fill="#ff0000")
+                path = self.box / "tilted.png"
+                im.save(path)
+                done = self.run_script("--title", "題名", "--photo", path, "--subject-top", 0.5, "--dark", 0,
+                                       "--level", f"0,{left / 1600},1,{right / 1600}")
+                self.assertEqual(done.returncode, 0, done.stderr)
+                made = self.opened()
+                edges = [next(y for y in range(670) if made.getpixel((x, y))[1] < 60) for x in (3, 1276)]
+                self.assertLessEqual(abs(edges[0] - edges[1]), 2)
+                self.assertAlmostEqual(edges[0] / 670, 0.4, delta=0.01)
+                for x, y in ((0, 0), (1279, 0), (0, 669), (1279, 669)):
+                    self.assertGreater(made.getpixel((x, y))[0], 120)
+
+    def test_垂直の線でも傾きを直せる(self):
+        done = self.run_script("--title", "題名", "--photo", self.photo(1000, 1000, 0.5), "--level", "0.5,0,0.45,1")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("-2.86度", done.stdout)
+
+    def test_傾きの指定がおかしければ止まる(self):
+        photo = self.photo(1000, 1000, 0.5)
+        for level, message in (("0,0,1,0.5", "2点の位置を確かめる"), ("0,0,1", "4つの数"), ("10,20,900,20", "割合"),
+                               ("0.5,0.5,0.5,0.5", "離れた2点")):
+            with self.subTest(level=level):
+                done = self.run_script("--title", "題名", "--photo", photo, "--level", level)
+                self.assertEqual(done.returncode, 1)
+                self.assertIn(message, done.stderr)
+
     def test_元の写真を上書きしない(self):
         self.out = self.photo(1200, 1600, 0.5)
         before = self.out.read_bytes()

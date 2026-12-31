@@ -2,11 +2,12 @@
 """写真（または無地の背景）の上に、細長いかな・広い字間の白い文字を載せて、サムネイルを1枚作る。
 
 使い方:
-    python3 thumb.py 出力.png --photo 写真.jpg --subject-top 0.45 --title 'メインコピー' --sub 'サブコピー' --latin 'LATIN LINE'
+    python3 thumb.py 出力.png --photo 写真.jpg --subject-top 0.45 --level 0.2,0.46,0.8,0.44 --title 'メインコピー' --sub 'サブコピー'
 
 Pillowが要る。フォントは、同梱のM PLUS 1p（SIL Open Font License、assets/OFL.txt）を使う。
 """
 import argparse
+import math
 import sys
 from pathlib import Path
 
@@ -57,9 +58,40 @@ def fit(text, font_path, width, largest, smallest, space):
     sys.exit(f"読める大きさでは入らないので、短くする: {text}")
 
 
-def place_photo(path, width, height, subject_top, ratio, dark):
-    """主役の上端が、上からratioの高さに来るように切り抜いて、暗くする。"""
+def tilt(im, points):
+    """2点を通る線を、水平（垂直に近い線なら垂直）にするための、時計回りの角度を返す。"""
+    try:
+        x1, y1, x2, y2 = (float(v) for v in points.split(","))
+    except ValueError:
+        sys.exit("--levelは、x1,y1,x2,y2の4つの数で渡す")
+    if not all(0 <= v <= 1 for v in (x1, y1, x2, y2)) or (x1, y1) == (x2, y2):
+        sys.exit("--levelは、離れた2点の位置を、写真の幅と高さに対する0〜1の割合で渡す")
+    degrees = -math.degrees(math.atan2((y2 - y1) * im.height, (x2 - x1) * im.width))
+    degrees = (degrees + 45) % 90 - 45
+    if abs(degrees) > 10:
+        sys.exit(f"線が{abs(degrees):.1f}度も傾いているので、2点の位置を確かめる")
+    return degrees
+
+
+def turn(im, degrees):
+    """時計回りに回し、空いた角が入らない、元と同じ縦横比の最大の範囲で切り抜く。残った割合も返す。"""
+    if not degrees:
+        return im, 1.0
+    (w, h), r = im.size, math.radians(abs(degrees))
+    keep = min(w / (w * math.cos(r) + h * math.sin(r)), h / (h * math.cos(r) + w * math.sin(r)))
+    x, y = w * (1 - keep) / 2, h * (1 - keep) / 2
+    im = im.rotate(-degrees, Image.BICUBIC)
+    return im.crop((math.ceil(x) + 1, math.ceil(y) + 1, int(w - x) - 1, int(h - y) - 1)), keep
+
+
+def place_photo(path, width, height, subject_top, level, ratio, dark):
+    """傾きを直し、主役の上端が上からratioの高さに来るように切り抜いて、暗くする。"""
     src = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    if level:
+        degrees = tilt(src, level)
+        src, keep = turn(src, degrees)
+        subject_top = (subject_top - (1 - keep) / 2) / keep
+        print(f"傾きの補正: 時計回りに{degrees:+.2f}度")
     scale = max(width / src.width, height / src.height)
     src = src.resize((max(width, round(src.width * scale)), max(height, round(src.height * scale))), Image.LANCZOS)
     want = round(subject_top * src.height - height * ratio)
@@ -81,6 +113,7 @@ def main():
     p.add_argument("--latin", default="", help="メインコピーの下の小さい英字の行")
     p.add_argument("--photo", help="写真。なければ無地の背景にする")
     p.add_argument("--subject-top", type=float, default=0.4, help="写真の中の主役の上端。上から0〜1")
+    p.add_argument("--level", help="x1,y1,x2,y2。水平か垂直になるはずの線の上の2点。左上から0〜1")
     p.add_argument("--ratio", type=float, help="文字に使う高さの割合。既定は、写真があれば0.4、なければ0.6")
     p.add_argument("--size", default="1280x670", help="幅x高さ")
     p.add_argument("--dark", type=float, default=0.42, help="写真を暗くする度合い。0〜1")
@@ -98,7 +131,7 @@ def main():
     band = int(height * ratio)
 
     if a.photo:
-        im = place_photo(a.photo, width, height, a.subject_top, ratio, a.dark)
+        im = place_photo(a.photo, width, height, a.subject_top, a.level, ratio, a.dark)
     else:
         im = Image.new("RGB", (width, height), a.background)
 
