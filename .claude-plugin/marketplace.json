@@ -154,6 +154,13 @@
       "description": "日程調整で、カレンダーの空きから候補日時を出し、日付と曜日を機械で確かめて、返信の下書きまで作るスキル",
       "category": "productivity",
       "homepage": "https://github.com/knk1313/skills/tree/main/plugins/schedule-adjustment"
+    },
+    {
+      "name": "note-thumbnail-maker",
+      "source": "./plugins/note-thumbnail-maker",
+      "description": "note記事のサムネイル（見出し画像）を、手持ちの写真と細長い白い文字の決まった見た目で作るスキル",
+      "category": "productivity",
+      "homepage": "https://github.com/knk1313/skills/tree/main/plugins/note-thumbnail-maker"
     }
   ]
 }
